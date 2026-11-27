@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3 uid="uid://c1nr3ivabp6se"]
+
+[ext_resource type="Script" uid="uid://c8e2g2hjw7su6" path="res://scripts/enemies_system/enemy_type_data.gd" id="1_an2eg"]
+[ext_resource type="Script" uid="uid://cte2r33xftmb2" path="res://scripts/enemies_system/defaut_behavior.gd" id="1_pvjtf"]
+[ext_resource type="SpriteFrames" uid="uid://djoi705t6apui" path="res://scripts/enemies_system/default_enemy_frames.tres" id="2_ijtuq"]
+[ext_resource type="Shape2D" uid="uid://cefimo7sbbn7p" path="res://scripts/enemies_system/default_enemy_shape.tres" id="3_fj8vr"]
+
+[resource]
+script = ExtResource("1_an2eg")
+name = "Дефолт Еблан"
+frames = ExtResource("2_ijtuq")
+hitbox = ExtResource("3_fj8vr")
+behavior_script = ExtResource("1_pvjtf")
+metadata/_custom_type_script = "uid://c8e2g2hjw7su6"

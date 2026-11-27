@@ -1,11 +1,11 @@
-class_name MobSpawner
 extends Timer
+class_name MobSpawner
 
 signal enemy_died
 signal drop_picked
 
-## Сцена врага
-@export var Enemy : PackedScene
+## Фабрика
+@export var Factory : EnemyFactory
 ## Сцена дропа
 @export var Drop : PackedScene
 ## Цель к которой летят враги
@@ -18,7 +18,8 @@ signal drop_picked
 @export var MaxTick : float
 
 func _ready() -> void:
-	pass
+	await Factory.ready
+	Factory.enemy_died.connect(instance_died)
 
 func _process(delta: float) -> void:
 	pass
@@ -28,13 +29,11 @@ func _on_timeout() -> void:
 		spawn_mob() 
 
 func spawn_mob() -> void :
-	var instace := Enemy.instantiate()
 	var radius := get_viewport().get_visible_rect().size.length() / 2# счетаим радиус от центра как пол идагонали устроства
 	var randAngle := Vector2.from_angle(randf() * TAU)# рандомны угол тау это 2п радиан
-	instace.position = Target.global_position + randAngle * radius #и умнажаем единичный вектар по углу на радеус
-	instace.target = get_node("../Player")
-	instace.enemy_died.connect(instance_died.bind(instace))
-	add_child(instace)
+	var position = Target.global_position + randAngle * radius #и умнажаем единичный вектар по углу на радеус
+	var target = get_node("../Player")
+	Factory.spawn(position, target, "default")
 
 func instance_died(instance) -> void:
 	if randi_range(1, 3) == 1:
