@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://7o5norvdycig"]
+
+[ext_resource type="Script" uid="uid://p5rj118xggf" path="res://scripts/skill.gd" id="1_jj1co"]
+
+[resource]
+script = ExtResource("1_jj1co")
+name = "Пиздюк"
+description = "Дедюль в 16"
+property = "size"
+value = -2.0
+metadata/_custom_type_script = "uid://p5rj118xggf"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://ctklyarnr02iy"]
+
+[ext_resource type="Script" uid="uid://p5rj118xggf" path="res://scripts/skill.gd" id="1_tpu5w"]
+
+[resource]
+script = ExtResource("1_tpu5w")
+name = "БУМ!!!"
+description = "БУБУМММММ!!!"
+property = "boom"
+value = 1.0
+metadata/_custom_type_script = "uid://p5rj118xggf"

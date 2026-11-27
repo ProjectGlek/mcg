@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://cyseqepo6uwx0"]
+
+[ext_resource type="Texture2D" uid="uid://dvsy0gp5if1bd" path="res://assets/sprites/glowing_skin.png" id="1_q2aoj"]
+[ext_resource type="Script" uid="uid://dww3pr5myehee" path="res://scripts/skin_data.gd" id="1_yycbi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2aoj"]
+atlas = ExtResource("1_q2aoj")
+region = Rect2(9.930671, 148.94763, 13.09481, 11.114441)
+
+[resource]
+script = ExtResource("1_yycbi")
+id = "glowing"
+name = "Багровый пенис"
+price = 125
+preview = SubResource("AtlasTexture_q2aoj")
+metadata/_custom_type_script = "uid://dww3pr5myehee"

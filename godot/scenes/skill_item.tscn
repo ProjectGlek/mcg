@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c6ivdumu5tvql"]
+
+[ext_resource type="Script" uid="uid://cy0jhebhve6j3" path="res://scripts/skill_item.gd" id="1_6na1h"]
+[ext_resource type="FontFile" uid="uid://cbnn3k50mx0gv" path="res://assets/fonts/uni-sans.heavy-caps.otf" id="2_nl6j5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qmie7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.6909568, 0.82519275, 1.3224614, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+shadow_size = 4
+
+[node name="SkillItem" type="VBoxContainer" unique_id=383114461]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6na1h")
+
+[node name="SkillName" type="Label" parent="." unique_id=1808973157]
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_nl6j5")
+theme_override_font_sizes/font_size = 16
+text = "Название скилла"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="SkillButton" type="Button" parent="." unique_id=1297593590]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_nl6j5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qmie7")
+text = "+ 500 палочек к уму"
+autowrap_mode = 2
+
+[connection signal="pressed" from="SkillButton" to="." method="_on_skill_button_pressed"]

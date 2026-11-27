@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://d4g5mvumcovdv"]
+
+[ext_resource type="Texture2D" uid="uid://b548aw7wd6ryp" path="res://assets/sprites/cat_socks.png" id="1_cruen"]
+[ext_resource type="Script" uid="uid://dww3pr5myehee" path="res://scripts/skin_data.gd" id="1_mxxue"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cruen"]
+atlas = ExtResource("1_cruen")
+region = Rect2(9.9597225, 148.87698, 13.0872, 11.210205)
+
+[resource]
+script = ExtResource("1_mxxue")
+id = "socks"
+name = "Синиие Топоталки"
+price = 67
+preview = SubResource("AtlasTexture_cruen")
+metadata/_custom_type_script = "uid://dww3pr5myehee"

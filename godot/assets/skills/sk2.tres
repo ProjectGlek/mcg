@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://c2mee4ng1c7jo"]
+
+[ext_resource type="Script" uid="uid://p5rj118xggf" path="res://scripts/skill.gd" id="1_8geaf"]
+
+[resource]
+script = ExtResource("1_8geaf")
+name = "Толстяк"
+description = "Наелся гавны"
+property = "size"
+value = 2.0
+metadata/_custom_type_script = "uid://p5rj118xggf"

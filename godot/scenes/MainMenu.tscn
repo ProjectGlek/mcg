@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://chwypwgs3l0ik"]
+
+[ext_resource type="FontFile" uid="uid://d0uf655qyq84l" path="res://assets/fonts/ClimateCrisis-Regular-VariableFont_YEAR.ttf" id="1_0ykhv"]
+[ext_resource type="Script" uid="uid://echk21jdlgyh" path="res://scripts/main_menu.gd" id="1_2wh52"]
+[ext_resource type="Texture2D" uid="uid://dlkw5crbcpeh6" path="res://assets/ui/ButtonText_Large_Blue_Round.png" id="2_2wh52"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0ttj"]
+texture = ExtResource("2_2wh52")
+expand_margin_left = 50.0
+expand_margin_top = 10.0
+expand_margin_right = 50.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(0, 0, 1159, 358)
+
+[node name="MainMenu" type="Control" unique_id=348366171]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2wh52")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=322122519]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.84705883, 0.4862745, 0.6431373, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=606588833]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=1633550064]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0ykhv")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_k0ttj")
+text = "ИГРАТЬ"
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=256641437]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0ykhv")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_k0ttj")
+text = "НАСТРОЙКИ"
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]

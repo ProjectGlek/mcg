@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b4mp16egl00h3"]
+
+[ext_resource type="Texture2D" uid="uid://d2wmy43jgdot2" path="res://assets/sprites/rock1.png" id="1_1di36"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1di36"]
+radius = 17.75
+height = 92.0
+
+[node name="Rock" type="StaticBody2D" unique_id=1846183752]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=697536071]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("1_1di36")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=116703184]
+position = Vector2(-2, 23)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_1di36")

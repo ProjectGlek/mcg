@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dkj2fegn6bqfm"]
+
+[ext_resource type="Script" uid="uid://dv5ymo1acav0u" path="res://scripts/shop_item.gd" id="1_1d7d6"]
+[ext_resource type="FontFile" uid="uid://cbnn3k50mx0gv" path="res://assets/fonts/uni-sans.heavy-caps.otf" id="1_xcw7k"]
+[ext_resource type="Texture2D" uid="uid://dghhcinbjs5c2" path="res://assets/sprites/cat_placeholder_frames.png" id="2_1d7d6"]
+[ext_resource type="Texture2D" uid="uid://bum4bfe0uyaw5" path="res://assets/sprites/Violet_crystal3.png" id="3_goysm"]
+[ext_resource type="Texture2D" uid="uid://dlkw5crbcpeh6" path="res://assets/ui/ButtonText_Large_Blue_Round.png" id="4_w0fhh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0ttj"]
+atlas = ExtResource("2_1d7d6")
+region = Rect2(9.969559, 148.95189, 13.044849, 11.11824)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cg2le"]
+texture = ExtResource("4_w0fhh")
+expand_margin_left = 12.0
+expand_margin_top = 4.0
+expand_margin_right = 8.0
+
+[node name="ShopItem" type="VBoxContainer" unique_id=584222990]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+script = ExtResource("1_1d7d6")
+
+[node name="SkinName" type="Label" parent="." unique_id=239320956]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_xcw7k")
+theme_override_font_sizes/font_size = 16
+text = "НАЗВАНИЕ СКИНА"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Preview" type="TextureRect" parent="." unique_id=496760293]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_k0ttj")
+expand_mode = 5
+
+[node name="PriceContainer" type="HBoxContainer" parent="." unique_id=1098759699]
+layout_mode = 2
+alignment = 1
+
+[node name="Price" type="Label" parent="PriceContainer" unique_id=697791414]
+custom_maximum_size = Vector2(52, 25)
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_xcw7k")
+theme_override_font_sizes/font_size = 24
+text = "1488"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrencyIcon" type="TextureRect" parent="PriceContainer" unique_id=1735880144]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("3_goysm")
+expand_mode = 2
+
+[node name="BuyButton" type="Button" parent="." unique_id=528205176]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_xcw7k")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_cg2le")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cg2le")
+theme_override_styles/hover = SubResource("StyleBoxTexture_cg2le")
+text = "КУПИТЬ"
+
+[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]

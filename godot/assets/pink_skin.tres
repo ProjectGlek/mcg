@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://b67wm4oemkivj"]
+
+[ext_resource type="Script" uid="uid://dww3pr5myehee" path="res://scripts/skin_data.gd" id="1_4d1d8"]
+[ext_resource type="Texture2D" uid="uid://ci27puhnhmu2t" path="res://assets/sprites/cat_placeholder_frames_pink.png" id="1_oh870"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh870"]
+atlas = ExtResource("1_oh870")
+region = Rect2(9.993526, 148.92395, 13.049255, 11.143463)
+
+[resource]
+script = ExtResource("1_4d1d8")
+id = "pink"
+name = "Розовый душитель"
+price = 30
+preview = SubResource("AtlasTexture_oh870")
+metadata/_custom_type_script = "uid://dww3pr5myehee"

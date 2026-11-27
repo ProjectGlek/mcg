@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://dtyys7j2du5d0"]
+
+[ext_resource type="Script" uid="uid://p5rj118xggf" path="res://scripts/skill.gd" id="1_42aym"]
+
+[resource]
+script = ExtResource("1_42aym")
+name = "Танк"
+description = "Больше хп"
+property = "hp"
+value = 5.0
+metadata/_custom_type_script = "uid://p5rj118xggf"

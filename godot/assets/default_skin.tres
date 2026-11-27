@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkinData" format=3 uid="uid://by4qtqpn4p4fn"]
+
+[ext_resource type="Texture2D" uid="uid://dghhcinbjs5c2" path="res://assets/sprites/cat_placeholder_frames.png" id="1_y3dyg"]
+[ext_resource type="Script" uid="uid://dww3pr5myehee" path="res://scripts/skin_data.gd" id="2_a844t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrysy"]
+atlas = ExtResource("1_y3dyg")
+region = Rect2(9.931363, 148.90639, 13.022819, 11.109131)
+
+[resource]
+script = ExtResource("2_a844t")
+id = "default"
+name = "Дефолт пиглекме"
+preview = SubResource("AtlasTexture_nrysy")
+metadata/_custom_type_script = "uid://dww3pr5myehee"

@@ -1,148 +1,628 @@
-[gd_scene format=3 uid="uid://dw0aqjmsqqf7k"]
+[gd_scene format=4 uid="uid://dw0aqjmsqqf7k"]
 
 [ext_resource type="PackedScene" uid="uid://b68ap04qke6sy" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://qleuyxom1cdy" path="res://scripts/main.gd" id="1_sugp2"]
-[ext_resource type="PackedScene" uid="uid://bgwkmo8auupo2" path="res://scenes/tree.tscn" id="5_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://4jdj872k5qo7" path="res://scenes/bullet.tscn" id="3_85g3d"]
+[ext_resource type="Texture2D" uid="uid://cjddiet3t547k" path="res://assets/sprites/test_tile2.png" id="5_o6xl0"]
 [ext_resource type="Script" uid="uid://d3t11vkfyb7f" path="res://scripts/mob_spawner.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://w1j2n0isbllf" path="res://scenes/mob.tscn" id="5_tefeu"]
+[ext_resource type="PackedScene" uid="uid://i7kfwu6vugin" path="res://scenes/Drop.tscn" id="6_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://dd25acelf2j24" path="res://assets/sprites/flower1.png" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://w6kdne7a6ukx" path="res://assets/ui/PremadeButtons_Menu.png" id="7_choun"]
+[ext_resource type="PackedScene" uid="uid://b4mp16egl00h3" path="res://scenes/rock.tscn" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://bd7mtm3wp3u5l" path="res://assets/sprites/pugalo.png" id="8_tipki"]
+[ext_resource type="FontFile" uid="uid://cbnn3k50mx0gv" path="res://assets/fonts/uni-sans.heavy-caps.otf" id="8_trceg"]
+[ext_resource type="Script" uid="uid://beyc3awhvqix6" path="res://addons/pipalo_lite/pipalo_safe_area.gd" id="9_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://dlkw5crbcpeh6" path="res://assets/ui/ButtonText_Large_Blue_Round.png" id="9_trceg"]
+[ext_resource type="Script" uid="uid://ccxn4bvguq56q" path="res://addons/pipalo_lite/pipalo_joystick.gd" id="10_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://bum4bfe0uyaw5" path="res://assets/sprites/Violet_crystal3.png" id="12_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://dkj2fegn6bqfm" path="res://scenes/shop_item.tscn" id="14_dp3eg"]
+[ext_resource type="Script" uid="uid://s2bsyfdhln3s" path="res://scripts/store_grid.gd" id="14_yc10j"]
+[ext_resource type="Resource" uid="uid://b67wm4oemkivj" path="res://assets/pink_skin.tres" id="15_0ld40"]
+[ext_resource type="Resource" uid="uid://by4qtqpn4p4fn" path="res://assets/default_skin.tres" id="16_pm3ni"]
+[ext_resource type="Resource" uid="uid://cyseqepo6uwx0" path="res://assets/glowing_skin.tres" id="17_yc10j"]
+[ext_resource type="Resource" uid="uid://d4g5mvumcovdv" path="res://assets/socks_skin.tres" id="19_jscy8"]
+[ext_resource type="PackedScene" uid="uid://c6ivdumu5tvql" path="res://scenes/skill_item.tscn" id="20_pm3ni"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tbgi4"]
+texture = ExtResource("5_o6xl0")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+0:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+1:0/0/terrains_peering_bit/left_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0/terrains_peering_bit/left_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+0:1/0/terrains_peering_bit/top_side = 0
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+2:1/0/terrains_peering_bit/top_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:2/0/terrains_peering_bit/right_side = 0
+0:2/0/terrains_peering_bit/top_side = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0/terrains_peering_bit/right_side = 0
+1:2/0/terrains_peering_bit/left_side = 0
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/0/terrains_peering_bit/left_side = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+2:2/0/terrains_peering_bit/top_side = 0
+
+[sub_resource type="TileSet" id="TileSet_85g3d"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_tbgi4")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cg2le"]
+bg_color = Color(0.20399635, 0.20399635, 0.20399635, 1)
+skew = Vector2(0.45, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 2
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7x7h"]
+bg_color = Color(0.11764706, 0.8862745, 0.99607843, 1)
+skew = Vector2(0.45, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a8y0u"]
+texture = ExtResource("9_trceg")
+expand_margin_left = 40.0
+expand_margin_top = 25.0
+expand_margin_right = 40.0
+expand_margin_bottom = 25.0
+region_rect = Rect2(0, 0, 1159, 358)
 
 [node name="Main" type="Node" unique_id=1313060871]
 script = ExtResource("1_sugp2")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1962635463]
+offset_left = -486.0
+offset_top = -349.0
+offset_right = 1189.0
+offset_bottom = 1215.0
+color = Color(0.59364545, 0.47719455, 0.015129997, 1)
+
+[node name="Player" parent="." unique_id=526779074 instance=ExtResource("1_o5qli")]
+z_index = 5
+bullet = ExtResource("3_85g3d")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=409386160]
+
+[node name="MobSpawner" type="Timer" parent="." unique_id=1844877736 node_paths=PackedStringArray("Target")]
+wait_time = 1.0039999999999998
+autostart = true
+script = ExtResource("5_tbgi4")
+Enemy = ExtResource("5_tefeu")
+Drop = ExtResource("6_jkv2x")
+Target = NodePath("../Player")
+MaxMobs = 3
+metadata/_custom_type_script = "uid://d3t11vkfyb7f"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=909646850]
+tile_map_data = PackedByteArray("AAAlAPX/AAACAAEAAAAlAPT/AAACAAAAAAAkAPX/AAABAAEAAAAkAPT/AAABAAAAAAAjAPX/AAABAAEAAAAjAPT/AAABAAAAAAAiAPX/AAABAAIAAAAiAPT/AAABAAAAAAAhAPX/AAABAAIAAAAhAPT/AAABAAAAAAAgAPX/AAABAAIAAAAgAPT/AAABAAAAAAAfAPX/AAABAAIAAAAfAPT/AAABAAAAAAAeAPX/AAABAAIAAAAeAPT/AAABAAAAAAAdAPX/AAABAAIAAAAdAPT/AAABAAAAAAAcAPX/AAABAAIAAAAcAPT/AAABAAAAAAAbAPX/AAABAAIAAAAbAPT/AAABAAAAAAAaAPX/AAABAAIAAAAaAPT/AAABAAAAAAAZAPX/AAABAAIAAAAZAPT/AAABAAAAAAAYAPX/AAABAAIAAAAYAPT/AAABAAAAAAAXAPX/AAABAAIAAAAXAPT/AAABAAAAAAAWAPX/AAABAAIAAAAWAPT/AAABAAAAAAAVAPX/AAABAAEAAAAVAPT/AAABAAAAAAAUAPX/AAABAAEAAAAUAPT/AAABAAAAAAATAPX/AAABAAEAAAATAPT/AAABAAAAAAASAPX/AAABAAEAAAASAPT/AAABAAAAAAARAPX/AAABAAEAAAARAPT/AAABAAAAAAAQAPX/AAABAAEAAAAQAPT/AAABAAAAAAAPAPX/AAABAAEAAAAPAPT/AAABAAAAAAAOAPX/AAABAAIAAAAOAPT/AAABAAAAAAANAPX/AAABAAIAAAANAPT/AAABAAAAAAAMAPX/AAABAAIAAAAMAPT/AAABAAAAAAALAPX/AAABAAIAAAALAPT/AAABAAAAAAAKAPX/AAABAAIAAAAKAPT/AAABAAAAAAAJAPX/AAABAAIAAAAJAPT/AAABAAAAAAAIAPX/AAABAAIAAAAIAPT/AAABAAAAAAAHAPX/AAABAAIAAAAHAPT/AAABAAAAAAAGAPX/AAABAAIAAAAGAPT/AAABAAAAAAAFAPX/AAABAAIAAAAFAPT/AAABAAAAAAAEAPX/AAABAAIAAAAEAPT/AAABAAAAAAADAPX/AAABAAIAAAADAPT/AAABAAAAAAACAPX/AAABAAIAAAACAPT/AAABAAAAAAABAPX/AAABAAIAAAABAPT/AAABAAAAAAAAAPX/AAABAAEAAAAAAPT/AAABAAAAAAD///X/AAABAAEAAAD///T/AAABAAAAAAD+//X/AAABAAEAAAD+//T/AAABAAAAAAD9//X/AAABAAEAAAD9//T/AAABAAAAAAD8//X/AAABAAEAAAD8//T/AAABAAAAAAD7//X/AAABAAIAAAD7//T/AAABAAAAAAD6//X/AAABAAIAAAD6//T/AAABAAAAAAD5//X/AAABAAIAAAD5//T/AAABAAAAAAD4//X/AAABAAIAAAD4//T/AAABAAAAAAD3//X/AAABAAIAAAD3//T/AAABAAAAAAD2//X/AAABAAIAAAD2//T/AAABAAAAAAD1//X/AAABAAIAAAD1//T/AAABAAAAAAD0//X/AAABAAEAAAD0//T/AAABAAAAAADz//X/AAABAAEAAADz//T/AAABAAAAAADy//X/AAABAAEAAADy//T/AAABAAAAAADx//X/AAABAAEAAADx//T/AAABAAAAAADw//X/AAAAAAEAAADw//T/AAAAAAAAAAAlAP7/AAACAAEAAAAlAP3/AAACAAEAAAAlAPz/AAACAAEAAAAlAPv/AAACAAEAAAAlAPr/AAACAAEAAAAlAPn/AAACAAEAAAAlAPj/AAACAAEAAAAlAPf/AAACAAEAAAAlAPb/AAACAAEAAAAkAP7/AAABAAEAAAAkAP3/AAABAAEAAAAkAPz/AAABAAEAAAAkAPv/AAABAAEAAAAkAPr/AAABAAEAAAAkAPn/AAABAAEAAAAkAPj/AAABAAEAAAAkAPf/AAABAAEAAAAkAPb/AAABAAEAAAAjAP7/AAAAAAIAAAAjAP3/AAAAAAEAAAAjAPz/AAAAAAEAAAAjAPv/AAAAAAEAAAAjAPr/AAAAAAEAAAAjAPn/AAAAAAEAAAAjAPj/AAAAAAEAAAAjAPf/AAAAAAEAAAAjAPb/AAAAAAEAAAAlABIAAAACAAEAAAAlABEAAAACAAEAAAAlABAAAAACAAEAAAAlAA8AAAACAAEAAAAlAA4AAAACAAEAAAAlAA0AAAACAAEAAAAlAAwAAAACAAEAAAAlAAsAAAACAAEAAAAlAAoAAAACAAEAAAAlAAkAAAACAAEAAAAlAAgAAAACAAEAAAAlAAcAAAACAAEAAAAlAAYAAAACAAEAAAAlAAUAAAACAAEAAAAlAAQAAAACAAEAAAAkABEAAAABAAEAAAAkABAAAAABAAEAAAAkAA8AAAABAAEAAAAkAA4AAAABAAEAAAAkAA0AAAABAAEAAAAkAAwAAAABAAEAAAAkAAsAAAABAAEAAAAkAAoAAAABAAEAAAAkAAkAAAABAAEAAAAkAAgAAAABAAEAAAAkAAcAAAABAAEAAAAkAAYAAAABAAEAAAAkAAUAAAABAAEAAAAkAAQAAAABAAEAAAAjABEAAAAAAAIAAAAjABAAAAAAAAEAAAAjAA8AAAAAAAEAAAAjAA4AAAAAAAEAAAAjAA0AAAAAAAEAAAAjAAwAAAAAAAEAAAAjAAsAAAAAAAEAAAAjAAoAAAAAAAEAAAAjAAkAAAAAAAEAAAAjAAgAAAAAAAEAAAAjAAcAAAAAAAEAAAAjAAYAAAAAAAEAAAAjAAUAAAAAAAEAAAAjAAQAAAAAAAAAAAAlAAMAAAACAAEAAAAlAAIAAAACAAEAAAAlAAEAAAACAAEAAAAlAAAAAAACAAEAAAAlAP//AAACAAEAAAAkAAMAAAAAAAEAAAAkAAIAAAAAAAEAAAAkAAEAAAAAAAEAAAAkAAAAAAAAAAEAAAAkAP//AAAAAAEAAADx/yYAAAABAAIAAADx/yUAAAABAAEAAADx/yQAAAABAAEAAADx/yMAAAACAAEAAADx/yIAAAACAAEAAADx/yEAAAACAAEAAADx/yAAAAACAAEAAADx/x8AAAACAAEAAADx/x4AAAACAAEAAADx/x0AAAACAAEAAADx/xwAAAACAAEAAADx/xsAAAACAAEAAADx/xoAAAACAAEAAADx/xkAAAACAAEAAADx/xgAAAACAAEAAADx/xcAAAACAAEAAADx/xYAAAACAAEAAADx/xUAAAACAAEAAADx/xQAAAACAAEAAADx/xMAAAACAAEAAADx/xIAAAABAAEAAADx/xEAAAABAAEAAADx/xAAAAABAAEAAADx/w8AAAABAAEAAADx/w4AAAABAAEAAADx/w0AAAABAAEAAADx/wwAAAABAAEAAADx/wsAAAACAAEAAADx/woAAAACAAEAAADx/wkAAAACAAEAAADx/wgAAAACAAEAAADx/wcAAAACAAEAAADx/wYAAAACAAEAAADx/wUAAAACAAEAAADx/wQAAAACAAEAAADx/wMAAAACAAEAAADx/wIAAAACAAEAAADx/wEAAAACAAEAAADx/wAAAAACAAEAAADx////AAABAAEAAADx//7/AAABAAEAAADx//3/AAABAAEAAADx//z/AAABAAEAAADx//v/AAABAAEAAADx//r/AAACAAEAAADx//n/AAACAAEAAADx//j/AAACAAEAAADx//f/AAABAAEAAADx//b/AAABAAEAAADw/yYAAAAAAAIAAADw/yUAAAAAAAEAAADw/yQAAAAAAAEAAADw/yMAAAAAAAEAAADw/yIAAAAAAAEAAADw/yEAAAAAAAEAAADw/yAAAAAAAAEAAADw/x8AAAAAAAEAAADw/x4AAAAAAAEAAADw/x0AAAAAAAEAAADw/xwAAAAAAAEAAADw/xsAAAAAAAEAAADw/xoAAAAAAAEAAADw/xkAAAAAAAEAAADw/xgAAAAAAAEAAADw/xcAAAAAAAEAAADw/xYAAAAAAAEAAADw/xUAAAAAAAEAAADw/xQAAAAAAAEAAADw/xMAAAAAAAEAAADw/xIAAAAAAAEAAADw/xEAAAAAAAEAAADw/xAAAAAAAAEAAADw/w8AAAAAAAEAAADw/w4AAAAAAAEAAADw/w0AAAAAAAEAAADw/wwAAAAAAAEAAADw/wsAAAAAAAEAAADw/woAAAAAAAEAAADw/wkAAAAAAAEAAADw/wgAAAAAAAEAAADw/wcAAAAAAAEAAADw/wYAAAAAAAEAAADw/wUAAAAAAAEAAADw/wQAAAAAAAEAAADw/wMAAAAAAAEAAADw/wIAAAAAAAEAAADw/wEAAAAAAAEAAADw/wAAAAAAAAEAAADw////AAAAAAEAAADw//7/AAAAAAEAAADw//3/AAAAAAEAAADw//z/AAAAAAEAAADw//v/AAAAAAEAAADw//r/AAAAAAEAAADw//n/AAAAAAEAAADw//j/AAAAAAEAAADw//f/AAAAAAEAAADw//b/AAAAAAEAAAAlACYAAAACAAIAAAAlACUAAAACAAEAAAAlACQAAAACAAEAAAAkACYAAAABAAIAAAAkACUAAAABAAEAAAAkACQAAAAAAAEAAAAjACYAAAABAAIAAAAjACUAAAABAAAAAAAiACYAAAABAAIAAAAiACUAAAABAAAAAAAhACYAAAABAAIAAAAhACUAAAABAAEAAAAhACQAAAACAAAAAAAgACYAAAABAAIAAAAgACUAAAABAAEAAAAgACQAAAAAAAAAAAAfACYAAAABAAIAAAAfACUAAAABAAAAAAAeACYAAAABAAIAAAAeACUAAAABAAEAAAAeACQAAAACAAAAAAAdACYAAAABAAIAAAAdACUAAAABAAEAAAAdACQAAAABAAAAAAAcACYAAAABAAIAAAAcACUAAAABAAEAAAAcACQAAAAAAAAAAAAbACYAAAABAAIAAAAbACUAAAABAAAAAAAaACYAAAABAAIAAAAaACUAAAABAAAAAAAZACYAAAABAAIAAAAZACUAAAABAAEAAAAZACQAAAACAAAAAAAYACYAAAABAAIAAAAYACUAAAABAAEAAAAYACQAAAABAAAAAAAXACYAAAABAAIAAAAXACUAAAABAAEAAAAXACQAAAABAAAAAAAWACYAAAABAAIAAAAWACUAAAABAAEAAAAWACQAAAAAAAAAAAAVACYAAAABAAIAAAAVACUAAAABAAAAAAAUACYAAAABAAIAAAAUACUAAAABAAAAAAATACYAAAABAAIAAAATACUAAAABAAAAAAASACYAAAABAAIAAAASACUAAAABAAEAAAASACQAAAACAAAAAAARACYAAAABAAIAAAARACUAAAABAAEAAAARACQAAAABAAAAAAAQACYAAAABAAIAAAAQACUAAAABAAEAAAAQACQAAAABAAAAAAAPACYAAAABAAIAAAAPACUAAAABAAEAAAAPACQAAAAAAAAAAAAOACYAAAABAAIAAAAOACUAAAABAAAAAAANACYAAAABAAIAAAANACUAAAABAAAAAAAMACYAAAABAAIAAAALACYAAAABAAIAAAAKACYAAAABAAIAAAAKACUAAAABAAEAAAAKACQAAAABAAAAAAAJACYAAAABAAIAAAAJACUAAAABAAEAAAAJACQAAAABAAAAAAAIACYAAAABAAIAAAAIACUAAAABAAEAAAAIACQAAAAAAAAAAAAHACYAAAABAAIAAAAHACUAAAABAAAAAAAGACYAAAABAAIAAAAGACUAAAABAAEAAAAGACQAAAACAAAAAAAFACYAAAABAAIAAAAFACUAAAABAAEAAAAFACQAAAABAAAAAAAEACYAAAABAAIAAAAEACUAAAABAAEAAAAEACQAAAABAAAAAAADACYAAAABAAIAAAADACUAAAABAAEAAAADACQAAAABAAAAAAACACYAAAABAAIAAAACACUAAAABAAEAAAACACQAAAABAAAAAAABACYAAAABAAIAAAABACUAAAABAAEAAAABACQAAAABAAAAAAAAACYAAAABAAIAAAAAACUAAAABAAEAAAAAACQAAAABAAAAAAD//yYAAAABAAIAAAD//yUAAAABAAEAAAD//yQAAAABAAAAAAD+/yYAAAABAAIAAAD+/yUAAAABAAEAAAD+/yQAAAABAAAAAAD9/yYAAAABAAIAAAD9/yUAAAABAAEAAAD9/yQAAAAAAAAAAAD8/yYAAAABAAIAAAD8/yUAAAABAAAAAAD7/yYAAAABAAIAAAD7/yUAAAABAAAAAAD6/yYAAAABAAIAAAD6/yUAAAABAAAAAAD5/yYAAAABAAIAAAD5/yUAAAABAAAAAAD4/yYAAAABAAIAAAD4/yUAAAABAAEAAAD4/yQAAAACAAAAAAD3/yYAAAABAAIAAAD3/yUAAAABAAEAAAD3/yQAAAABAAAAAAD2/yYAAAABAAIAAAD2/yUAAAABAAEAAAD2/yQAAAABAAAAAAD1/yYAAAABAAIAAAD1/yUAAAABAAEAAAD1/yQAAAABAAAAAAD0/yYAAAABAAIAAAD0/yUAAAABAAEAAAD0/yQAAAABAAAAAADz/yYAAAABAAIAAADz/yUAAAABAAEAAADz/yQAAAABAAAAAADy/yYAAAABAAIAAADy/yUAAAABAAEAAADy/yQAAAABAAAAAAAlACMAAAACAAEAAAAlACIAAAACAAEAAAAlACEAAAACAAEAAAAlACAAAAACAAEAAAAlAB8AAAACAAEAAAAlAB4AAAACAAEAAAAlAB0AAAACAAEAAAAlABwAAAACAAEAAAAlABsAAAACAAEAAAAlABoAAAACAAEAAAAlABkAAAACAAEAAAAlABgAAAACAAEAAAAlABcAAAACAAEAAAAlABYAAAACAAEAAAAlABUAAAACAAEAAAAlABQAAAACAAEAAAAlABMAAAACAAEAAAAkACMAAAABAAEAAAAkACIAAAABAAEAAAAkACEAAAABAAEAAAAkACAAAAABAAEAAAAkAB8AAAAAAAEAAAAkAB4AAAAAAAEAAAAkAB0AAAAAAAEAAAAkABwAAAABAAEAAAAkABsAAAABAAEAAAAkABoAAAABAAEAAAAkABkAAAABAAEAAAAkABgAAAABAAEAAAAkABcAAAABAAEAAAAkABYAAAAAAAEAAAAkABUAAAAAAAEAAAAkABQAAAAAAAEAAAAkABMAAAAAAAEAAAAjACMAAAAAAAIAAAAjACIAAAAAAAEAAAAjACEAAAAAAAEAAAAjACAAAAAAAAAAAAAjABwAAAAAAAIAAAAjABsAAAAAAAEAAAAjABoAAAAAAAEAAAAjABkAAAAAAAEAAAAjABgAAAAAAAEAAAAjABcAAAAAAAAAAAAMACUAAAABAAAAAAALACUAAAABAAEAAAALACQAAAACAAAAAAAkABIAAAAAAAEAAADy/wwAAAACAAAAAADy/w0AAAACAAEAAADy/w4AAAACAAEAAADy/w8AAAACAAEAAADy/xAAAAACAAEAAADy/xEAAAACAAEAAADy/xIAAAACAAIAAADy////AAACAAIAAADy//7/AAACAAEAAADy//3/AAACAAEAAADy//z/AAACAAEAAADy//v/AAACAAAAAAD0//b/AAACAAIAAADz//b/AAABAAEAAADz//f/AAACAAIAAADy//f/AAABAAIAAADy//b/AAABAAEAAAD8//b/AAAAAAIAAAD9//b/AAABAAIAAAD+//b/AAABAAIAAAD///b/AAABAAIAAAAAAPb/AAACAAIAAAAQAPb/AAABAAEAAAAQAPf/AAAAAAIAAAARAPf/AAABAAIAAAASAPf/AAABAAIAAAATAPf/AAABAAIAAAAUAPf/AAABAAIAAAAVAPf/AAACAAIAAAAVAPb/AAACAAEAAAAUAPb/AAABAAEAAAATAPb/AAABAAEAAAASAPb/AAABAAEAAAARAPb/AAABAAEAAAAPAPb/AAAAAAIAAAA=")
+tile_set = SubResource("TileSet_85g3d")
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=188550903]
+
+[node name="ExpContainer" type="HBoxContainer" parent="GUI" unique_id=1786024511]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 35.0
+offset_top = 25.0
+offset_right = -35.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Lvl" type="Label" parent="GUI/ExpContainer" unique_id=36605999]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 37
+text = "Lvl. 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExpBar" type="ProgressBar" parent="GUI/ExpContainer" unique_id=1265380851]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_cg2le")
+theme_override_styles/fill = SubResource("StyleBoxFlat_l7x7h")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="MenuButton" type="TextureButton" parent="GUI" unique_id=2053870426]
+process_mode = 3
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -60.0
+offset_top = 85.0
+offset_right = -10.0
+offset_bottom = 135.0
+grow_horizontal = 0
+texture_normal = ExtResource("7_choun")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Score" type="Label" parent="GUI" unique_id=1096769608]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -76.5
+offset_top = 23.0
+offset_right = 76.5
+offset_bottom = 93.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 45
+text = "СЧЁТ: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PipaloLiteSafeArea" type="MarginContainer" parent="GUI" unique_id=546574154]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.14117648, 0.58431375, 0.26666668, 1)
+mouse_filter = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 45
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 45
+script = ExtResource("9_a8y0u")
+minimum_margin = 45
+metadata/_custom_type_script = "uid://beyc3awhvqix6"
 
-[node name="Player" parent="." unique_id=526779074 instance=ExtResource("1_o5qli")]
-position = Vector2(331, 387)
+[node name="Control" type="Control" parent="GUI/PipaloLiteSafeArea" unique_id=2068256996]
+layout_mode = 2
 
-[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=409386160]
-
-[node name="MobSpawner" type="Timer" parent="." unique_id=1844877736]
-wait_time = 3.0
-autostart = true
-script = ExtResource("5_tbgi4")
-Enemy = ExtResource("5_tefeu")
-MaxMobs = 3
-metadata/_custom_type_script = "uid://d3t11vkfyb7f"
-
-[node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=2047899250]
-z_index = 100
-offset_left = 142.0
-offset_top = 1103.0
-offset_right = 182.0
-offset_bottom = 1143.0
-joystick_mode = 2
-joystick_size = 200.0
-tip_size = 84.0
-deadzone_ratio = 0.15
-clampzone_ratio = 1.2
+[node name="PipaloLiteJoystick" type="Control" parent="GUI/PipaloLiteSafeArea/Control" unique_id=1664887682]
+custom_minimum_size = Vector2(216.00002, 216.00002)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -216.00002
+offset_top = -216.00002
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("10_jkv2x")
+radius = 140.0
 action_left = &"move_left"
 action_right = &"move_right"
 action_up = &"move_up"
 action_down = &"move_down"
+show_when = 1
+metadata/_custom_type_script = "uid://ccxn4bvguq56q"
 
-[node name="Trees" type="Node2D" parent="." unique_id=730567337]
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI" unique_id=1967403945]
+offset_left = 30.0
+offset_top = 80.0
+offset_right = 138.00006
+offset_bottom = 150.00027
+theme_override_constants/separation = 3
+alignment = 1
 
-[node name="Tree" parent="Trees" unique_id=1625231390 instance=ExtResource("5_o6xl0")]
-position = Vector2(23, 104)
+[node name="Drops" type="Label" parent="GUI/HBoxContainer" unique_id=1691384694]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 45
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="GUI/HBoxContainer" unique_id=629774803]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("12_jbj1t")
+expand_mode = 2
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1195926408]
+process_mode = 3
+visible = false
+
+[node name="Fade" type="ColorRect" parent="PauseMenu" unique_id=394979589]
+z_index = 20
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.39607844)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu" unique_id=1939531885]
+z_index = 20
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_top = 24.0
+offset_bottom = 94.0
+grow_horizontal = 0
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Drops" type="Label" parent="PauseMenu/HBoxContainer" unique_id=989545959]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 45
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu/HBoxContainer" unique_id=160089761]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("12_jbj1t")
+expand_mode = 2
+
+[node name="Unpause" type="Button" parent="PauseMenu" unique_id=213856069]
+process_mode = 3
+z_index = 20
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.5
+offset_top = -113.21503
+offset_right = 130.5
+offset_bottom = -53.215027
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a8y0u")
+text = "ПРОДОЛЖИТЬ"
+
+[node name="LoseMenu" type="CanvasLayer" parent="." unique_id=958787103]
+process_mode = 3
+visible = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LoseMenu" unique_id=149094490]
+z_index = 14
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -209.665
+offset_right = 54.0
+offset_bottom = -139.66505
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Drops" type="Label" parent="LoseMenu/HBoxContainer" unique_id=1478645033]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 45
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LoseMenu/HBoxContainer" unique_id=870875306]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("12_jbj1t")
+expand_mode = 2
+
+[node name="FinalScore" type="Label" parent="LoseMenu" unique_id=1880279592]
+z_index = 20
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -211.5
+offset_top = 47.565
+offset_right = 211.5
+offset_bottom = 90.565
+grow_horizontal = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 42
+text = "ИТОГОВЫЙ СЧЁТ: 666"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="LoseMenu" unique_id=1689697708]
+z_index = 13
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.39607844)
+
+[node name="Restart" type="Button" parent="LoseMenu" unique_id=505915793]
+process_mode = 3
+z_index = 27
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -185.5
+offset_top = -118.29498
+offset_right = 185.5
+offset_bottom = -50.294983
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a8y0u")
+text = "ПОПРОБОВАТЬ СНОВА"
+
+[node name="StoreGrid" type="HBoxContainer" parent="LoseMenu" unique_id=158375785]
+z_index = 13
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 52
+script = ExtResource("14_yc10j")
+
+[node name="DefaultSkin" parent="LoseMenu/StoreGrid" unique_id=1130057518 instance=ExtResource("14_dp3eg")]
+layout_mode = 2
+data = ExtResource("16_pm3ni")
+
+[node name="PinkSkin" parent="LoseMenu/StoreGrid" unique_id=1620972114 instance=ExtResource("14_dp3eg")]
+layout_mode = 2
+data = ExtResource("15_0ld40")
+
+[node name="SocksSkin" parent="LoseMenu/StoreGrid" unique_id=1424665274 instance=ExtResource("14_dp3eg")]
+layout_mode = 2
+data = ExtResource("19_jscy8")
+
+[node name="GlowingSkin" parent="LoseMenu/StoreGrid" unique_id=933307155 instance=ExtResource("14_dp3eg")]
+layout_mode = 2
+data = ExtResource("17_yc10j")
+
+[node name="LvlUpMenu" type="CanvasLayer" parent="." unique_id=691335570]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="LvlUpMenu" unique_id=253096121]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -123.675
+offset_bottom = 77.85486
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.54901963)
+
+[node name="SkillsContainer" type="HBoxContainer" parent="LvlUpMenu" unique_id=1976498329]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="Skill1" parent="LvlUpMenu/SkillsContainer" unique_id=383114461 instance=ExtResource("20_pm3ni")]
+layout_mode = 2
+
+[node name="Skill2" parent="LvlUpMenu/SkillsContainer" unique_id=324435917 instance=ExtResource("20_pm3ni")]
+layout_mode = 2
+
+[node name="Skill3" parent="LvlUpMenu/SkillsContainer" unique_id=1759860985 instance=ExtResource("20_pm3ni")]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="LvlUpMenu" unique_id=1896611518]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.5
+offset_top = -109.34
+offset_right = 144.5
+offset_bottom = -79.3396
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 29
+text = "НОВЫЙ УРОВЕНЬ!"
+horizontal_alignment = 1
+
+[node name="Items" type="Node" parent="." unique_id=430172055]
+
+[node name="Flower" type="Sprite2D" parent="Items" unique_id=1173186963]
+z_index = 1
+texture_filter = 1
+position = Vector2(95, 515)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree2" parent="Trees" unique_id=1321761554 instance=ExtResource("5_o6xl0")]
-position = Vector2(23, 296)
+[node name="Flower2" type="Sprite2D" parent="Items" unique_id=1924174124]
+z_index = 1
+texture_filter = 1
+position = Vector2(518, 193)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree3" parent="Trees" unique_id=1968343609 instance=ExtResource("5_o6xl0")]
-position = Vector2(23, 491)
+[node name="Flower3" type="Sprite2D" parent="Items" unique_id=762599475]
+z_index = 1
+texture_filter = 1
+position = Vector2(-160, 9)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree4" parent="Trees" unique_id=1464573844 instance=ExtResource("5_o6xl0")]
-position = Vector2(23, 684)
+[node name="Flower4" type="Sprite2D" parent="Items" unique_id=1391130301]
+z_index = 1
+texture_filter = 1
+position = Vector2(342, -131)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree5" parent="Trees" unique_id=607515880 instance=ExtResource("5_o6xl0")]
-position = Vector2(23, 892)
+[node name="Flower5" type="Sprite2D" parent="Items" unique_id=2022115076]
+z_index = 1
+texture_filter = 1
+position = Vector2(760, -34)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree6" parent="Trees" unique_id=1747832894 instance=ExtResource("5_o6xl0")]
-position = Vector2(23, 1106)
+[node name="Flower6" type="Sprite2D" parent="Items" unique_id=98933724]
+z_index = 1
+texture_filter = 1
+position = Vector2(795, 521)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree8" parent="Trees" unique_id=1290073665 instance=ExtResource("5_o6xl0")]
-position = Vector2(682, 118)
+[node name="Flower7" type="Sprite2D" parent="Items" unique_id=945915559]
+z_index = 1
+texture_filter = 1
+position = Vector2(44, 793)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree9" parent="Trees" unique_id=1274525469 instance=ExtResource("5_o6xl0")]
-position = Vector2(682, 310)
+[node name="Flower8" type="Sprite2D" parent="Items" unique_id=4982234]
+z_index = 1
+texture_filter = 1
+position = Vector2(-266, 508)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree10" parent="Trees" unique_id=2121997975 instance=ExtResource("5_o6xl0")]
-position = Vector2(682, 505)
+[node name="Flower9" type="Sprite2D" parent="Items" unique_id=976591201]
+z_index = 1
+texture_filter = 1
+position = Vector2(928, 983)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("6_tefeu")
 
-[node name="Tree11" parent="Trees" unique_id=332070228 instance=ExtResource("5_o6xl0")]
-position = Vector2(682, 697)
+[node name="Rock5" parent="Items" unique_id=627370586 instance=ExtResource("7_o6xl0")]
+z_index = 6
+position = Vector2(329, 457)
+
+[node name="Pugalo" type="Sprite2D" parent="Items" unique_id=1078110955]
+z_index = 5
+texture_filter = 1
+position = Vector2(335, 361)
 scale = Vector2(4, 4)
-collision_mask = 0
+texture = ExtResource("8_tipki")
 
-[node name="Tree12" parent="Trees" unique_id=1320087211 instance=ExtResource("5_o6xl0")]
-position = Vector2(682, 901)
-scale = Vector2(4, 4)
-collision_mask = 0
+[node name="ScoreTimer" type="Timer" parent="." unique_id=318510475]
+wait_time = 3.0
+autostart = true
 
-[node name="Tree13" parent="Trees" unique_id=1577587072 instance=ExtResource("5_o6xl0")]
-position = Vector2(682, 1110)
-scale = Vector2(4, 4)
-collision_mask = 0
-
-[node name="Tree14" parent="Trees" unique_id=1496340077 instance=ExtResource("5_o6xl0")]
-position = Vector2(180, 1261)
-rotation = -1.5707964
-scale = Vector2(4, 4)
-collision_mask = 0
-
-[node name="Tree15" parent="Trees" unique_id=186460187 instance=ExtResource("5_o6xl0")]
-position = Vector2(370, 1261)
-rotation = -1.5707964
-scale = Vector2(4, 4)
-collision_mask = 0
-
-[node name="Tree16" parent="Trees" unique_id=1383592682 instance=ExtResource("5_o6xl0")]
-position = Vector2(555, 1261)
-rotation = -1.5707964
-scale = Vector2(4, 4)
-collision_mask = 0
-
-[node name="Tree17" parent="Trees" unique_id=673196400 instance=ExtResource("5_o6xl0")]
-position = Vector2(159, 39)
-rotation = -1.5707964
-scale = Vector2(4, 4)
-collision_mask = 0
-
-[node name="Tree18" parent="Trees" unique_id=259487115 instance=ExtResource("5_o6xl0")]
-position = Vector2(349, 39)
-rotation = -1.5707964
-scale = Vector2(4, 4)
-collision_mask = 0
-
-[node name="Tree19" parent="Trees" unique_id=2060471065 instance=ExtResource("5_o6xl0")]
-position = Vector2(534, 39)
-rotation = -1.5707964
-scale = Vector2(4, 4)
-collision_mask = 0
-
-[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="new_level" from="Player" to="." method="_on_player_new_level"]
+[connection signal="player_died" from="Player" to="." method="_on_player_player_died"]
+[connection signal="drop_picked" from="MobSpawner" to="." method="_on_mob_drop_picked"]
+[connection signal="enemy_died" from="MobSpawner" to="." method="_on_enemy_died"]
 [connection signal="timeout" from="MobSpawner" to="MobSpawner" method="_on_timeout"]
+[connection signal="pressed" from="GUI/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="PauseMenu/Unpause" to="." method="_on_unpause_pressed"]
+[connection signal="pressed" from="LoseMenu/Restart" to="." method="_on_restart_pressed"]
+[connection signal="skinBought" from="LoseMenu/StoreGrid/DefaultSkin" to="." method="_on_skin_bought"]
+[connection signal="skinEquiped" from="LoseMenu/StoreGrid/DefaultSkin" to="." method="_on_skin_equiped"]
+[connection signal="skinBought" from="LoseMenu/StoreGrid/PinkSkin" to="." method="_on_skin_bought"]
+[connection signal="skinEquiped" from="LoseMenu/StoreGrid/PinkSkin" to="." method="_on_skin_equiped"]
+[connection signal="skinBought" from="LoseMenu/StoreGrid/SocksSkin" to="." method="_on_skin_bought"]
+[connection signal="skinEquiped" from="LoseMenu/StoreGrid/SocksSkin" to="." method="_on_skin_equiped"]
+[connection signal="skinBought" from="LoseMenu/StoreGrid/GlowingSkin" to="." method="_on_skin_bought"]
+[connection signal="skinEquiped" from="LoseMenu/StoreGrid/GlowingSkin" to="." method="_on_skin_equiped"]
+[connection signal="skill_applied" from="LvlUpMenu/SkillsContainer/Skill1" to="." method="_on_skill_applied"]
+[connection signal="skill_applied" from="LvlUpMenu/SkillsContainer/Skill2" to="." method="_on_skill_applied"]
+[connection signal="skill_applied" from="LvlUpMenu/SkillsContainer/Skill3" to="." method="_on_skill_applied"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]

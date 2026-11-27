@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://byyb4balw1b2k"]
+
+[ext_resource type="Script" uid="uid://p5rj118xggf" path="res://scripts/skill.gd" id="1_136ox"]
+
+[resource]
+script = ExtResource("1_136ox")
+name = "Бегун"
+description = "Бежит как за газявой"
+property = "speed"
+value = 100.0
+metadata/_custom_type_script = "uid://p5rj118xggf"
