@@ -8,7 +8,6 @@ signal enemy_died
 
 var enemy_name : String
 var speed : int
-#var target : Vector2
 var behavior : DefaultBehavior
 
 func _ready() -> void:
@@ -25,7 +24,17 @@ func read_data(data : EnemyTypeData) -> void:
 
 
 func _process(delta: float) -> void:
-	behavior.update_behavior(delta)
+	var direction := behavior.update_behavior(delta)
+	if abs(direction.x) > abs(direction.y) :
+		if direction.x > 0 :
+			sprite.animation = "walk_right"
+		else : 
+			sprite.animation = "walk_left"
+	else :
+		if direction.y > 0 :
+			sprite.animation = "walk_down"
+		else : 
+			sprite.animation = "walk_up"
 
 func get_damage() -> void:
 	die()
@@ -37,3 +46,4 @@ func die() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.has_method("get_damage"):
 		body.get_damage(self)
+		die()

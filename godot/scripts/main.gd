@@ -42,7 +42,7 @@ func _on_score_timer_timeout() -> void:
 	add_score(1)
 
 
-func _on_enemy_died() -> void:
+func _on_enemy_died(instance) -> void:
 	add_score(3)
 	add_exp(3)
 	

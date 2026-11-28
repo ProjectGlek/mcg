@@ -14,9 +14,8 @@ func _process(delta: float) -> void:
 
 func spawn(pos : Vector2, target : Node2D, type_id : String) -> void: 
 	var instace := BaseScene.instantiate()
+	instace.position = pos
 	add_child(instace)
 	instace.read_data(EnemyTypes[type_id])
 	instace.behavior.setup_behavior(instace, target)
-	instace.position = pos
-	#instace.target = target
 	instace.enemy_died.connect(enemy_died.emit.bind(instace))

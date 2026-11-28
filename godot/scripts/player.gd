@@ -106,7 +106,6 @@ func _on_body_entered(body: Node2D) -> void:
 	get_node("CollisionShape2D").set_deferred("disabled", true)
 
 func get_damage(source: Node2D) -> void:
-	source.queue_free()
 	hp_bar.value -= 1
 	hp_bar.show()
 	regen_kd = 5
