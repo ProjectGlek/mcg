@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://w1j2n0isbllf"]
 
 [ext_resource type="Script" uid="uid://d4jc8f4jw2ux2" path="res://scripts/enemies_system/enemy.gd" id="1_md0e3"]
-[ext_resource type="SpriteFrames" uid="uid://djoi705t6apui" path="res://scripts/enemies_system/default_enemy_frames.tres" id="2_4ra3w"]
-[ext_resource type="Shape2D" uid="uid://cefimo7sbbn7p" path="res://scripts/enemies_system/default_enemy_shape.tres" id="3_5uy6h"]
+[ext_resource type="SpriteFrames" uid="uid://djoi705t6apui" path="res://scripts/enemies_system/default_enemy/default_enemy_frames.tres" id="2_4ra3w"]
+[ext_resource type="Shape2D" uid="uid://cefimo7sbbn7p" path="res://scripts/enemies_system/default_enemy/default_enemy_shape.tres" id="3_5uy6h"]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1159355459 groups=["Enemies"]]
 z_index = 1

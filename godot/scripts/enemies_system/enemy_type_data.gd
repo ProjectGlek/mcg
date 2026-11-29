@@ -3,6 +3,7 @@ class_name EnemyTypeData
 
 @export_group("Visuals")
 @export var name : String
+@export var baseScene : PackedScene
 @export var frames : SpriteFrames
 @export var hitbox : Shape2D
 @export_group("Behavior")

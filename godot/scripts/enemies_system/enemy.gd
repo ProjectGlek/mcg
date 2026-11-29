@@ -24,14 +24,20 @@ func read_data(data : EnemyTypeData) -> void:
 
 
 func _process(delta: float) -> void:
-	var direction := behavior.update_behavior(delta)
-	if abs(direction.x) > abs(direction.y) :
-		if direction.x > 0 :
+	pass
+	#animation(behavior.update_behavior(delta))
+	
+func _physics_process(delta: float) -> void:
+	animation(behavior.update_behavior(delta))
+
+func animation(move_direction : Vector2) -> void: 
+	if abs(move_direction.x) > abs(move_direction.y) :
+		if move_direction.x > 0 :
 			sprite.animation = "walk_right"
 		else : 
 			sprite.animation = "walk_left"
 	else :
-		if direction.y > 0 :
+		if move_direction.y > 0 :
 			sprite.animation = "walk_down"
 		else : 
 			sprite.animation = "walk_up"

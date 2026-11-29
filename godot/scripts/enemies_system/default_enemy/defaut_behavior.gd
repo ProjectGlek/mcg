@@ -8,7 +8,7 @@ func setup_behavior(origin : Enemy, target : Node2D) -> void:
 	self.target = target
 
 func update_behavior(delta : float) -> Vector2:
-	var direction : Vector2 = (target.global_position - origin.position).normalized()
+	var direction : Vector2 = (target.global_position - origin.global_position).normalized()
 	origin.velocity = direction * origin.speed
 	origin.move_and_slide()
 	return direction

@@ -35,6 +35,6 @@ func spawn_mob() -> void :
 func instance_died(instance) -> void:
 	if randi_range(1, 3) == 1:
 		var drop := Drop.instantiate()
-		drop.position = instance.position
+		drop.global_position = instance.global_position
 		drop.drop_picked.connect(drop_picked.emit)
 		add_child(drop)
