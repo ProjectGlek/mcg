@@ -9,10 +9,10 @@ signal enemy_died
 var enemy_name : String
 var speed : int
 var behavior : DefaultBehavior
+var target : Node2D
 
 func _ready() -> void:
-	if type_data != null: 
-		read_data(type_data)
+	read_data(type_data)
 
 func read_data(data : EnemyTypeData) -> void:
 	enemy_name = data.name
@@ -21,6 +21,7 @@ func read_data(data : EnemyTypeData) -> void:
 	$EnterArea/EnterHitbox.shape = data.hitbox
 	behavior = data.behavior_script.new()
 	speed = data.speed
+	behavior.setup_behavior(self, target)
 
 
 func _process(delta: float) -> void:
@@ -34,13 +35,17 @@ func animation(move_direction : Vector2) -> void:
 	if abs(move_direction.x) > abs(move_direction.y) :
 		if move_direction.x > 0 :
 			sprite.animation = "walk_right"
+			sprite.play()
 		else : 
 			sprite.animation = "walk_left"
+			sprite.play()
 	else :
 		if move_direction.y > 0 :
 			sprite.animation = "walk_down"
+			sprite.play()
 		else : 
 			sprite.animation = "walk_up"
+			sprite.play()
 
 func get_damage() -> void:
 	die()

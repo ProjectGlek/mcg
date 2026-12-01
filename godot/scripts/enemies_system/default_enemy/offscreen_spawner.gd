@@ -30,7 +30,13 @@ func spawn_mob() -> void :
 	var radius := get_viewport().get_visible_rect().size.length() / 2# счетаим радиус от центра как пол идагонали устроства
 	var randAngle := Vector2.from_angle(randf() * TAU)# рандомны угол тау это 2п радиан
 	var position = Target.global_position + randAngle * radius #и умнажаем единичный вектар по углу на радеус
-	Factory.spawn(position, Target, "default")
+	var rand = randi_range(1, 3)
+	if rand == 1 :
+		Factory.spawn(position, Target, "default")
+	elif rand == 2 : 
+		Factory.spawn(position, Target, "undead")
+	else :
+		Factory.spawn(position, Target, "magma")
 
 func instance_died(instance) -> void:
 	if randi_range(1, 3) == 1:

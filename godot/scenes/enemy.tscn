@@ -14,8 +14,8 @@ script = ExtResource("1_md0e3")
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("2_4ra3w")
-animation = &"walk_left"
-autoplay = "walk_left"
+animation = &"walk_down"
+autoplay = "walk_down"
 
 [node name="BodyHitbox" type="CollisionShape2D" parent="." unique_id=1173405173]
 position = Vector2(0, 1.5)
