@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3 uid="uid://c7n1vmasebb81"]
+
+[ext_resource type="PackedScene" uid="uid://w1j2n0isbllf" path="res://scenes/enemy.tscn" id="1_msqjy"]
+[ext_resource type="Script" uid="uid://c8e2g2hjw7su6" path="res://scripts/enemies_system/enemy_type_data.gd" id="1_ybnmd"]
+[ext_resource type="Script" uid="uid://cte2r33xftmb2" path="res://scripts/enemies_system/default_enemy/defaut_behavior.gd" id="2_0gsyi"]
+[ext_resource type="Script" uid="uid://bgyuodkoyaba3" path="res://scripts/enemies_system/twoside_enemy/medium/twoside_enemy.gd" id="3_b53qx"]
+[ext_resource type="SpriteFrames" uid="uid://cxurd3xc4gusr" path="res://scripts/enemies_system/twoside_enemy/medium/twoside_dummy_skin1.tres" id="4_qh356"]
+[ext_resource type="Shape2D" uid="uid://b7djyr5io7qx4" path="res://scripts/enemies_system/twoside_enemy/medium/dummy_hitbox.tres" id="5_j7u03"]
+
+[resource]
+script = ExtResource("1_ybnmd")
+enemy_script = ExtResource("3_b53qx")
+baseScene = ExtResource("1_msqjy")
+frames = ExtResource("4_qh356")
+hitbox = ExtResource("5_j7u03")
+behavior_script = ExtResource("2_0gsyi")
+speed = 175
+metadata/_custom_type_script = "uid://c8e2g2hjw7su6"

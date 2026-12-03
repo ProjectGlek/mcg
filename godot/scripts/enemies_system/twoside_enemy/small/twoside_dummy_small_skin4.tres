@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d3leit6btpysp"]
+
+[ext_resource type="Texture2D" uid="uid://drhqo36uc6s7t" path="res://assets/sprites/twoside_enemies/tiny_zombie_run_anim_f0.png" id="1_vt3ed"]
+[ext_resource type="Texture2D" uid="uid://b10qa8oudb16i" path="res://assets/sprites/twoside_enemies/tiny_zombie_run_anim_f1.png" id="2_1pku0"]
+[ext_resource type="Texture2D" uid="uid://dhy533fwqafs2" path="res://assets/sprites/twoside_enemies/tiny_zombie_run_anim_f2.png" id="3_jgd3p"]
+[ext_resource type="Texture2D" uid="uid://ckgcacsdggu64" path="res://assets/sprites/twoside_enemies/tiny_zombie_run_anim_f3.png" id="4_by6ii"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vt3ed")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1pku0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jgd3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_by6ii")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 14.0
+}]

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://w1j2n0isbllf"]
 
 [ext_resource type="Script" uid="uid://d4jc8f4jw2ux2" path="res://scripts/enemies_system/enemy.gd" id="1_md0e3"]
-[ext_resource type="SpriteFrames" uid="uid://djoi705t6apui" path="res://scripts/enemies_system/default_enemy/default_enemy_frames.tres" id="2_4ra3w"]
-[ext_resource type="Shape2D" uid="uid://cefimo7sbbn7p" path="res://scripts/enemies_system/default_enemy/default_enemy_shape.tres" id="3_5uy6h"]
+[ext_resource type="SpriteFrames" uid="uid://b6auftdtthn7p" path="res://scripts/enemies_system/twoside_enemy/big/twoside_dummy_big_skin1.tres" id="2_5uy6h"]
+[ext_resource type="Shape2D" uid="uid://t68e1ifmcm8r" path="res://scripts/enemies_system/twoside_enemy/small/dummy_hitbox_small.tres" id="3_5uy6h"]
+[ext_resource type="Shape2D" uid="uid://bg4p0nm83kdw1" path="res://scripts/enemies_system/twoside_enemy/big/dummy_hitbox_big.tres" id="3_c4w8v"]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1159355459 groups=["Enemies"]]
 z_index = 1
@@ -13,18 +14,18 @@ script = ExtResource("1_md0e3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=380261015]
 texture_filter = 1
 scale = Vector2(3, 3)
-sprite_frames = ExtResource("2_4ra3w")
-animation = &"walk_down"
-autoplay = "walk_down"
+sprite_frames = ExtResource("2_5uy6h")
+animation = &"walk"
+autoplay = "walk"
 
 [node name="BodyHitbox" type="CollisionShape2D" parent="." unique_id=1173405173]
-position = Vector2(0, 1.5)
-shape = ExtResource("3_5uy6h")
+position = Vector2(0, 14)
+shape = ExtResource("3_c4w8v")
 
 [node name="EnterArea" type="Area2D" parent="." unique_id=1499421364]
 
 [node name="EnterHitbox" type="CollisionShape2D" parent="EnterArea" unique_id=1422870721]
-position = Vector2(0, 1.5)
+position = Vector2(1.5, 5)
 shape = ExtResource("3_5uy6h")
 
 [connection signal="enemy_died" from="." to="." method="_on_enemy_died"]

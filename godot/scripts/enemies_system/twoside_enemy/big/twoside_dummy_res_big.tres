@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3 uid="uid://b3givnsyamwjj"]
+
+[ext_resource type="PackedScene" uid="uid://w1j2n0isbllf" path="res://scenes/enemy.tscn" id="1_hh03c"]
+[ext_resource type="Script" uid="uid://cte2r33xftmb2" path="res://scripts/enemies_system/default_enemy/defaut_behavior.gd" id="2_bkb6n"]
+[ext_resource type="Script" uid="uid://bgyuodkoyaba3" path="res://scripts/enemies_system/twoside_enemy/medium/twoside_enemy.gd" id="3_u5hp3"]
+[ext_resource type="Shape2D" uid="uid://bg4p0nm83kdw1" path="res://scripts/enemies_system/twoside_enemy/big/dummy_hitbox_big.tres" id="4_aw1ff"]
+[ext_resource type="Script" uid="uid://c8e2g2hjw7su6" path="res://scripts/enemies_system/enemy_type_data.gd" id="5_ctdnu"]
+
+[resource]
+script = ExtResource("5_ctdnu")
+enemy_script = ExtResource("3_u5hp3")
+name = "Гигант"
+baseScene = ExtResource("1_hh03c")
+hitbox = ExtResource("4_aw1ff")
+hitbox_position = Vector2(0, 14)
+behavior_script = ExtResource("2_bkb6n")
+speed = 105
+health = 4
+metadata/_custom_type_script = "uid://c8e2g2hjw7su6"

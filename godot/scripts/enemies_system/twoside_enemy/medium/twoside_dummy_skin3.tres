@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dts512lyvoy87"]
+
+[ext_resource type="Texture2D" uid="uid://dao1px4myflf6" path="res://assets/sprites/twoside_enemies/ice_zombie_anim_f0.png" id="1_u3kb0"]
+[ext_resource type="Texture2D" uid="uid://dirq0ruu387dk" path="res://assets/sprites/twoside_enemies/ice_zombie_anim_f1.png" id="2_abn1q"]
+[ext_resource type="Texture2D" uid="uid://cgeepy8bc5ni7" path="res://assets/sprites/twoside_enemies/ice_zombie_anim_f2.png" id="3_ygj0p"]
+[ext_resource type="Texture2D" uid="uid://0sekxp5p02m7" path="res://assets/sprites/twoside_enemies/ice_zombie_anim_f3.png" id="4_g3b2t"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_u3kb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_abn1q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ygj0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_g3b2t")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]

@@ -7,6 +7,7 @@ signal enemy_died
 @onready var sprite : AnimatedSprite2D = get_node("AnimatedSprite2D")
 
 var enemy_name : String
+var health : int
 var speed : int
 var behavior : DefaultBehavior
 var target : Node2D
@@ -21,12 +22,14 @@ func read_data(data : EnemyTypeData) -> void:
 	$EnterArea/EnterHitbox.shape = data.hitbox
 	behavior = data.behavior_script.new()
 	speed = data.speed
+	health = data.health
+	$BodyHitbox.position = data.hitbox_position
+	$EnterArea/EnterHitbox.position = data.hitbox_position
 	behavior.setup_behavior(self, target)
 
 
 func _process(delta: float) -> void:
 	pass
-	#animation(behavior.update_behavior(delta))
 	
 func _physics_process(delta: float) -> void:
 	animation(behavior.update_behavior(delta))
@@ -48,7 +51,27 @@ func animation(move_direction : Vector2) -> void:
 			sprite.play()
 
 func get_damage() -> void:
-	die()
+	health -= 1
+	if health == 0 :
+		die()
+	else : 
+		var direction := target.global_position.direction_to(global_position)
+		apply_force(direction * 800.0, 0.3)
+		hit_flash()
+
+func apply_force(force: Vector2, duration: float) -> void:
+	var tween := create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_method(func(v: Vector2):move_and_collide(v * get_physics_process_delta_time()),
+		force, Vector2.ZERO, duration
+	)	
+
+func hit_flash() -> void:
+	sprite.self_modulate = Color(3, 3, 3)
+	var tween = create_tween().tween_property(sprite, "self_modulate", Color.WHITE, 0.3)
+	tween.set_trans(Tween.TRANS_EXPO)
+	tween.set_ease(Tween.EASE_IN)
+
 
 func die() -> void:
 	enemy_died.emit()
@@ -57,4 +80,4 @@ func die() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.has_method("get_damage"):
 		body.get_damage(self)
-		die()
+		get_damage()

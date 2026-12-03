@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://i27vbtsxnq5e"]
+
+[ext_resource type="Texture2D" uid="uid://caipsukklvjc1" path="res://assets/sprites/twoside_enemies/doc_run_anim_f0.png" id="1_kgaqb"]
+[ext_resource type="Texture2D" uid="uid://cpvlc48fia8r" path="res://assets/sprites/twoside_enemies/doc_run_anim_f1.png" id="2_pcqne"]
+[ext_resource type="Texture2D" uid="uid://6p3rr73ek55i" path="res://assets/sprites/twoside_enemies/doc_run_anim_f2.png" id="3_qum0e"]
+[ext_resource type="Texture2D" uid="uid://ersosa454w7o" path="res://assets/sprites/twoside_enemies/doc_run_anim_f3.png" id="4_3cb1f"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kgaqb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pcqne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qum0e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3cb1f")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]

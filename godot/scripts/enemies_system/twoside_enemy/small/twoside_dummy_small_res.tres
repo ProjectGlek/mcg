@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3 uid="uid://2fumgu5xhhql"]
+
+[ext_resource type="PackedScene" uid="uid://w1j2n0isbllf" path="res://scenes/enemy.tscn" id="1_ntruv"]
+[ext_resource type="Script" uid="uid://cte2r33xftmb2" path="res://scripts/enemies_system/default_enemy/defaut_behavior.gd" id="2_1j2yt"]
+[ext_resource type="Script" uid="uid://bgyuodkoyaba3" path="res://scripts/enemies_system/twoside_enemy/medium/twoside_enemy.gd" id="3_mtlyj"]
+[ext_resource type="SpriteFrames" uid="uid://cxurd3xc4gusr" path="res://scripts/enemies_system/twoside_enemy/medium/twoside_dummy_skin1.tres" id="4_d6x34"]
+[ext_resource type="Shape2D" uid="uid://t68e1ifmcm8r" path="res://scripts/enemies_system/twoside_enemy/small/dummy_hitbox_small.tres" id="5_i2eie"]
+[ext_resource type="Script" uid="uid://c8e2g2hjw7su6" path="res://scripts/enemies_system/enemy_type_data.gd" id="6_1yna2"]
+
+[resource]
+script = ExtResource("6_1yna2")
+enemy_script = ExtResource("3_mtlyj")
+name = "Микрочел"
+baseScene = ExtResource("1_ntruv")
+frames = ExtResource("4_d6x34")
+hitbox = ExtResource("5_i2eie")
+hitbox_position = Vector2(1.5, 5)
+behavior_script = ExtResource("2_1j2yt")
+speed = 275
+health = 1
+metadata/_custom_type_script = "uid://c8e2g2hjw7su6"

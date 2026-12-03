@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d0debyl3cy715"]
+
+[ext_resource type="Texture2D" uid="uid://do22f7jq2h0pg" path="res://assets/sprites/twoside_enemies/masked_orc_run_anim_f0.png" id="1_7uako"]
+[ext_resource type="Texture2D" uid="uid://2246wo72b5r1" path="res://assets/sprites/twoside_enemies/masked_orc_run_anim_f1.png" id="2_ion4f"]
+[ext_resource type="Texture2D" uid="uid://mgtgvyhve8t3" path="res://assets/sprites/twoside_enemies/masked_orc_run_anim_f2.png" id="3_rhyrj"]
+[ext_resource type="Texture2D" uid="uid://jx3m2pe4ju1b" path="res://assets/sprites/twoside_enemies/masked_orc_run_anim_f3.png" id="4_qsmg3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7uako")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ion4f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rhyrj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qsmg3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]

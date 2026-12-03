@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3 uid="uid://cal2q4v2qd158"]
+
+[ext_resource type="PackedScene" uid="uid://w1j2n0isbllf" path="res://scenes/enemy.tscn" id="1_bu2t6"]
+[ext_resource type="Script" uid="uid://cte2r33xftmb2" path="res://scripts/enemies_system/default_enemy/defaut_behavior.gd" id="2_6ujli"]
+[ext_resource type="Script" uid="uid://b2n7r06mr12cp" path="res://scripts/enemies_system/zombie_enemy/zombie_enemy.gd" id="3_6ujli"]
+[ext_resource type="SpriteFrames" uid="uid://dl1u3bb8ycsm8" path="res://scripts/enemies_system/zombie_enemy/undead_enemy_frames.tres" id="3_idofm"]
+[ext_resource type="Shape2D" uid="uid://cefimo7sbbn7p" path="res://scripts/enemies_system/default_enemy/default_enemy_shape.tres" id="4_47fpy"]
+[ext_resource type="Script" uid="uid://c8e2g2hjw7su6" path="res://scripts/enemies_system/enemy_type_data.gd" id="5_f015v"]
+
+[resource]
+script = ExtResource("5_f015v")
+enemy_script = ExtResource("3_6ujli")
+name = "Зомби"
+baseScene = ExtResource("1_bu2t6")
+frames = ExtResource("3_idofm")
+hitbox = ExtResource("4_47fpy")
+behavior_script = ExtResource("2_6ujli")
+speed = 40
+metadata/_custom_type_script = "uid://c8e2g2hjw7su6"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_6hjux")
 name = "Пулемет"
-description = "Много спермы"
+description = "Чаще стреляет"
 property = "shot_kd"
-value = -0.35
+value = -0.15
 metadata/_custom_type_script = "uid://p5rj118xggf"

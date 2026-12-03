@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://qleuyxom1cdy" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://4jdj872k5qo7" path="res://scenes/bullet.tscn" id="3_85g3d"]
 [ext_resource type="Texture2D" uid="uid://cjddiet3t547k" path="res://assets/sprites/test_tile2.png" id="5_o6xl0"]
-[ext_resource type="Script" uid="uid://d3t11vkfyb7f" path="res://scripts/enemies_system/default_enemy/offscreen_spawner.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://d3t11vkfyb7f" path="res://scripts/enemies_system/offscreen_spawner.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://i7kfwu6vugin" path="res://scenes/Drop.tscn" id="6_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://dd25acelf2j24" path="res://assets/sprites/flower1.png" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://deswitbe711s5" path="res://scripts/enemies_system/enemy_factory.gd" id="6_y6deb"]
@@ -14,13 +14,16 @@
 [ext_resource type="Texture2D" uid="uid://bd7mtm3wp3u5l" path="res://assets/sprites/pugalo.png" id="8_tipki"]
 [ext_resource type="FontFile" uid="uid://cbnn3k50mx0gv" path="res://assets/fonts/uni-sans.heavy-caps.otf" id="8_trceg"]
 [ext_resource type="Resource" uid="uid://c1nr3ivabp6se" path="res://scripts/enemies_system/default_enemy/default_enemy.tres" id="8_vxglm"]
-[ext_resource type="Resource" uid="uid://cal2q4v2qd158" path="res://scripts/enemies_system/default_enemy/undead_enemy.tres" id="9_2wyq8"]
+[ext_resource type="Resource" uid="uid://cal2q4v2qd158" path="res://scripts/enemies_system/zombie_enemy/zombie_enemy.tres" id="9_2wyq8"]
 [ext_resource type="Script" uid="uid://beyc3awhvqix6" path="res://addons/pipalo_lite/pipalo_safe_area.gd" id="9_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://dlkw5crbcpeh6" path="res://assets/ui/ButtonText_Large_Blue_Round.png" id="9_trceg"]
 [ext_resource type="Script" uid="uid://ccxn4bvguq56q" path="res://addons/pipalo_lite/pipalo_joystick.gd" id="10_jkv2x"]
 [ext_resource type="Resource" uid="uid://c4jnlpj71p81f" path="res://scripts/enemies_system/default_enemy/magma_enemy.tres" id="10_vxglm"]
+[ext_resource type="Resource" uid="uid://c7n1vmasebb81" path="res://scripts/enemies_system/twoside_enemy/medium/twoside_dummy_res.tres" id="12_2f3dj"]
 [ext_resource type="Texture2D" uid="uid://bum4bfe0uyaw5" path="res://assets/sprites/Violet_crystal3.png" id="12_jbj1t"]
+[ext_resource type="Resource" uid="uid://2fumgu5xhhql" path="res://scripts/enemies_system/twoside_enemy/small/twoside_dummy_small_res.tres" id="13_yq6so"]
 [ext_resource type="PackedScene" uid="uid://dkj2fegn6bqfm" path="res://scenes/shop_item.tscn" id="14_dp3eg"]
+[ext_resource type="Resource" uid="uid://b3givnsyamwjj" path="res://scripts/enemies_system/twoside_enemy/big/twoside_dummy_res_big.tres" id="14_fv21b"]
 [ext_resource type="Script" uid="uid://s2bsyfdhln3s" path="res://scripts/store_grid.gd" id="14_yc10j"]
 [ext_resource type="Resource" uid="uid://b67wm4oemkivj" path="res://assets/pink_skin.tres" id="15_0ld40"]
 [ext_resource type="Resource" uid="uid://by4qtqpn4p4fn" path="res://assets/default_skin.tres" id="16_pm3ni"]
@@ -166,8 +169,29 @@ offset_right = 573.0
 offset_bottom = 1504.0
 color = Color(0.59364545, 0.47719455, 0.015129997, 1)
 
+[node name="Label" type="Label" parent="Background" unique_id=1692028154]
+offset_left = -759.0
+offset_top = -849.0
+offset_right = -14.0
+offset_bottom = -796.0
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 52
+text = "ТЕКСТ ЧТОБЫ НЕ БЫЛО ПУСТО"
+
+[node name="Label2" type="Label" parent="Background" unique_id=408588973]
+offset_left = 863.0
+offset_top = -830.0
+offset_right = 1608.0
+offset_bottom = -777.0
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 52
+text = "ТУТ СТОРОНА ДЛЯ КРУТЫХ"
+
 [node name="Player" parent="." unique_id=526779074 instance=ExtResource("1_o5qli")]
 z_index = 5
+speed = 350
 bullet = ExtResource("3_85g3d")
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=409386160]
@@ -179,7 +203,7 @@ script = ExtResource("5_tbgi4")
 Factory = NodePath("../EnemyFactory")
 Drop = ExtResource("6_jkv2x")
 Target = NodePath("../Player")
-MaxMobs = 3
+MaxMobs = 2
 metadata/_custom_type_script = "uid://d3t11vkfyb7f"
 
 [node name="EnemyFactory" type="Node" parent="." unique_id=1471484235]
@@ -187,6 +211,9 @@ script = ExtResource("6_y6deb")
 EnemyTypes = Dictionary[String, ExtResource("7_2wyq8")]({
 "default": ExtResource("8_vxglm"),
 "magma": ExtResource("10_vxglm"),
+"twoside_dummy": ExtResource("12_2f3dj"),
+"twoside_dummy_big": ExtResource("14_fv21b"),
+"twoside_dummy_small": ExtResource("13_yq6so"),
 "undead": ExtResource("9_2wyq8")
 })
 metadata/_custom_type_script = "uid://deswitbe711s5"

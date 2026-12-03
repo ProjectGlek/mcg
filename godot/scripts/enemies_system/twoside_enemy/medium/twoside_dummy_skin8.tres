@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dsqjsqbqmpfkv"]
+
+[ext_resource type="Texture2D" uid="uid://d1u33axsjcdyj" path="res://assets/sprites/twoside_enemies/wogol_run_anim_f0.png" id="1_taprt"]
+[ext_resource type="Texture2D" uid="uid://dqtjsqptg513w" path="res://assets/sprites/twoside_enemies/wogol_run_anim_f1.png" id="2_1b8ha"]
+[ext_resource type="Texture2D" uid="uid://c1jfsf7g8xby1" path="res://assets/sprites/twoside_enemies/wogol_run_anim_f2.png" id="3_ki4mg"]
+[ext_resource type="Texture2D" uid="uid://vy15ggsdtiq8" path="res://assets/sprites/twoside_enemies/wogol_run_anim_f3.png" id="4_vu173"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_taprt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1b8ha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ki4mg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vu173")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]

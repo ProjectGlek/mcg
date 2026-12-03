@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bys7mwf0g7kya"]
+
+[ext_resource type="Texture2D" uid="uid://ped0w5hwsp63" path="res://assets/sprites/twoside_enemies/angel_run_anim_f0.png" id="1_y2squ"]
+[ext_resource type="Texture2D" uid="uid://ceqjq7j5c845r" path="res://assets/sprites/twoside_enemies/angel_run_anim_f1.png" id="2_mevlw"]
+[ext_resource type="Texture2D" uid="uid://cq3yxcsbwpets" path="res://assets/sprites/twoside_enemies/angel_run_anim_f2.png" id="3_h5mwl"]
+[ext_resource type="Texture2D" uid="uid://cqtbb4bw81gyo" path="res://assets/sprites/twoside_enemies/angel_run_anim_f3.png" id="4_626nb"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_y2squ")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mevlw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h5mwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_626nb")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 14.0
+}]

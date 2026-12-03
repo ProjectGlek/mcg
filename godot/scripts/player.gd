@@ -14,7 +14,7 @@ var bullet_kd : bool = false
 var hp_bar : ProgressBar
 var regen_kd : float = 5
 var alive : bool = true
-var shot_kd : float = 1
+var shot_kd : float = 0.9
 var bullet_scale : float = 1
 #Exp module
 signal new_level(level : int)
@@ -43,7 +43,7 @@ func apply_skill(name : String, value : float) -> void:
 		speed += value
 	elif name == "shot_kd":
 		shot_kd += value
-		shot_kd = clamp(shot_kd, 0.1, 10)
+		shot_kd = clamp(shot_kd, 0.3, 10)
 	elif name == "size":
 		$AnimatedSprite2D.scale += Vector2(value, value)
 		$CollisionShape2D.scale += Vector2(value, value)
@@ -111,6 +111,7 @@ func get_damage(source: Node2D) -> void:
 	regen_kd = 5
 	if hp_bar.value == hp_bar.min_value:
 		player_died.emit()
+	
 	
 func regen() -> void:
 	if hp_bar.value < hp_bar.max_value:

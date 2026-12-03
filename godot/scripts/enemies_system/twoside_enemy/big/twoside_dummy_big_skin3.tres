@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://gdcfxrkvr1jw"]
+
+[ext_resource type="Texture2D" uid="uid://hniqu3rv0doq" path="res://assets/sprites/twoside_enemies/ogre_run_anim_f0.png" id="1_tukbh"]
+[ext_resource type="Texture2D" uid="uid://dxrm5lf2vxyxs" path="res://assets/sprites/twoside_enemies/ogre_run_anim_f1.png" id="2_43snk"]
+[ext_resource type="Texture2D" uid="uid://d1jedleqx87dh" path="res://assets/sprites/twoside_enemies/ogre_run_anim_f2.png" id="3_38ggi"]
+[ext_resource type="Texture2D" uid="uid://c2k1jg0sdu5ft" path="res://assets/sprites/twoside_enemies/ogre_run_anim_f3.png" id="4_usr1e"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tukbh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_43snk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_38ggi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_usr1e")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
