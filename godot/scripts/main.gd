@@ -1,5 +1,8 @@
 extends Node
 
+signal game_started
+signal game_over
+
 var score : int = 0
 @export var drops : int = 0
 var skins : Array[ShopItem]
@@ -15,6 +18,7 @@ func _ready() -> void:
 	skins.append($LoseMenu/StoreGrid/DefaultSkin)
 	exp_bar.value = 0
 	change_drop(0)
+	game_started.emit()
 	
 
 func _process(delta: float) -> void:
@@ -63,6 +67,7 @@ func _on_player_player_died() -> void:
 	$LoseMenu/FinalScore.text = "ИТОГОВЫЙ СЧЁТ: " + str(score)
 	get_tree().call_group("Enemies", "queue_free")
 	get_tree().call_group("Drops", "queue_free")
+	game_over.emit()
 
 
 func _on_restart_pressed() -> void:
@@ -79,6 +84,7 @@ func _on_restart_pressed() -> void:
 	$Player.hp_bar.hide()
 	#get_tree().paused = false
 	#reset_joystick_actions()
+	game_started.emit()
 	
 
 func reset_joystick_actions() -> void:

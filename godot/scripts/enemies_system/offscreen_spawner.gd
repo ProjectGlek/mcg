@@ -16,6 +16,45 @@ signal drop_picked
 ## Максимальная продолжительность одного тика в секундах
 @export var MaxTick : float
 
+##Waves settings
+@onready var WaveInfo := $WaveUI/WaveUIContainer/WaveInfo
+@onready var WaveBar := $WaveUI/WaveUIContainer/WaveBar
+
+var wave_value = 0
+var spawned = 0
+var wave_number = 1
+
+func _on_game_over() -> void:
+	wave_value = 0
+	spawned = 0
+	wave_number = 1
+
+
+func _on_game_started() -> void:
+	update_wave_info(0)
+	wait_time = 1
+
+func update_wave_info(killed : int) -> void : 
+	wave_value += killed
+	if wave_value >= 100 :
+		WaveInfo.text = "Волна: " + str(wave_number)
+		next_wave()
+	WaveBar.value = wave_value
+	
+func next_wave() -> void :
+	wave_number += 1
+	wave_value = 0
+	spawned = 0
+	if wait_time >= 0.1 :
+		wait_time -= 0.1 
+	if wait_time >= 0.8 :
+		WaveInfo.add_theme_color_override("font_color", Color.WHITE)	
+	elif wait_time >= 0.5 :
+		WaveInfo.add_theme_color_override("font_color", Color.YELLOW)	
+	else :
+		WaveInfo.add_theme_color_override("font_color", Color.RED)	
+##
+
 func _ready() -> void:
 	pass
 
@@ -24,12 +63,18 @@ func _process(delta: float) -> void:
 
 func _on_timeout() -> void:
 	for i in range(MaxMobs):
+		if spawned >= 100: return
 		spawn_mob() 
+		spawned += 1
 	var roll := randi_range(1, 10)
 	if roll == 1:
+		if spawned >= 100: return
 		spawn_big_mob()
+		spawned += 1
 	elif roll <= 5:
+		if spawned >= 100: return
 		spawn_small_mob()
+		spawned += 1
 
 func spawn_mob() -> void :
 	var enemy_data = Factory.EnemyTypes["twoside_dummy"]
@@ -53,6 +98,7 @@ func create_spawn_pos() -> Vector2:
 	return position
 
 func instance_died(instance) -> void:
+	update_wave_info(1)
 	if randi_range(1, 3) == 1:
 		var drop := Drop.instantiate()
 		drop.global_position = instance.global_position

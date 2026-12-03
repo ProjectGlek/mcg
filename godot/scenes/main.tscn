@@ -31,6 +31,22 @@
 [ext_resource type="Resource" uid="uid://d4g5mvumcovdv" path="res://assets/socks_skin.tres" id="19_jscy8"]
 [ext_resource type="PackedScene" uid="uid://c6ivdumu5tvql" path="res://scenes/skill_item.tscn" id="20_pm3ni"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv21b"]
+bg_color = Color(0.20399635, 0.20399635, 0.20399635, 1)
+skew = Vector2(0.45, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 2
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tel4y"]
+bg_color = Color(0.11764706, 0.8862745, 0.99607843, 1)
+skew = Vector2(0.45, 0)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tbgi4"]
 texture = ExtResource("5_o6xl0")
 texture_region_size = Vector2i(32, 32)
@@ -197,7 +213,6 @@ bullet = ExtResource("3_85g3d")
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=409386160]
 
 [node name="MobSpawner" type="Timer" parent="." unique_id=1844877736 node_paths=PackedStringArray("Factory", "Target")]
-wait_time = 1.0039999999999998
 autostart = true
 script = ExtResource("5_tbgi4")
 Factory = NodePath("../EnemyFactory")
@@ -205,6 +220,36 @@ Drop = ExtResource("6_jkv2x")
 Target = NodePath("../Player")
 MaxMobs = 2
 metadata/_custom_type_script = "uid://d3t11vkfyb7f"
+
+[node name="WaveUI" type="CanvasLayer" parent="MobSpawner" unique_id=1732211701]
+
+[node name="WaveUIContainer" type="HBoxContainer" parent="MobSpawner/WaveUI" unique_id=699936912]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -242.785
+offset_top = 80.0
+offset_right = -33.78479
+offset_bottom = 119.99998
+grow_horizontal = 0
+theme_override_constants/separation = 15
+
+[node name="WaveInfo" type="Label" parent="MobSpawner/WaveUI/WaveUIContainer" unique_id=69092730]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 22
+text = "Волна: 1"
+
+[node name="WaveBar" type="ProgressBar" parent="MobSpawner/WaveUI/WaveUIContainer" unique_id=20472828]
+custom_minimum_size = Vector2(200, 22)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_fv21b")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tel4y")
+step = 1.0
+value = 37.0
+show_percentage = false
 
 [node name="EnemyFactory" type="Node" parent="." unique_id=1471484235]
 script = ExtResource("6_y6deb")
@@ -662,6 +707,8 @@ texture = ExtResource("8_tipki")
 wait_time = 3.0
 autostart = true
 
+[connection signal="game_over" from="." to="MobSpawner" method="_on_game_over"]
+[connection signal="game_started" from="." to="MobSpawner" method="_on_game_started"]
 [connection signal="new_level" from="Player" to="." method="_on_player_new_level"]
 [connection signal="player_died" from="Player" to="." method="_on_player_player_died"]
 [connection signal="drop_picked" from="MobSpawner" to="." method="_on_mob_drop_picked"]

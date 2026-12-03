@@ -15,5 +15,5 @@ hitbox = ExtResource("4_aw1ff")
 hitbox_position = Vector2(0, 14)
 behavior_script = ExtResource("2_bkb6n")
 speed = 105
-health = 4
+health = 6
 metadata/_custom_type_script = "uid://c8e2g2hjw7su6"
