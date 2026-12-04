@@ -1,0 +1,89 @@
+.sidebar:has(.sidebar-builds),
+body.sticky .sidebar:has(.sidebar-builds) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sidebar:has(.sidebar-builds) .sidebar-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.sidebar:has(.sidebar-builds) .search { max-height: 55%; overflow-y: auto; }
+.sidebar:has(.sidebar-builds) .sidebar-nav li:has(> .builds-source) { display: none; }
+.sidebar-builds {
+  flex: none;
+  margin-top: auto;
+  padding: .7rem var(--_sidebar-inset, 1rem) max(.7rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--sidebar-border-color);
+  background: var(--sidebar-bg);
+}
+.sidebar-builds a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .6rem .85rem;
+  border-inline-start: 3px solid #9b8cff;
+  border-radius: .35rem;
+  background: color-mix(in srgb, #9b8cff 13%, var(--sidebar-bg));
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.sidebar-builds a:hover, .sidebar-builds a[aria-current="page"] {
+  background: color-mix(in srgb, #9b8cff 32%, var(--sidebar-bg));
+}
+.sidebar-builds svg { width: 1.25rem; height: 1.25rem; }
+
+.build-catalog {
+  --build-purple: light-dark(#6348b8, #b9a8ff);
+  --build-on-purple: light-dark(#fff, #25193e);
+  --build-muted: color-mix(in srgb, currentColor 72%, var(--color-bg));
+  --build-edge: color-mix(in srgb, var(--color-text) 23%, var(--color-bg));
+  max-width: 44rem;
+}
+.build-catalog [hidden] { display: none; }
+.build-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--build-edge);
+}
+.build-heading small, .build-columns, .build-row time, .build-actions small { color: var(--build-muted); }
+.markdown-section .build-heading h1 { margin: .2rem 0 0; font-size: clamp(2rem, 5vw, 2.85rem); line-height: 1.12; }
+.build-cat {
+  width: 3.5rem; height: 2.5rem;
+  background: url("media/builds-cat.png") center bottom 3px / 2rem 2rem no-repeat,
+              radial-gradient(ellipse closest-side, #a992e777 90%, transparent) center bottom / 100% 5px no-repeat;
+  image-rendering: pixelated;
+}
+.build-columns { display: flex; justify-content: space-between; padding: 1.45rem .85rem .45rem; font-size: .85rem; }
+.build-picker fieldset { display: grid; gap: .4rem; padding: 0; margin: 0; min-width: 0; border: 0; }
+.build-row {
+  display: flex; align-items: center; gap: .65rem; min-height: 3.25rem;
+  padding: .5rem .85rem; border: 1px solid var(--build-edge); border-radius: .4rem;
+  cursor: pointer;
+}
+.build-row:hover { background: color-mix(in srgb, #9b8cff 6%, var(--color-bg)); }
+.build-row:has(:checked) { background: color-mix(in srgb, #9b8cff 12%, var(--color-bg)); border-color: var(--build-purple); }
+.build-row input[type=radio] { appearance: auto; background: none; margin: 0; accent-color: var(--build-purple); }
+.build-row time { margin-inline-start: auto; font-size: .9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.build-new { padding: .1rem .5rem; border-radius: 1rem; background: color-mix(in srgb, #9b8cff 22%, var(--color-bg)); color: var(--build-purple); font-size: .75rem; font-weight: 650; }
+.build-actions { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin-top: 1.35rem; }
+.build-catalog button, .build-stage button { padding: .65rem 1rem; margin: 0; border: 0; border-radius: .4rem; font: inherit; font-weight: 650; cursor: pointer; }
+.build-actions .build-play { display: inline-flex; align-items: center; gap: .55rem; color: var(--build-on-purple); background: var(--build-purple); }
+.build-play:hover { filter: brightness(1.08); }
+.build-catalog .build-retry { color: inherit; background: var(--sidebar-level-2); }
+.build-player[open] { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; padding: 0; background: #121116; }
+.build-player::backdrop, .build-stage { background: #121116; }
+.build-stage { position: relative; width: 100%; height: 100%; }
+.build-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.build-stage .build-back {
+  position: absolute; right: max(.6rem, env(safe-area-inset-right)); bottom: max(.6rem, env(safe-area-inset-bottom));
+  background: #24222bea; color: #fff; border: 1px solid #ffffff55; font-size: .85rem;
+}
+@media (max-width: 480px) {
+  .build-row { gap: .4rem; padding-inline: .55rem; }
+  .build-row time { font-size: .8rem; }
+}
