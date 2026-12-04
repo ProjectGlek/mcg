@@ -22,7 +22,7 @@
     else link.removeAttribute('aria-current');
   }
 
-  function playBuild(version, trigger) {
+  function playBuild({ version, folder }, trigger) {
     if (closePlayer) return;
     const dialog = document.createElement('dialog');
     dialog.className = 'build-player';
@@ -56,31 +56,37 @@
     // viewport on browsers where native fullscreen is unavailable or declined.
     const request = stage.requestFullscreen || stage.webkitRequestFullscreen;
     try { request?.call(stage)?.catch(() => {}); } catch { /* The modal is already open. */ }
-    frame.src = new URL(encodeURIComponent(version) + '/index.html', catalogURL).href;
+    frame.src = new URL(encodeURIComponent(folder) + '/index.html', catalogURL).href;
     frame.focus();
   }
 
   function makeRow(build, newest) {
     const row = document.createElement('label');
     row.className = 'build-row';
+    const choice = document.createElement('span');
+    choice.className = 'build-choice';
     const radio = document.createElement('input');
     radio.type = 'radio';
-    radio.name = 'version';
-    radio.value = build.version;
+    radio.name = 'build';
+    radio.value = build.folder;
+    radio.setAttribute('aria-label', build.version);
     radio.checked = newest;
     const version = document.createElement('strong');
     version.textContent = build.version;
-    row.append(radio, version);
+    choice.append(radio, version);
     if (newest) {
       const badge = document.createElement('span');
       badge.className = 'build-new';
       badge.textContent = 'Новый';
-      row.append(badge);
+      choice.append(badge);
     }
+    const info = document.createElement('span');
+    info.className = 'build-info';
+    info.textContent = build.info || '—';
     const date = document.createElement('time');
     date.dateTime = build.date;
     date.textContent = dates.format(new Date(build.date + 'T00:00:00Z'));
-    row.append(date);
+    row.append(choice, info, date);
     return row;
   }
 
@@ -89,8 +95,10 @@
     const retry = root.querySelector('.build-retry');
     const form = root.querySelector('form');
     const button = form.querySelector('button');
+    const byFolder = new Map();
+    const selectedBuild = () => byFolder.get(form.elements.build.value);
     function select() {
-      button.querySelector('[data-play-label]').textContent = 'Играть в ' + form.elements.version.value;
+      button.querySelector('[data-play-label]').textContent = 'Играть в ' + selectedBuild().version;
     }
     async function load() {
       retry.hidden = true;
@@ -105,6 +113,7 @@
           status.textContent = 'Опубликованных билдов пока нет.';
           return;
         }
+        builds.forEach(build => byFolder.set(build.folder, build));
         form.querySelector('fieldset').replaceChildren(...builds.map((build, index) => makeRow(build, index === 0)));
         select();
         status.hidden = true;
@@ -117,7 +126,7 @@
     form.addEventListener('change', select);
     form.addEventListener('submit', event => {
       event.preventDefault();
-      playBuild(form.elements.version.value, button);
+      playBuild(selectedBuild(), button);
     });
     retry.addEventListener('click', load);
     load();

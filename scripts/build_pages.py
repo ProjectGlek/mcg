@@ -4,27 +4,39 @@ import hashlib
 import json
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import date
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-VERSION = re.compile(r"v?(\d+(?:\.\d+)*)")
 
 
-def publication_date(entry):
-    # A fresh checkout changes file mtimes. Use the first commit of this export.
-    history = subprocess.check_output(
-        ["git", "log", "--follow", "--diff-filter=A", "--format=%cI", "--",
-         entry.relative_to(ROOT).as_posix()], cwd=ROOT, text=True,
-    ).splitlines()
-    if history:
-        return datetime.fromisoformat(history[-1]).astimezone(timezone.utc).date().isoformat()
-    return datetime.fromtimestamp(entry.stat().st_mtime, timezone.utc).date().isoformat()
+def read_build(folder):
+    config = folder / "build.json"
+    try:
+        data = json.loads(config.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise ValueError(f"Could not read {config}: {error}") from error
+
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected a JSON object in {config}")
+    version = data.get("version")
+    info = data.get("info", "")
+    release_date = data.get("date")
+    if not isinstance(version, str) or not version.strip():
+        raise ValueError(f"Expected a non-empty version in {config}")
+    if not isinstance(info, str):
+        raise ValueError(f"Expected info to be a text string in {config}")
+    try:
+        if date.fromisoformat(release_date).isoformat() != release_date:
+            raise ValueError
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"Expected a valid date in YYYY-MM-DD format in {config}") from error
+
+    return {"folder": folder.name, "version": version.strip(), "info": info, "date": release_date}
 
 
 def publish_export(source, builds):
@@ -55,7 +67,6 @@ def publish_export(source, builds):
         raise ValueError(f"Missing HTML head in {entry}")
     redirect = f'<script src="../../scripts/build-wasm.js" data-shared="../_engine/{shared.name}"></script>'
     (dest / entry.name).write_text(html[:head.end()] + "\n" + redirect + html[head.end():], encoding="utf-8")
-    return {"version": source.name, "date": publication_date(entry)}
 
 
 def build_site(output):
@@ -69,15 +80,13 @@ def build_site(output):
     builds = output / "builds"
     builds.mkdir()
     sources = DOCS / "builds"
-    releases = []
-    for folder in sources.glob("*/"):
-        match = VERSION.fullmatch(folder.name)
-        if not match:
-            raise ValueError(f"Expected a build folder such as v0.4, got {folder.name!r}")
-        releases.append((tuple(map(int, match[1].split("."))), folder))
-    releases.sort(reverse=True)
-    catalog = [publish_export(folder, builds) for _, folder in releases]
-    (builds / "manifest.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
+    catalog = [read_build(folder) for folder in sources.glob("*/")]
+    catalog.sort(key=lambda build: (build["date"], build["folder"]), reverse=True)
+    for build in catalog:
+        publish_export(sources / build["folder"], builds)
+    (builds / "manifest.json").write_text(
+        json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+    )
     return len(catalog)
 
 
