@@ -206,7 +206,6 @@ theme_override_font_sizes/font_size = 52
 text = "ТУТ СТОРОНА ДЛЯ КРУТЫХ"
 
 [node name="Player" parent="." unique_id=526779074 instance=ExtResource("1_o5qli")]
-z_index = 5
 speed = 350
 bullet = ExtResource("3_85g3d")
 
@@ -707,7 +706,6 @@ texture = ExtResource("8_tipki")
 wait_time = 3.0
 autostart = true
 
-[connection signal="game_over" from="." to="MobSpawner" method="_on_game_over"]
 [connection signal="game_started" from="." to="MobSpawner" method="_on_game_started"]
 [connection signal="new_level" from="Player" to="." method="_on_player_new_level"]
 [connection signal="player_died" from="Player" to="." method="_on_player_player_died"]

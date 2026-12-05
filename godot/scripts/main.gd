@@ -79,12 +79,12 @@ func _on_restart_pressed() -> void:
 	$PauseMenu.hide()
 	score = 0
 	score_lable.text = "СЧЁТ: " + str(score)
-	$MobSpawner.start()
 	$Player.alive = true
 	$Player.hp_bar.hide()
 	#get_tree().paused = false
 	#reset_joystick_actions()
 	game_started.emit()
+	$MobSpawner.start()
 	
 
 func reset_joystick_actions() -> void:

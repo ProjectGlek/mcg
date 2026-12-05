@@ -15,6 +15,7 @@ var hp_bar : ProgressBar
 var regen_kd : float = 5
 var alive : bool = true
 var shot_kd : float = 0.9
+@export var shooting_radius : int = 300
 var bullet_scale : float = 1
 #Exp module
 signal new_level(level : int)
@@ -61,7 +62,13 @@ func _ready() -> void:
 	sprite = get_node("AnimatedSprite2D")
 	hp_bar = $HPBar
 
-
+func _draw() -> void:
+	var step := TAU / 16.0
+	for i in range(16):
+		var start := i * step
+		var color := Color.WHITE
+		color.a = 0.13
+		draw_arc(Vector2.ZERO, shooting_radius, start, start + step * 0.6, 2, color, 15, true)
 
 func _process(delta: float) -> void:
 	shoot()
@@ -126,8 +133,11 @@ func shoot() -> void:
 		return
 	var instace := bullet.instantiate()
 	instace.scale = Vector2(bullet_scale, bullet_scale)
+	instace.global_position = global_position
 	instace.start = global_position
 	instace.target = target
+	instace.last_seen = target.position
+	instace.last_been = global_position
 	get_tree().current_scene.add_child(instace)
 	bullet_kd = true
 	await get_tree().create_timer(shot_kd).timeout
@@ -145,7 +155,10 @@ func get_nearest_enemy() -> Node2D:
 		if distance < nearest_distance:
 			nearest_distance = distance
 			nearest_enemy = enemy
-
+	if nearest_enemy != null :
+		var distance = global_position.distance_to(nearest_enemy.global_position)
+		if distance > shooting_radius :
+			return null
 	return nearest_enemy
 	
 func set_skin(skin_name: String) -> void:

@@ -8,14 +8,17 @@ var progress : float = 0
 var last_seen : Vector2
 var last_been : Vector2
 var hit : bool = false
+var time_left : float = 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	time_left -= delta
+	if time_left <= 0 :
+		queue_free()
 	if target == null: 
 		if not hit :
 			position += (last_seen - last_been).normalized() * speed * delta
