@@ -38,6 +38,7 @@ body.sticky .sidebar:has(.sidebar-builds) {
 .build-catalog {
   --build-purple: light-dark(#6348b8, #b9a8ff);
   --build-on-purple: light-dark(#fff, #25193e);
+  --build-current: light-dark(#267451, #8bd7ae);
   --build-muted: color-mix(in srgb, currentColor 72%, var(--color-bg));
   --build-edge: color-mix(in srgb, var(--color-text) 23%, var(--color-bg));
   --build-columns: minmax(7.75rem, 1fr) minmax(0, 3fr) max-content;
@@ -75,12 +76,20 @@ body.sticky .sidebar:has(.sidebar-builds) {
 }
 .build-row:hover { background: color-mix(in srgb, #9b8cff 6%, var(--color-bg)); }
 .build-row:has(:checked) { background: color-mix(in srgb, #9b8cff 12%, var(--color-bg)); border-color: var(--build-purple); }
+.build-row-current {
+  background: color-mix(in srgb, var(--build-current) 10%, var(--color-bg));
+  border-color: var(--build-current);
+}
+.build-row-current:hover, .build-row-current:has(:checked) {
+  background: color-mix(in srgb, var(--build-current) 18%, var(--color-bg));
+  border-color: var(--build-current);
+}
 .build-choice { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; min-width: 0; }
 .build-choice strong, .build-info { overflow-wrap: anywhere; }
 .build-info { white-space: pre-wrap; }
 .build-row input[type=radio] { appearance: auto; background: none; margin: 0; accent-color: var(--build-purple); }
 .build-row time { justify-self: end; font-size: .9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.build-new { padding: .1rem .5rem; border-radius: 1rem; background: color-mix(in srgb, #9b8cff 22%, var(--color-bg)); color: var(--build-purple); font-size: .75rem; font-weight: 650; }
+.build-current-badge { padding: .1rem .5rem; border-radius: 1rem; background: color-mix(in srgb, var(--build-current) 10%, transparent); color: var(--build-current); font-size: .75rem; font-weight: 650; }
 .build-actions { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin-top: 1.35rem; }
 .build-catalog button, .build-stage button { padding: .65rem 1rem; margin: 0; border: 0; border-radius: .4rem; font: inherit; font-weight: 650; cursor: pointer; }
 .build-actions .build-play { display: inline-flex; align-items: center; gap: .55rem; color: var(--build-on-purple); background: var(--build-purple); }

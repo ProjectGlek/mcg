@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://deswitbe711s5" path="res://scripts/enemies_system/enemy_factory.gd" id="6_y6deb"]
 [ext_resource type="Script" uid="uid://c8e2g2hjw7su6" path="res://scripts/enemies_system/enemy_type_data.gd" id="7_2wyq8"]
 [ext_resource type="Texture2D" uid="uid://w6kdne7a6ukx" path="res://assets/ui/PremadeButtons_Menu.png" id="7_choun"]
-[ext_resource type="PackedScene" uid="uid://b4mp16egl00h3" path="res://scenes/rock.tscn" id="7_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://bd7mtm3wp3u5l" path="res://assets/sprites/pugalo.png" id="8_tipki"]
 [ext_resource type="FontFile" uid="uid://cbnn3k50mx0gv" path="res://assets/fonts/uni-sans.heavy-caps.otf" id="8_trceg"]
 [ext_resource type="Resource" uid="uid://c1nr3ivabp6se" path="res://scripts/enemies_system/default_enemy/default_enemy.tres" id="8_vxglm"]
@@ -30,6 +29,15 @@
 [ext_resource type="Resource" uid="uid://cyseqepo6uwx0" path="res://assets/glowing_skin.tres" id="17_yc10j"]
 [ext_resource type="Resource" uid="uid://d4g5mvumcovdv" path="res://assets/socks_skin.tres" id="19_jscy8"]
 [ext_resource type="PackedScene" uid="uid://c6ivdumu5tvql" path="res://scenes/skill_item.tscn" id="20_pm3ni"]
+[ext_resource type="Texture2D" uid="uid://cdqinp3vokfr0" path="res://assets/sprites/magic_circle_dark_shadow.png" id="30_pibwh"]
+[ext_resource type="Texture2D" uid="uid://tpgl6tipfl60" path="res://assets/sprites/magic_circle2_dark_shadow.png" id="31_c6pm6"]
+[ext_resource type="Texture2D" uid="uid://c73woc7pc60mi" path="res://assets/sprites/Dark_totem_dark_shadow4.png" id="32_5he1u"]
+[ext_resource type="Texture2D" uid="uid://ba0vwpm61c6or" path="res://assets/sprites/Dinosaur_skeleton_part1_dark_shadow.png" id="33_5poiv"]
+[ext_resource type="Texture2D" uid="uid://cc7wvnr044pse" path="res://assets/sprites/Dinosaur_skeleton_part2_dark_shadow.png" id="34_2cjbq"]
+[ext_resource type="Texture2D" uid="uid://ckw056yknnrqp" path="res://assets/sprites/Demon_scull_dark_shadow.png" id="35_chjal"]
+[ext_resource type="Texture2D" uid="uid://d4fwy0i1sq0s2" path="res://assets/sprites/Dark_totem_dark_shadow2.png" id="36_cjqg0"]
+[ext_resource type="Texture2D" uid="uid://sjcdd7l8utrl" path="res://assets/sprites/mushroom3_dark_shadow1.png" id="37_vchkt"]
+[ext_resource type="Texture2D" uid="uid://db2k4rumvlxk8" path="res://assets/sprites/Dark_totem_dark_shadow3.png" id="38_txyw0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv21b"]
 bg_color = Color(0.20399635, 0.20399635, 0.20399635, 1)
@@ -169,41 +177,21 @@ offset_left = -1060.0
 offset_top = -1285.0
 offset_right = 1970.0
 offset_bottom = -347.0
-color = Color(0.59364545, 0.47719455, 0.015129997, 1)
+color = Color(0.36543208, 0.5582159, 0.043272734, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="Background" unique_id=2053676323]
 offset_left = -462.0
 offset_top = -356.0
 offset_right = 1174.0
 offset_bottom = 1210.0
-color = Color(0.59364545, 0.47719455, 0.015129997, 1)
+color = Color(0.36543208, 0.5582159, 0.043272734, 1)
 
 [node name="ColorRect3" type="ColorRect" parent="Background" unique_id=158178997]
 offset_left = 200.0
 offset_top = 1191.0
 offset_right = 573.0
 offset_bottom = 1504.0
-color = Color(0.59364545, 0.47719455, 0.015129997, 1)
-
-[node name="Label" type="Label" parent="Background" unique_id=1692028154]
-offset_left = -759.0
-offset_top = -849.0
-offset_right = -14.0
-offset_bottom = -796.0
-theme_override_constants/outline_size = 7
-theme_override_fonts/font = ExtResource("8_trceg")
-theme_override_font_sizes/font_size = 52
-text = "ТЕКСТ ЧТОБЫ НЕ БЫЛО ПУСТО"
-
-[node name="Label2" type="Label" parent="Background" unique_id=408588973]
-offset_left = 863.0
-offset_top = -830.0
-offset_right = 1608.0
-offset_bottom = -777.0
-theme_override_constants/outline_size = 7
-theme_override_fonts/font = ExtResource("8_trceg")
-theme_override_font_sizes/font_size = 52
-text = "ТУТ СТОРОНА ДЛЯ КРУТЫХ"
+color = Color(0.36543208, 0.5582159, 0.043272734, 1)
 
 [node name="Player" parent="." unique_id=526779074 instance=ExtResource("1_o5qli")]
 speed = 350
@@ -691,16 +679,72 @@ position = Vector2(928, 983)
 scale = Vector2(4, 4)
 texture = ExtResource("6_tefeu")
 
-[node name="Rock5" parent="Items" unique_id=627370586 instance=ExtResource("7_o6xl0")]
-z_index = 6
-position = Vector2(369, -796)
-
 [node name="Pugalo" type="Sprite2D" parent="Items" unique_id=1078110955]
-z_index = 5
 texture_filter = 1
-position = Vector2(375, -892)
-scale = Vector2(4, 4)
+position = Vector2(-700, -591)
+scale = Vector2(5, 5)
 texture = ExtResource("8_tipki")
+
+[node name="Sprite2D" type="Sprite2D" parent="Items" unique_id=444837814]
+texture_filter = 1
+position = Vector2(715, 758)
+scale = Vector2(4, 4)
+texture = ExtResource("30_pibwh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Items" unique_id=1745606116]
+texture_filter = 1
+position = Vector2(1644, -535)
+scale = Vector2(4, 4)
+texture = ExtResource("31_c6pm6")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Items" unique_id=23165547]
+texture_filter = 1
+position = Vector2(1276, -1014)
+scale = Vector2(4, 4)
+texture = ExtResource("32_5he1u")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Items" unique_id=802755863]
+texture_filter = 1
+position = Vector2(1611, -1009)
+scale = Vector2(4, 4)
+texture = ExtResource("32_5he1u")
+flip_h = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="Items" unique_id=316346346]
+texture_filter = 1
+position = Vector2(555, -799)
+scale = Vector2(4, 4)
+texture = ExtResource("33_5poiv")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Items" unique_id=1329232809]
+texture_filter = 1
+position = Vector2(824, -760)
+scale = Vector2(4, 4)
+texture = ExtResource("34_2cjbq")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Items" unique_id=1706776983]
+texture_filter = 1
+position = Vector2(239, -830)
+scale = Vector2(4, 4)
+texture = ExtResource("35_chjal")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Items" unique_id=1009103583]
+texture_filter = 1
+position = Vector2(-321, -1006)
+scale = Vector2(4, 4)
+texture = ExtResource("36_cjqg0")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Items" unique_id=2053135861]
+texture_filter = 1
+position = Vector2(535, -233)
+scale = Vector2(4, 4)
+texture = ExtResource("37_vchkt")
+
+[node name="Sprite2D10" type="Sprite2D" parent="Items" unique_id=918139145]
+texture_filter = 1
+position = Vector2(-110, 419)
+scale = Vector2(4, 4)
+texture = ExtResource("38_txyw0")
 
 [node name="ScoreTimer" type="Timer" parent="." unique_id=318510475]
 wait_time = 3.0

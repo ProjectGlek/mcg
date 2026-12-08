@@ -63,21 +63,22 @@
   function makeRow(build, newest) {
     const row = document.createElement('label');
     row.className = 'build-row';
+    row.classList.toggle('build-row-current', newest);
     const choice = document.createElement('span');
     choice.className = 'build-choice';
     const radio = document.createElement('input');
     radio.type = 'radio';
     radio.name = 'build';
     radio.value = build.folder;
-    radio.setAttribute('aria-label', build.version);
+    radio.setAttribute('aria-label', newest ? `${build.version}, актуальный билд` : build.version);
     radio.checked = newest;
     const version = document.createElement('strong');
     version.textContent = build.version;
     choice.append(radio, version);
     if (newest) {
       const badge = document.createElement('span');
-      badge.className = 'build-new';
-      badge.textContent = 'Новый';
+      badge.className = 'build-current-badge';
+      badge.textContent = 'Актуальный';
       choice.append(badge);
     }
     const info = document.createElement('span');

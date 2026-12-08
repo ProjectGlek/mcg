@@ -62,14 +62,6 @@ func _ready() -> void:
 	sprite = get_node("AnimatedSprite2D")
 	hp_bar = $HPBar
 
-func _draw() -> void:
-	var step := TAU / 16.0
-	for i in range(16):
-		var start := i * step
-		var color := Color.WHITE
-		color.a = 0.13
-		draw_arc(Vector2.ZERO, shooting_radius, start, start + step * 0.6, 2, color, 15, true)
-
 func _process(delta: float) -> void:
 	shoot()
 	if hp_bar.value < hp_bar.max_value:
