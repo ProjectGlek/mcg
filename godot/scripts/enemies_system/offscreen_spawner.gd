@@ -93,7 +93,7 @@ func create_spawn_pos() -> Vector2:
 	var radius := get_viewport().get_visible_rect().size.length() / 2# счетаим радиус от центра как пол идагонали устроства
 	var randAngle := Vector2.from_angle(randf() * TAU)# рандомны угол тау это 2п радиан
 	var position = Target.global_position + randAngle * radius #и умнажаем единичный вектар по углу на радеус
-	return position
+	return position / get_viewport().get_camera_2d().zoom
 
 func instance_died(instance) -> void:
 	add_wave_kills(1)

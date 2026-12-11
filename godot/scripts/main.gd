@@ -10,6 +10,7 @@ var skins : Array[ShopItem]
 @onready var score_lable : Label = $GUI/Score
 @onready var exp_bar : ProgressBar = $GUI/ExpContainer/ExpBar
 @onready var player = $Player
+@onready var camera = $Player/Camera2D
 
 
 func _ready() -> void:
@@ -110,7 +111,6 @@ func change_drop(amount : int) -> void:
 	drops += amount
 	$GUI/HBoxContainer/Drops.text = str(drops)
 	$LoseMenu/HBoxContainer/Drops.text = str(drops)
-	$PauseMenu/HBoxContainer/Drops.text = str(drops)
 
 func _on_skin_equiped(item: ShopItem) -> void:
 	$Player.set_skin(item.data.id)
@@ -137,3 +137,7 @@ func _on_skill_applied(name: String, value: float) -> void:
 	$LvlUpMenu.hide()
 	$GUI/PipaloLiteSafeArea/Control/PipaloLiteJoystick.release_all()	
 	get_tree().paused = false
+
+
+func _on_zoom_slider_value_changed(value: float) -> void:
+	camera.zoom = Vector2(value, value)
