@@ -6,6 +6,7 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_nrysy"]
 atlas = ExtResource("1_y3dyg")
 region = Rect2(9.931363, 148.90639, 13.022819, 11.109131)
+filter_clip = true
 
 [resource]
 script = ExtResource("2_a844t")

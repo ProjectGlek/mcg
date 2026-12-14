@@ -141,3 +141,4 @@ func _on_skill_applied(name: String, value: float) -> void:
 
 func _on_zoom_slider_value_changed(value: float) -> void:
 	camera.zoom = Vector2(value, value)
+	$PauseMenu/ZoomValue.text = str(value) + " x"
