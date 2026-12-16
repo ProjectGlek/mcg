@@ -9,7 +9,7 @@
     <div class="build-tabs" role="tablist" aria-label="Тип билда">
       <button type="button" role="tab" id="tab-stable" data-type="stable">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5 3.4 8.6 8.5 11 5.1-2.4 8.5-6 8.5-11V5.5L12 2Z"/><path d="m8.5 11.7 2.3 2.3 4.9-5"/></svg>
-        <span>Понюхать (Стабильные билды)</span><span class="build-count"></span>
+        <span>Попукать (Стабильные билды)</span><span class="build-count"></span>
       </button>
       <button type="button" role="tab" id="tab-test" data-type="test">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v6L3.5 18.5A1.6 1.6 0 0 0 5 21h14a1.6 1.6 0 0 0 1.5-2.5L14 9V3M7 14h10"/></svg>
