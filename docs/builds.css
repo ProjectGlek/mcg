@@ -122,7 +122,8 @@ body.sticky .sidebar:has(.sidebar-builds) {
   line-height: 1.4;
 }
 .build-tabs button {
-  flex: 1 0 auto;
+  flex: 1 1 0;
+  text-wrap: balance;
   padding: .9rem .35rem;
   border-radius: .5rem .5rem 0 0;
   border-bottom: 3px solid transparent;
