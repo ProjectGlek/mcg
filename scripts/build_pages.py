@@ -26,17 +26,26 @@ def read_build(folder):
     version = data.get("version")
     info = data.get("info", "")
     release_date = data.get("date")
+    build_type = data.get("type", "stable")
+    archived = data.get("archived", False)
     if not isinstance(version, str) or not version.strip():
         raise ValueError(f"Expected a non-empty version in {config}")
     if not isinstance(info, str):
         raise ValueError(f"Expected info to be a text string in {config}")
+    if build_type not in ("stable", "experiment", "test"):
+        raise ValueError(f"Expected type to be stable, experiment or test in {config}")
+    if not isinstance(archived, bool):
+        raise ValueError(f"Expected archived to be true or false in {config}")
     try:
         if date.fromisoformat(release_date).isoformat() != release_date:
             raise ValueError
     except (TypeError, ValueError) as error:
         raise ValueError(f"Expected a valid date in YYYY-MM-DD format in {config}") from error
 
-    return {"folder": folder.name, "version": version.strip(), "info": info, "date": release_date}
+    return {
+        "folder": folder.name, "version": version.strip(), "info": info, "date": release_date,
+        "type": build_type, "archived": archived,
+    }
 
 
 def publish_export(source, builds):
