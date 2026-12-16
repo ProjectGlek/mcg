@@ -60,47 +60,96 @@
     frame.focus();
   }
 
-  function makeRow(build, newest) {
-    const row = document.createElement('label');
-    row.className = 'build-row';
-    row.classList.toggle('build-row-current', newest);
-    const choice = document.createElement('span');
-    choice.className = 'build-choice';
-    const radio = document.createElement('input');
-    radio.type = 'radio';
-    radio.name = 'build';
-    radio.value = build.folder;
-    radio.setAttribute('aria-label', newest ? `${build.version}, актуальный билд` : build.version);
-    radio.checked = newest;
-    const version = document.createElement('strong');
+  function makeRow(root, build, current = false) {
+    const row = root.querySelector('.build-row-template').content.firstElementChild.cloneNode(true);
+    const version = row.querySelector('strong');
     version.textContent = build.version;
-    choice.append(radio, version);
-    if (newest) {
+    if (current) {
+      row.classList.add('build-current');
       const badge = document.createElement('span');
-      badge.className = 'build-current-badge';
+      badge.className = 'build-badge';
       badge.textContent = 'Актуальный';
-      choice.append(badge);
+      version.after(badge);
     }
-    const info = document.createElement('span');
-    info.className = 'build-info';
-    info.textContent = build.info || '—';
-    const date = document.createElement('time');
+    const date = row.querySelector('time');
     date.dateTime = build.date;
     date.textContent = dates.format(new Date(build.date + 'T00:00:00Z'));
-    row.append(choice, info, date);
+    row.querySelector('.build-info').textContent = build.info;
+    const play = row.querySelector('.build-play');
+    play.setAttribute('aria-label', 'Играть в ' + build.version);
+    play.addEventListener('click', () => playBuild(build, play));
     return row;
+  }
+
+  function makePanel(root, tab, builds, currentStable) {
+    const panel = document.createElement('div');
+    panel.id = 'builds-' + tab.dataset.type;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    tab.setAttribute('aria-controls', panel.id);
+    const active = builds.filter(build => !build.archived);
+    const archived = builds.filter(build => build.archived);
+    tab.querySelector('.build-count').textContent = active.length;
+    if (active.length) {
+      active.forEach(build => panel.append(makeRow(root, build, build === currentStable)));
+    } else {
+      panel.tabIndex = 0;
+      const empty = document.createElement('div');
+      empty.className = 'build-empty';
+      empty.textContent = archived.length ? 'Все билды в архиве.' : 'В этой вкладке пока нет билдов.';
+      panel.append(empty);
+    }
+    if (archived.length) {
+      const archive = root.querySelector('.build-archive-template').content.firstElementChild.cloneNode(true);
+      archive.querySelector('.build-count').textContent = archived.length;
+      archived.forEach(build => archive.append(makeRow(root, build)));
+      panel.append(archive);
+    }
+    return panel;
+  }
+
+  function renderCatalog(root, builds) {
+    const picker = root.querySelector('.build-picker');
+    const tabs = [...picker.querySelectorAll('[role="tab"]')];
+    const groups = {
+      stable: builds.filter(build => (build.type || 'stable') === 'stable'),
+      test: builds.filter(build => build.type === 'test' || build.type === 'experiment'),
+      all: builds,
+    };
+    const currentStable = groups.stable.find(build => !build.archived);
+    const panels = tabs.map(tab => makePanel(root, tab, groups[tab.dataset.type], currentStable));
+    picker.append(...panels);
+
+    function select(index) {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', i === index);
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', event => {
+        const next = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+    select(0);
+    picker.hidden = false;
   }
 
   function showCatalog(root) {
     const status = root.querySelector('.build-status');
     const retry = root.querySelector('.build-retry');
-    const form = root.querySelector('form');
-    const button = form.querySelector('button');
-    const byFolder = new Map();
-    const selectedBuild = () => byFolder.get(form.elements.build.value);
-    function select() {
-      button.querySelector('[data-play-label]').textContent = 'Играть в ' + selectedBuild().version;
-    }
     async function load() {
       retry.hidden = true;
       status.textContent = 'Загружаем список билдов…';
@@ -114,21 +163,13 @@
           status.textContent = 'Опубликованных билдов пока нет.';
           return;
         }
-        builds.forEach(build => byFolder.set(build.folder, build));
-        form.querySelector('fieldset').replaceChildren(...builds.map((build, index) => makeRow(build, index === 0)));
-        select();
+        renderCatalog(root, builds);
         status.hidden = true;
-        form.hidden = false;
       } catch {
         status.textContent = 'Не удалось загрузить список билдов.';
         retry.hidden = false;
       }
     }
-    form.addEventListener('change', select);
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      playBuild(selectedBuild(), button);
-    });
     retry.addEventListener('click', load);
     load();
   }

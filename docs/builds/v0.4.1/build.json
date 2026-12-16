@@ -1,5 +1,7 @@
 {
   "version": "v0.4.1",
+  "type": "stable",
+  "archived": true,
   "date": "2026-12-05",
   "info": "То же самое но с скином котика."
 }
