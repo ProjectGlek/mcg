@@ -11,15 +11,21 @@ signal drop_picked
 @export var Target : Node2D
 ## Максимальное количество мобов за тик
 @export var MaxMobs : int
-## Минимальная продолжительность одного тика в секундах
-@export var MinTick : float
-## Максимальная продолжительность одного тика в секундах
-@export var MaxTick : float
+## Слайдер настроек
+@export var SettingsSlider: HSlider
+## Текст настроек
+@export var SettingsText: Label
+## Слайдер волны
+@export var WaveSlider: HSlider
+## Текст волны
+@export var WaveSliderText: Label
+
 
 ##Waves settings
 @onready var WaveInfo := $WaveUI/WaveUIContainer/WaveInfo
 @onready var WaveBar := $WaveUI/WaveUIContainer/WaveBar
 
+var wave_multiplyer : float = 1
 var wave_capacity = 100
 var wave_killed = 0
 var spawned = 0
@@ -33,7 +39,7 @@ func start_wave(wave_number : int) -> void :
 	self.wave_number = wave_number
 	spawned = 0
 	wave_killed = 0
-	wave_capacity = 60 + wave_number * 25
+	wave_capacity = ( 60 + wave_number * 25 ) * wave_multiplyer
 	wait_time = clamp(1.1 - wave_number / 10.0, 0.1, 1)
 	var wave_color := Color.WHITE if wait_time >= 0.8 else (Color.YELLOW if wait_time >= 0.5 else Color.RED)
 	WaveInfo.add_theme_color_override("font_color", wave_color)
@@ -60,22 +66,31 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_timeout() -> void:
-	for i in range(MaxMobs):
-		if can_be_spawned() : 		
+	var i : int = 0
+	while i < MaxMobs:
+		i += 1
+		if can_be_spawned() : 	
 			spawn_mob() 
-	var roll := randi_range(1, 10)
-	if roll == 1:
-		if can_be_spawned() : 		
-			spawn_big_mob() 
-	elif roll <= 5:
-		if can_be_spawned() : 		
-			spawn_small_mob() 
+		var roll := randi_range(1, 10)
+		if roll == 1:
+			if can_be_spawned() : 		
+				i += 1
+				spawn_big_mob() 
+		elif roll <= 5:
+			if can_be_spawned() : 	
+				i += 1
+				spawn_small_mob() 
+
+
+@export var score: Label
 
 func spawn_mob() -> void :
 	var enemy_data = Factory.EnemyTypes["twoside_dummy"]
 	enemy_data.frames = load("res://scripts/enemies_system/twoside_enemy/medium/twoside_dummy_skin" + str(randi_range(1, 8)) + ".tres")
 	Factory.spawn(create_spawn_pos(), Target, enemy_data)
 	spawned += 1
+	score.text = str(spawned)
+
 
 func spawn_small_mob() -> void: 
 	var enemy_data = Factory.EnemyTypes["twoside_dummy_small"]
@@ -102,3 +117,38 @@ func instance_died(instance) -> void:
 		drop.global_position = instance.global_position
 		drop.drop_picked.connect(drop_picked.emit)
 		add_child(drop)
+
+
+func _on_plus_button_pressed() -> void:
+	SettingsSlider.value = SettingsSlider.value + 1
+	MaxMobs = 2 + int(SettingsSlider.value)
+	SettingsText.text = "+" + str(int(SettingsSlider.value)) + " врагов"
+
+func _on_minus_button_pressed() -> void:
+	SettingsSlider.value = SettingsSlider.value - 1
+	MaxMobs = 2 + SettingsSlider.value
+	SettingsText.text = "+" + str(int(SettingsSlider.value)) + " врагов"
+
+func _on_slider_value_changed(value: float) -> void:
+	MaxMobs = 2 + int(value)
+	SettingsText.text = "+" + str(int(value)) + " врагов"
+
+func _on_wave_slider_value_changed(value: float) -> void:
+	wave_multiplyer = value
+	WaveSliderText.text = str(value) + " x"
+	wave_capacity = ( 60 + wave_number * 25 ) * wave_multiplyer
+	update_wave_UI()
+
+func _on_wave_plus_button_pressed() -> void:
+	WaveSlider.value += WaveSlider.step
+	wave_multiplyer = WaveSlider.value
+	WaveSliderText.text = str(WaveSlider.value) + " x"
+	wave_capacity = ( 60 + wave_number * 25 ) * wave_multiplyer
+	update_wave_UI()
+
+func _on_wave_minus_button_pressed() -> void:
+	WaveSlider.value -= WaveSlider.step
+	wave_multiplyer = WaveSlider.value
+	WaveSliderText.text = str(WaveSlider.value) + " x"
+	wave_capacity = ( 60 + wave_number * 25 ) * wave_multiplyer
+	update_wave_UI()

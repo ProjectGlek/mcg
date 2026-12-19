@@ -7,10 +7,7 @@
 [ext_resource type="SpriteFrames" uid="uid://boggna04eg8gm" path="res://cat_skin_socks.tres" id="5_qlg0r"]
 [ext_resource type="Script" uid="uid://p5rj118xggf" path="res://scripts/skill.gd" id="6_3v2ag"]
 [ext_resource type="Resource" uid="uid://byyb4balw1b2k" path="res://assets/skills/sk1.tres" id="7_jej6c"]
-[ext_resource type="Resource" uid="uid://c2mee4ng1c7jo" path="res://assets/skills/sk2.tres" id="8_f1ej7"]
 [ext_resource type="Resource" uid="uid://cwcpe6l0nsv5v" path="res://assets/skills/sk3.tres" id="9_oprun"]
-[ext_resource type="Resource" uid="uid://ctklyarnr02iy" path="res://assets/skills/sk4.tres" id="10_a8ls1"]
-[ext_resource type="Resource" uid="uid://7o5norvdycig" path="res://assets/skills/sk5.tres" id="11_qfm1y"]
 [ext_resource type="Resource" uid="uid://dtyys7j2du5d0" path="res://assets/skills/sk6.tres" id="12_fulsm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0ttj"]
@@ -40,7 +37,7 @@ skins = Dictionary[String, SpriteFrames]({
 "pink": ExtResource("2_g2els"),
 "socks": ExtResource("5_qlg0r")
 })
-aviable_skills = Array[ExtResource("6_3v2ag")]([ExtResource("7_jej6c"), ExtResource("8_f1ej7"), ExtResource("9_oprun"), ExtResource("10_a8ls1"), ExtResource("11_qfm1y"), ExtResource("12_fulsm")])
+aviable_skills = Array[ExtResource("6_3v2ag")]([ExtResource("9_oprun"), ExtResource("12_fulsm"), ExtResource("7_jej6c")])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1407254916]
 texture_filter = 1

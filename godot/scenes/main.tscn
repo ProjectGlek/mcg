@@ -29,8 +29,12 @@
 [ext_resource type="Resource" uid="uid://cyseqepo6uwx0" path="res://assets/glowing_skin.tres" id="17_yc10j"]
 [ext_resource type="Resource" uid="uid://d4g5mvumcovdv" path="res://assets/socks_skin.tres" id="19_jscy8"]
 [ext_resource type="PackedScene" uid="uid://c6ivdumu5tvql" path="res://scenes/skill_item.tscn" id="20_pm3ni"]
-[ext_resource type="Texture2D" uid="uid://dkdpy1sp7603s" path="res://assets/ui/ZoomPanel_Blue.png" id="21_5he1u"]
-[ext_resource type="Texture2D" uid="uid://fk0unwdxy13q" path="res://assets/ui/grabber.svg" id="21_c6pm6"]
+[ext_resource type="PackedScene" uid="uid://dpe4s1jgsbc4g" path="res://scenes/settings_item.tscn" id="21_c6pm6"]
+[ext_resource type="Texture2D" uid="uid://c155dg4cyf2hi" path="res://assets/ui/icon_enemy.svg" id="22_5poiv"]
+[ext_resource type="Texture2D" uid="uid://htfbb4omj3s0" path="res://assets/ui/icon_projectile_count.svg" id="22_chjal"]
+[ext_resource type="Texture2D" uid="uid://bfwyovm15i5sy" path="res://assets/ui/icon_shooting_radius.svg" id="23_cjqg0"]
+[ext_resource type="Texture2D" uid="uid://bbmbelfderouc" path="res://assets/ui/pause_rays_right.svg" id="24_2cjbq"]
+[ext_resource type="Texture2D" uid="uid://cv31l1favx3be" path="res://assets/ui/icon_wave_strength.svg" id="24_chjal"]
 [ext_resource type="Texture2D" uid="uid://cdqinp3vokfr0" path="res://assets/sprites/magic_circle_dark_shadow.png" id="30_pibwh"]
 [ext_resource type="Texture2D" uid="uid://tpgl6tipfl60" path="res://assets/sprites/magic_circle2_dark_shadow.png" id="31_c6pm6"]
 [ext_resource type="Texture2D" uid="uid://c73woc7pc60mi" path="res://assets/sprites/Dark_totem_dark_shadow4.png" id="32_5he1u"]
@@ -169,33 +173,63 @@ expand_margin_right = 40.0
 expand_margin_bottom = 25.0
 region_rect = Rect2(0, 0, 1159, 358)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6pm6"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chjal"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-corner_detail = 6
-expand_margin_top = 5.0
-expand_margin_bottom = 5.0
+bg_color = Color(1, 0.6509804, 0.23921569, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjqg0"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.6509804, 0.23921569, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5poiv"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.11764706, 0.8862745, 0.99607843, 1)
+bg_color = Color(0.8235294, 0.54901963, 1, 1)
 border_width_left = 2
 border_color = Color(0.8, 0.8, 0.8, 0)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-corner_detail = 6
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cjbq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.8235294, 0.54901963, 1, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 expand_margin_top = 3.0
 expand_margin_bottom = 3.0
 
@@ -209,35 +243,44 @@ offset_left = -1060.0
 offset_top = -1285.0
 offset_right = 1970.0
 offset_bottom = -347.0
-color = Color(0.36543208, 0.5582159, 0.043272734, 1)
+color = Color(0.23137255, 0.2627451, 0.34901962, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="Background" unique_id=2053676323]
 offset_left = -462.0
 offset_top = -356.0
 offset_right = 1174.0
 offset_bottom = 1210.0
-color = Color(0.36543208, 0.5582159, 0.043272734, 1)
+color = Color(0.23137255, 0.2627451, 0.34901962, 1)
 
 [node name="ColorRect3" type="ColorRect" parent="Background" unique_id=158178997]
 offset_left = 200.0
 offset_top = 1191.0
 offset_right = 573.0
 offset_bottom = 1504.0
-color = Color(0.36543208, 0.5582159, 0.043272734, 1)
+color = Color(0.23137255, 0.2627451, 0.34901962, 1)
 
-[node name="Player" parent="." unique_id=526779074 instance=ExtResource("1_o5qli")]
+[node name="Player" parent="." unique_id=526779074 node_paths=PackedStringArray("slider", "value", "radiusSlider", "radiusValue") instance=ExtResource("1_o5qli")]
 speed = 350
 bullet = ExtResource("3_85g3d")
+slider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/Slider")
+value = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/Value")
+radiusSlider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/Slider")
+radiusValue = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/Value")
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=409386160]
 
-[node name="MobSpawner" type="Timer" parent="." unique_id=1844877736 node_paths=PackedStringArray("Factory", "Target")]
+[node name="MobSpawner" type="Timer" parent="." unique_id=1844877736 node_paths=PackedStringArray("Factory", "Target", "SettingsSlider", "SettingsText", "WaveSlider", "WaveSliderText", "score")]
 autostart = true
 script = ExtResource("5_tbgi4")
 Factory = NodePath("../EnemyFactory")
 Drop = ExtResource("6_jkv2x")
 Target = NodePath("../Player")
 MaxMobs = 2
+SettingsSlider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/Slider")
+SettingsText = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/Value")
+WaveSlider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/Slider")
+WaveSliderText = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/Value")
+score = NodePath("../GUI/Score")
 metadata/_custom_type_script = "uid://d3t11vkfyb7f"
 
 [node name="WaveUI" type="CanvasLayer" parent="MobSpawner" unique_id=1732211701]
@@ -448,82 +491,158 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_a8y0u")
 theme_override_styles/hover = SubResource("StyleBoxTexture_a8y0u")
 text = "ПРОДОЛЖИТЬ"
 
-[node name="ZoomBg" type="TextureRect" parent="PauseMenu" unique_id=1880360495]
-z_index = 20
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -259.0
-offset_top = 54.0
-offset_right = 253.0
-offset_bottom = 184.0
+[node name="SettingsScroll" type="ScrollContainer" parent="PauseMenu" unique_id=440455065]
+anchors_preset = -1
+anchor_left = 0.14
+anchor_top = 0.2
+anchor_right = 0.86
+anchor_bottom = 0.77
+offset_left = -0.08000946
+offset_bottom = -0.12005615
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("21_5he1u")
-expand_mode = 1
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
 
-[node name="ZoomSlider" type="HSlider" parent="PauseMenu" unique_id=1212300136]
-z_index = 20
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -218.0
-offset_top = 126.0
-offset_right = 213.0
-offset_bottom = 168.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_icons/grabber = ExtResource("21_c6pm6")
-theme_override_icons/grabber_highlight = ExtResource("21_c6pm6")
-theme_override_icons/grabber_disabled = ExtResource("21_c6pm6")
-theme_override_styles/slider = SubResource("StyleBoxFlat_c6pm6")
+[node name="SettingsContainer" type="VBoxContainer" parent="PauseMenu/SettingsScroll" unique_id=109947466]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BulletsSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=242036779 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings" index="1" unique_id=1212300136]
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_chjal")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_cjqg0")
+min_value = 0.0
+max_value = 50.0
+step = 1.0
+value = 0.0
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings" index="2" unique_id=94944663]
+text = "ДОП. СНАРЯДЫ"
+
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(0.47058824, 0.96862745, 0.38431373, 1)
+text = "+ 0"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings" index="6" unique_id=1973032071]
+texture = ExtResource("22_chjal")
+
+[node name="RadiusSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=1201679408 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings" index="1" unique_id=1212300136]
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_chjal")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_cjqg0")
+min_value = 100.0
+max_value = 1500.0
+step = 10.0
+value = 300.0
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings" index="2" unique_id=94944663]
+text = "РАДИУС стрельбы"
+
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(1, 0.6509804, 0.23921569, 1)
+text = "300"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings" index="6" unique_id=1973032071]
+texture = ExtResource("23_cjqg0")
+
+[node name="EnemiesSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=1333259972 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings" index="1" unique_id=1212300136]
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5poiv")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_5poiv")
-min_value = 0.5
-max_value = 1.5
-step = 0.01
-value = 1.0
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_2cjbq")
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 0.0
 
-[node name="ZoomText" type="Label" parent="PauseMenu" unique_id=94944663]
-z_index = 20
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -214.0
-offset_top = 82.0
-offset_right = -13.0
-offset_bottom = 115.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/outline_size = 9
-theme_override_fonts/font = ExtResource("8_trceg")
-theme_override_font_sizes/font_size = 32
-text = "Зум камеры"
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings" index="2" unique_id=94944663]
+text = "Доп. враги"
 
-[node name="ZoomValue" type="Label" parent="PauseMenu" unique_id=1668054826]
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(1, 0.41960785, 0.39607844, 1)
+text = "+0 врагов"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings" index="6" unique_id=1973032071]
+texture = ExtResource("22_5poiv")
+
+[node name="WaveSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=115892975 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="1" unique_id=1212300136]
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5poiv")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_2cjbq")
+min_value = 0.1
+max_value = 30.0
+step = 0.1
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="2" unique_id=94944663]
+text = "Сила волны"
+
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(0.8235294, 0.54901963, 1, 1)
+text = "1 х"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="6" unique_id=1973032071]
+texture = ExtResource("24_chjal")
+
+[node name="ZoomSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=1270303197 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings" index="1" unique_id=1212300136]
+min_value = 0.4
+max_value = 1.6
+
+[node name="PauseText" type="Label" parent="PauseMenu" unique_id=1302184584]
 z_index = 20
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 123.0
-offset_top = 82.0
-offset_right = 208.0
-offset_bottom = 115.0
+offset_left = -80.0
+offset_top = 50.0
+offset_right = 80.0
+offset_bottom = 103.00001
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.11764706, 0.8862745, 0.99607843, 1)
-theme_override_constants/outline_size = 9
+theme_override_constants/outline_size = 20
 theme_override_fonts/font = ExtResource("8_trceg")
-theme_override_font_sizes/font_size = 32
-text = "1.00 x"
+theme_override_font_sizes/font_size = 70
+text = "ПАУЗА"
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu" unique_id=38374393]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 133.0
+offset_top = 36.0
+offset_right = 183.0
+offset_bottom = 124.0
+grow_horizontal = 2
+texture = ExtResource("24_2cjbq")
+
+[node name="TextureRect2" type="TextureRect" parent="PauseMenu" unique_id=1054614410]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -185.0
+offset_top = 36.0
+offset_right = -135.0
+offset_bottom = 124.0
+grow_horizontal = 2
+texture = ExtResource("24_2cjbq")
+flip_h = true
 
 [node name="LoseMenu" type="CanvasLayer" parent="." unique_id=958787103]
 process_mode = 3
@@ -841,7 +960,21 @@ autostart = true
 [connection signal="enemy_died" from="EnemyFactory" to="MobSpawner" method="instance_died"]
 [connection signal="pressed" from="GUI/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="PauseMenu/Unpause" to="." method="_on_unpause_pressed"]
-[connection signal="value_changed" from="PauseMenu/ZoomSlider" to="." method="_on_zoom_slider_value_changed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/Slider" to="Player" method="_on_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/PlusButton" to="Player" method="_on_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/MinusButton" to="Player" method="_on_minus_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/Slider" to="Player" method="_on_radius_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/PlusButton" to="Player" method="_on_plus_radius_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/MinusButton" to="Player" method="_on_minus_radius_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/Slider" to="MobSpawner" method="_on_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/PlusButton" to="MobSpawner" method="_on_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/MinusButton" to="MobSpawner" method="_on_minus_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/Slider" to="MobSpawner" method="_on_wave_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/PlusButton" to="MobSpawner" method="_on_wave_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/MinusButton" to="MobSpawner" method="_on_wave_minus_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Slider" to="." method="_on_zoom_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/PlusButton" to="." method="_on_zoom_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/MinusButton" to="." method="_on_zoom_minus_button_pressed"]
 [connection signal="pressed" from="LoseMenu/Restart" to="." method="_on_restart_pressed"]
 [connection signal="skinBought" from="LoseMenu/StoreGrid/DefaultSkin" to="." method="_on_skin_bought"]
 [connection signal="skinEquiped" from="LoseMenu/StoreGrid/DefaultSkin" to="." method="_on_skin_equiped"]
@@ -855,3 +988,9 @@ autostart = true
 [connection signal="skill_applied" from="LvlUpMenu/SkillsContainer/Skill2" to="." method="_on_skill_applied"]
 [connection signal="skill_applied" from="LvlUpMenu/SkillsContainer/Skill3" to="." method="_on_skill_applied"]
 [connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings"]

@@ -34,11 +34,11 @@ func _process(delta: float) -> void:
 	last_been = position
 	
 
-
-func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Enemies"):
+func _on_area_entered(area: Area2D) -> void:
+	var enemy := area.get_parent() as Enemy
+	if enemy != null:
 		hit = true
-		body.get_damage()
+		enemy.get_damage()
 		$AnimatedSprite2D.play()
 		await $AnimatedSprite2D.animation_finished
 		queue_free()

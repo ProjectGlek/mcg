@@ -11,6 +11,7 @@ var skins : Array[ShopItem]
 @onready var exp_bar : ProgressBar = $GUI/ExpContainer/ExpBar
 @onready var player = $Player
 @onready var camera = $Player/Camera2D
+@onready var zoomSlider: HSlider = $PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Slider
 
 
 func _ready() -> void:
@@ -19,8 +20,21 @@ func _ready() -> void:
 	skins.append($LoseMenu/StoreGrid/DefaultSkin)
 	exp_bar.value = 0
 	change_drop(0)
+	get_viewport().size_changed.connect(_update_camera_zoom)
+	_update_camera_zoom()
 	game_started.emit()
 	
+func _update_camera_zoom() -> void:
+	var size := get_viewport().get_visible_rect().size
+	var short_side := minf(size.x, size.y)
+	if short_side <= 0.0:
+		return
+	var aspect := maxf(size.x, size.y) / short_side
+	var weight := clampf(inverse_lerp(4.0 / 3.0, 21.0 / 9.0, aspect), 0.0, 1.0)
+	var target_zoom := lerpf(0.73, 1.0, weight)
+
+	zoomSlider.set_value_no_signal(target_zoom)
+	_on_zoom_slider_value_changed(zoomSlider.value)
 
 func _process(delta: float) -> void:
 	pass
@@ -34,6 +48,7 @@ func _on_menu_button_pressed() -> void:
 
 
 func _on_unpause_pressed() -> void:
+	$GUI/PipaloLiteSafeArea/Control/PipaloLiteJoystick.release_all()	
 	get_tree().paused = false
 	$GUI.show()
 	$PauseMenu.hide()
@@ -86,16 +101,6 @@ func _on_restart_pressed() -> void:
 	#reset_joystick_actions()
 	game_started.emit()
 	$MobSpawner.start()
-	
-
-func reset_joystick_actions() -> void:
-	for action in ["move_left", "move_right", "move_up", "move_down"]:
-		Input.action_release(action)
-	var old = $GUI/PipaloLiteSafeArea/Control/PipaloLiteJoystick
-	var fresh = old.duplicate()
-	old.add_sibling(fresh)
-	old.queue_free()
-
 
 func _on_mob_drop_picked() -> void:
 	change_drop(1)
@@ -121,7 +126,7 @@ func _on_skin_equiped(item: ShopItem) -> void:
 
 func _on_player_new_level(level: int) -> void:
 	get_tree().paused = true
-	$GUI/ExpContainer/Lvl.text = "Lvl. " + str(level + 1)
+	$GUI/ExpContainer/Lvl.text = "Lvl. " + str(level)
 	var aviable_skills : Array[Skill] = player.aviable_skills
 	aviable_skills.shuffle()
 	$LvlUpMenu/SkillsContainer/Skill1.init(aviable_skills[0])
@@ -138,7 +143,17 @@ func _on_skill_applied(name: String, value: float) -> void:
 	$GUI/PipaloLiteSafeArea/Control/PipaloLiteJoystick.release_all()	
 	get_tree().paused = false
 
-
 func _on_zoom_slider_value_changed(value: float) -> void:
 	camera.zoom = Vector2(value, value)
-	$PauseMenu/ZoomValue.text = str(value) + " x"
+	$PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Value.text = str(value) + " x"
+
+
+func _on_zoom_plus_button_pressed() -> void:
+	zoomSlider.value += zoomSlider.step
+	$PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Value.text = str(zoomSlider.value) + " x"
+	
+
+
+func _on_zoom_minus_button_pressed() -> void:
+	zoomSlider.value -= zoomSlider.step
+	$PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Value.text = str(zoomSlider.value) + " x"

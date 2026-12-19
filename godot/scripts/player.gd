@@ -6,6 +6,10 @@ signal player_died
 @export var skins: Dictionary[String, SpriteFrames]
 @export var speed = 400
 @export var bullet : PackedScene
+@export var slider: HSlider
+@export var value: Label
+@export var radiusSlider: HSlider
+@export var radiusValue: Label
 
 var screen_size
 var sprite
@@ -16,24 +20,30 @@ var regen_kd : float = 5
 var alive : bool = true
 var shot_kd : float = 0.9
 @export var shooting_radius : int = 300
+@export var shots_count : int = 1
 var bullet_scale : float = 1
 #Exp module
 signal new_level(level : int)
+const MAX_LEVEL := 10
 var exp : float = 0
 #var exp_levels : Array[float] = [100, 150, 200, 250, 300]
 var exp_per_lvl = 150
-var level : int = 0
+var level : int = 1
 
 func gain_exp(exp_gained : int) -> void:
+	if level >= MAX_LEVEL:
+		return
 	exp += exp_gained
 	#if level < exp_levels.size() and exp > exp_per_lvl:
 	if exp > exp_per_lvl:
 		level += 1
-		new_level.emit(level)
 		exp = 0
+		new_level.emit(level)
 		
 func get_level_progress() -> float:
-	return exp / exp_per_lvl 
+	if level >= MAX_LEVEL:
+		return 1.0
+	return exp / exp_per_lvl
 ##
 ## Skill module 
 @export var aviable_skills: Array[Skill]
@@ -119,39 +129,68 @@ func regen() -> void:
 			hp_bar.hide()
 		regen_kd = 1
 
-func shoot() -> void: 
-	var target = get_nearest_enemy()
-	if target == null or bullet_kd or not alive:
+func shoot() -> void:
+	if bullet_kd or not alive or shots_count <= 0:
 		return
-	var instace := bullet.instantiate()
-	instace.scale = Vector2(bullet_scale, bullet_scale)
-	instace.global_position = global_position
-	instace.start = global_position
-	instace.target = target
-	instace.last_seen = target.position
-	instace.last_been = global_position
-	get_tree().current_scene.add_child(instace)
+	var targets := get_nearest_enemies()
+	if targets.is_empty():
+		return
+
 	bullet_kd = true
+	for target in targets:
+		var instance := bullet.instantiate()
+		instance.scale = Vector2(bullet_scale, bullet_scale)
+		instance.global_position = global_position
+		instance.start = global_position
+		instance.target = target
+		instance.last_seen = target.position
+		instance.last_been = global_position
+		get_tree().current_scene.add_child(instance)
+
 	await get_tree().create_timer(shot_kd).timeout
 	bullet_kd = false
-	
-func get_nearest_enemy() -> Node2D:
-	var enemies = get_tree().get_nodes_in_group("Enemies")
 
-	var nearest_enemy = null
-	var nearest_distance = INF
+func get_nearest_enemies() -> Array[Node2D]:
+	var targets : Array[Node2D] = []
+	var origin := global_position
+	for enemy : Node2D in get_tree().get_nodes_in_group("Enemies"):
+		if enemy.is_queued_for_deletion():
+			continue
+		if origin.distance_to(enemy.global_position) <= shooting_radius:
+			targets.append(enemy)
 
-	for enemy in enemies:
-		var distance = global_position.distance_to(enemy.global_position)
-
-		if distance < nearest_distance:
-			nearest_distance = distance
-			nearest_enemy = enemy
-	if nearest_enemy != null :
-		var distance = global_position.distance_to(nearest_enemy.global_position)
-		if distance > shooting_radius :
-			return null
-	return nearest_enemy
+	targets.sort_custom(func(a, b):
+		return origin.distance_squared_to(a.global_position) < origin.distance_squared_to(b.global_position)
+	)
+	return targets.slice(0, shots_count)
 	
 func set_skin(skin_name: String) -> void:
 	sprite.sprite_frames = skins[skin_name]
+	
+func _on_slider_value_changed(value: float) -> void:
+	shots_count = 1 + int(value)
+	self.value.text = "+ " + str(int(value))
+
+func _on_plus_button_pressed() -> void:
+	slider.value += slider.step
+	shots_count = 1 + int(slider.value)
+	value.text = "+ " + str(int(slider.value))
+	
+func _on_minus_button_pressed() -> void:
+	slider.value -= slider.step
+	shots_count = 1 + int(slider.value)
+	value.text = "+ " + str(int(slider.value))
+
+func _on_radius_slider_value_changed(value: float) -> void:
+	shooting_radius = int(value)
+	radiusValue.text = str(shooting_radius)
+
+func _on_plus_radius_button_pressed() -> void:
+	radiusSlider.value += radiusSlider.step
+	shooting_radius = int(radiusSlider.value)
+	radiusValue.text = str(shooting_radius)
+
+func _on_minus_radius_button_pressed() -> void:
+	radiusSlider.value -= radiusSlider.step
+	shooting_radius = int(radiusSlider.value)
+	radiusValue.text = str(shooting_radius)

@@ -1,0 +1,4 @@
+[gd_resource type="CapsuleShape2D" format=3 uid="uid://dv5rpf65x1fok"]
+
+[resource]
+radius = 15.0

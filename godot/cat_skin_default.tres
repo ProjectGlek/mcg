@@ -98,3 +98,6 @@ animations = [{
 "name": &"walk",
 "speed": 10.0
 }]
+metadata/sprite_scale = Vector2(0.026, 0.026)
+metadata/sprite_offset = Vector2(0, -44)
+metadata/texture_filter = 2
