@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://byyb4balw1b2k" path="res://assets/skills/sk1.tres" id="7_jej6c"]
 [ext_resource type="Resource" uid="uid://cwcpe6l0nsv5v" path="res://assets/skills/sk3.tres" id="9_oprun"]
 [ext_resource type="Resource" uid="uid://dtyys7j2du5d0" path="res://assets/skills/sk6.tres" id="12_fulsm"]
+[ext_resource type="Script" uid="uid://b3pmgae4g4d8x" path="res://scripts/player_camera.gd" id="13_camera"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0ttj"]
 size = Vector2(14.5, 12.833332)
@@ -52,7 +53,9 @@ scale = Vector2(6, 6)
 shape = SubResource("RectangleShape2D_k0ttj")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1758370108]
-position_smoothing_enabled = true
+top_level = true
+position_smoothing_speed = 8.0
+script = ExtResource("13_camera")
 
 [node name="HPBar" type="ProgressBar" parent="." unique_id=431072754]
 visible = false
