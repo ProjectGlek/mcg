@@ -50,12 +50,14 @@ func animation(move_direction : Vector2) -> void:
 			sprite.animation = "walk_up"
 			sprite.play()
 
-func get_damage() -> void:
+func get_damage(damageSource: Vector2 = Vector2.ZERO) -> void:
 	health -= 1
 	if health == 0 :
 		die()
 	else : 
-		var direction := target.global_position.direction_to(global_position)
+		if damageSource == Vector2.ZERO:
+			damageSource = target.global_position
+		var direction := damageSource.direction_to(global_position)
 		apply_force(direction * 800.0, 0.3)
 		hit_flash()
 

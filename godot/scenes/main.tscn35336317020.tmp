@@ -1,0 +1,1964 @@
+[gd_scene format=4 uid="uid://dw0aqjmsqqf7k"]
+
+[ext_resource type="PackedScene" uid="uid://b68ap04qke6sy" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://qleuyxom1cdy" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://4jdj872k5qo7" path="res://scenes/bullet.tscn" id="3_85g3d"]
+[ext_resource type="Texture2D" uid="uid://cjddiet3t547k" path="res://assets/sprites/test_tile2.png" id="5_o6xl0"]
+[ext_resource type="Script" uid="uid://d3t11vkfyb7f" path="res://scripts/enemies_system/offscreen_spawner.gd" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://i7kfwu6vugin" path="res://scenes/Drop.tscn" id="6_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://dd25acelf2j24" path="res://assets/sprites/flower1.png" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://deswitbe711s5" path="res://scripts/enemies_system/enemy_factory.gd" id="6_y6deb"]
+[ext_resource type="Script" uid="uid://c8e2g2hjw7su6" path="res://scripts/enemies_system/enemy_type_data.gd" id="7_2wyq8"]
+[ext_resource type="Texture2D" uid="uid://w6kdne7a6ukx" path="res://assets/ui/PremadeButtons_Menu.png" id="7_choun"]
+[ext_resource type="Texture2D" uid="uid://bd7mtm3wp3u5l" path="res://assets/sprites/pugalo.png" id="8_tipki"]
+[ext_resource type="FontFile" uid="uid://cbnn3k50mx0gv" path="res://assets/fonts/uni-sans.heavy-caps.otf" id="8_trceg"]
+[ext_resource type="Resource" uid="uid://c1nr3ivabp6se" path="res://scripts/enemies_system/default_enemy/default_enemy.tres" id="8_vxglm"]
+[ext_resource type="Resource" uid="uid://cal2q4v2qd158" path="res://scripts/enemies_system/zombie_enemy/zombie_enemy.tres" id="9_2wyq8"]
+[ext_resource type="Script" uid="uid://beyc3awhvqix6" path="res://addons/pipalo_lite/pipalo_safe_area.gd" id="9_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://dlkw5crbcpeh6" path="res://assets/ui/ButtonText_Large_Blue_Round.png" id="9_trceg"]
+[ext_resource type="Script" uid="uid://ccxn4bvguq56q" path="res://addons/pipalo_lite/pipalo_joystick.gd" id="10_jkv2x"]
+[ext_resource type="Resource" uid="uid://c4jnlpj71p81f" path="res://scripts/enemies_system/default_enemy/magma_enemy.tres" id="10_vxglm"]
+[ext_resource type="Resource" uid="uid://c7n1vmasebb81" path="res://scripts/enemies_system/twoside_enemy/medium/twoside_dummy_res.tres" id="12_2f3dj"]
+[ext_resource type="Texture2D" uid="uid://bum4bfe0uyaw5" path="res://assets/sprites/Violet_crystal3.png" id="12_jbj1t"]
+[ext_resource type="Resource" uid="uid://2fumgu5xhhql" path="res://scripts/enemies_system/twoside_enemy/small/twoside_dummy_small_res.tres" id="13_yq6so"]
+[ext_resource type="PackedScene" uid="uid://dkj2fegn6bqfm" path="res://scenes/shop_item.tscn" id="14_dp3eg"]
+[ext_resource type="Resource" uid="uid://b3givnsyamwjj" path="res://scripts/enemies_system/twoside_enemy/big/twoside_dummy_res_big.tres" id="14_fv21b"]
+[ext_resource type="Script" uid="uid://s2bsyfdhln3s" path="res://scripts/store_grid.gd" id="14_yc10j"]
+[ext_resource type="Resource" uid="uid://b67wm4oemkivj" path="res://assets/pink_skin.tres" id="15_0ld40"]
+[ext_resource type="Resource" uid="uid://by4qtqpn4p4fn" path="res://assets/default_skin.tres" id="16_pm3ni"]
+[ext_resource type="Resource" uid="uid://cyseqepo6uwx0" path="res://assets/glowing_skin.tres" id="17_yc10j"]
+[ext_resource type="Resource" uid="uid://d4g5mvumcovdv" path="res://assets/socks_skin.tres" id="19_jscy8"]
+[ext_resource type="Script" uid="uid://dmivm6dqx7ik8" path="res://event_manager.gd" id="19_vchkt"]
+[ext_resource type="PackedScene" uid="uid://c6ivdumu5tvql" path="res://scenes/skill_item.tscn" id="20_pm3ni"]
+[ext_resource type="PackedScene" uid="uid://dpe4s1jgsbc4g" path="res://scenes/settings_item.tscn" id="21_c6pm6"]
+[ext_resource type="Texture2D" uid="uid://c155dg4cyf2hi" path="res://assets/ui/icon_enemy.svg" id="22_5poiv"]
+[ext_resource type="Texture2D" uid="uid://htfbb4omj3s0" path="res://assets/ui/icon_projectile_count.svg" id="22_chjal"]
+[ext_resource type="Texture2D" uid="uid://bfwyovm15i5sy" path="res://assets/ui/icon_shooting_radius.svg" id="23_cjqg0"]
+[ext_resource type="Texture2D" uid="uid://bbmbelfderouc" path="res://assets/ui/pause_rays_right.svg" id="24_2cjbq"]
+[ext_resource type="Texture2D" uid="uid://cv31l1favx3be" path="res://assets/ui/icon_wave_strength.svg" id="24_chjal"]
+[ext_resource type="Texture2D" uid="uid://cdqinp3vokfr0" path="res://assets/sprites/magic_circle_dark_shadow.png" id="30_pibwh"]
+[ext_resource type="Texture2D" uid="uid://tpgl6tipfl60" path="res://assets/sprites/magic_circle2_dark_shadow.png" id="31_c6pm6"]
+[ext_resource type="Texture2D" uid="uid://c73woc7pc60mi" path="res://assets/sprites/Dark_totem_dark_shadow4.png" id="32_5he1u"]
+[ext_resource type="Texture2D" uid="uid://ba0vwpm61c6or" path="res://assets/sprites/Dinosaur_skeleton_part1_dark_shadow.png" id="33_5poiv"]
+[ext_resource type="Texture2D" uid="uid://cc7wvnr044pse" path="res://assets/sprites/Dinosaur_skeleton_part2_dark_shadow.png" id="34_2cjbq"]
+[ext_resource type="Texture2D" uid="uid://ckw056yknnrqp" path="res://assets/sprites/Demon_scull_dark_shadow.png" id="35_chjal"]
+[ext_resource type="Texture2D" uid="uid://d4fwy0i1sq0s2" path="res://assets/sprites/Dark_totem_dark_shadow2.png" id="36_cjqg0"]
+[ext_resource type="Texture2D" uid="uid://sjcdd7l8utrl" path="res://assets/sprites/mushroom3_dark_shadow1.png" id="37_vchkt"]
+[ext_resource type="Texture2D" uid="uid://db2k4rumvlxk8" path="res://assets/sprites/Dark_totem_dark_shadow3.png" id="38_txyw0"]
+
+[sub_resource type="Shader" id="Shader_lake"]
+resource_name = "Рябь на воде"
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D noise_map : filter_linear, repeat_enable;
+varying vec2 world_pos;
+
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+void fragment() {
+	vec2 p = floor(world_pos / 4.0);
+	float deep = texture(noise_map, p / vec2(780.0, 465.0)).r;
+	float wave = texture(noise_map, p / vec2(235.0, 32.0) + vec2(TIME * 0.019, 0.0)).r;
+	float ripple = texture(noise_map, p / vec2(139.0, 19.0) - vec2(TIME * 0.012, 0.0)).r;
+	vec3 lake = mix(vec3(0.028, 0.041, 0.111), vec3(0.069, 0.15, 0.237), floor(deep * 6.0) / 5.0);
+	lake += vec3(0.029, 0.058, 0.085) * step(0.65, wave);
+	lake += vec3(0.090, 0.215, 0.246) * step(0.73, ripple) * step(0.68, wave);
+	COLOR = vec4(lake, 1.0);
+}"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cjqg0"]
+resource_name = "Шум рельефа"
+frequency = 0.084
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vchkt"]
+resource_name = "Общая текстура шума"
+width = 256
+height = 256
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_cjqg0")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lake"]
+resource_name = "Рябь на воде"
+shader = SubResource("Shader_lake")
+shader_parameter/noise_map = SubResource("NoiseTexture2D_vchkt")
+
+[sub_resource type="Shader" id="Shader_cliff"]
+resource_name = "Каменистый берег"
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D noise_map : filter_linear, repeat_enable;
+varying vec2 world_pos;
+
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+void fragment() {
+	vec2 p = floor(world_pos / 4.0);
+	float y = mod(p.y, 8.0);
+	float rock = texture(noise_map, floor(p / vec2(2.0, 8.0)) / 13.0).r;
+	float chip = texture(noise_map, p / 35.0).r;
+	float depth = 6.0 + floor(rock * 4.0) - 2.0 - step(0.62, chip);
+	vec3 face = mix(vec3(0.039, 0.047, 0.105), vec3(0.15, 0.184, 0.25), floor(rock * 5.0) * 0.2);
+	if (y >= depth) {
+		face = vec3(0.044, 0.113, 0.18) + vec3(0.12, 0.29, 0.31) * step(0.50, chip) * step(y, depth);
+	} else if (rock > 0.58 && y < chip * 6.0) {
+		face = vec3(0.064, 0.19, 0.19);
+	}
+	COLOR = vec4(face, 1.0);
+}"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ground"]
+resource_name = "Шум рельефа"
+frequency = 0.084
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_land"]
+resource_name = "Общая текстура шума"
+width = 256
+height = 256
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_ground")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cliff"]
+resource_name = "Каменистый берег"
+shader = SubResource("Shader_cliff")
+shader_parameter/noise_map = SubResource("NoiseTexture2D_land")
+
+[sub_resource type="Shader" id="Shader_meadow"]
+resource_name = "Трава и мощение"
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D noise_map : filter_linear, repeat_enable;
+uniform bool trail = false;
+
+varying vec2 world_pos;
+
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+void fragment() {
+	vec2 p = floor(world_pos / 4.0);
+	float fine = texture(noise_map, p / 128.0).r;
+	float shade = texture(noise_map, p / 576.0).r;
+	float fleck = texture(noise_map, p / 19.0).r;
+	float moss = 0.55 * shade + 0.35 * fine + 0.10 * fleck;
+	vec3 grass = mix(vec3(0.070, 0.138, 0.199), vec3(0.125, 0.342, 0.306), floor(moss * 9.0) / 7.0);
+
+	// Short clumps of grass on the sunlit edges of the moss.
+	vec2 cell = floor(p / 9.0);
+	float seed = texture(noise_map, cell / 13.0).r;
+	vec2 tuft = mod(p, 9.0) - floor(vec2(2.0 + 5.0 * seed, 2.0 + 5.0 * fract(seed * 14.0)));
+	tuft.x *= seed < 0.5 ? -1.0 : 1.0;
+	if (moss + seed * 0.38 > 0.74) {
+		if (tuft.y == 1.0 && abs(tuft.x) < 2.0) {
+			grass *= 0.75;
+		} else if ((tuft.y == 0.0 && abs(tuft.x) < 2.0) || (tuft.y == -1.0 && (tuft.x == -2.0 || tuft.x == 0.0)) || (tuft.y == -2.0 && tuft.x == 0.0 && seed > 0.65)) {
+			grass += vec3(0.040, 0.105, 0.064);
+		}
+	}
+	if (fleck > 0.82 && fine > 0.52) {
+		grass += vec3(0.12, 0.14, 0.045);
+	}
+
+	if (trail) {
+		// Staggered, chipped flagstones give way to grass on the verges.
+		float end_fade = smoothstep(0.84, 1.0, abs(UV.x * 2.0 - 1.0));
+		float edge = max(end_fade, abs(UV.y * 2.0 - 1.0)) + (fine - 0.5) * 0.85 + (fleck - 0.5) * 0.42;
+		vec2 stone = p + floor(vec2(fine, shade) * 2.5);
+		stone.x += floor(stone.y / 6.0) * 7.0;
+		vec2 local = mod(stone, vec2(12.0, 6.0));
+		float wear = texture(noise_map, floor(stone / vec2(12.0, 6.0)) / 11.0).r;
+		float value = floor((shade * 0.4 + wear * 0.2 + fine * 0.4) * 9.0) / 8.0;
+		vec3 paving = mix(vec3(0.126, 0.167, 0.245), vec3(0.355, 0.353, 0.438), value);
+		if (wear > 0.43 && fine > 0.35) {
+			if (local.x == 0.0 || local.y == 0.0 || (local.y == 1.0 && local.x == 1.0)) {
+				paving *= 0.81;
+			} else if (local.y == 1.0 && local.x < 10.0) {
+				paving += vec3(0.047);
+			}
+		}
+		COLOR = vec4(paving, 1.0 - smoothstep(0.40, 0.82, edge));
+	} else {
+		COLOR = vec4(grass, 1.0);
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_meadow"]
+resource_name = "Трава"
+shader = SubResource("Shader_meadow")
+shader_parameter/noise_map = SubResource("NoiseTexture2D_land")
+shader_parameter/trail = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_trail"]
+resource_name = "Каменные дорожки"
+shader = SubResource("Shader_meadow")
+shader_parameter/noise_map = SubResource("NoiseTexture2D_land")
+shader_parameter/trail = true
+
+[sub_resource type="Shader" id="Shader_compass"]
+resource_name = "Каменный компас"
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D noise_map : filter_linear, repeat_enable;
+
+void fragment() {
+	vec2 p = floor((UV - 0.5) * 100.0) + 0.5;
+	float r = length(p);
+	float angle = atan(p.y, p.x);
+	float grain = texture(noise_map, p / 110.0).r;
+	float chips = texture(noise_map, p / 24.0).r;
+	float slab = floor(angle * 12.0 / PI);
+	float light = 0.034 * floor(grain * 5.0) + 0.024 * sin(slab * 43.0);
+	vec3 stone = vec3(0.19, 0.21, 0.30) + light;
+	vec3 dark = vec3(0.094, 0.109, 0.177);
+	vec3 gold = vec3(0.62, 0.462, 0.275) + light;
+	vec3 glow = vec3(0.27, 0.83, 0.79);
+	float seam = abs(fract(angle * 12.0 / PI) - 0.5);
+	if (r > 37.0) {
+		if (seam > 0.449 || r > 44.0 || r < 38.0) {
+			stone = dark;
+		} else if ((r > 42.7 || r < 39.0) && grain > 0.32) {
+			stone += vec3(0.11, 0.10, 0.089);
+		}
+	} else if (r > 31.0) {
+		stone = dark;
+		if (r > 35.0 && r < 36.0 || r < 32.0) {
+			stone = gold;
+		} else if (r > 33.0 && r < 34.0 && seam < 0.18) {
+			stone = glow * 0.68;
+		}
+	} else {
+		stone = vec3(0.202, 0.219, 0.31) + floor(grain * 5.0) * 0.023;
+		if (r > 27.0 && r < 28.0 || r > 14.0 && r < 15.0) {
+			stone *= 0.74;
+		}
+	}
+	// Eight recessed compass points.
+	float a = mod(angle + PI / 8.0, PI / 4.0) - PI / 8.0;
+	float d = abs(r * sin(a)) + abs(r * cos(a) - 35.0) * 0.5;
+	float size = 5.0 + cos(angle * 4.0);
+	if (d < size) {
+		stone = dark;
+		if (d < size - 1.0) { stone = gold; }
+		if (d < size - 2.0) { stone = dark; }
+		if (d < size - 3.0) { stone = glow; }
+	}
+	float alpha = step(r, 45.0 + step(0.63, chips));
+	if (r > 40.0 && grain + 0.38 * chips < 0.45) { alpha = 0.0; }
+	COLOR = vec4(stone, alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_compass"]
+resource_name = "Каменный компас"
+shader = SubResource("Shader_compass")
+shader_parameter/noise_map = SubResource("NoiseTexture2D_land")
+
+[sub_resource type="Shader" id="Shader_hedge"]
+resource_name = "Листва изгороди"
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D noise_map : filter_linear, repeat_enable;
+varying vec2 world_pos;
+
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+void fragment() {
+	vec2 p = floor(world_pos / 4.0);
+	float leaves = texture(noise_map, p / 81.0).r;
+	float shade = texture(noise_map, p / 329.0).r;
+	float sun = floor((leaves + shade) * 3.5) * 0.15;
+	vec3 hedge = mix(vec3(0.042, 0.109, 0.175), vec3(0.155, 0.56, 0.38), sun);
+	float fringe = clamp(UV.y * 3.0 + (leaves - 0.5) * 0.95 - 2.0, 0.0, 1.0);
+	float tips = clamp(1.0 - UV.y * 3.0 + (leaves - 0.5) * 0.9, 0.0, 1.0);
+	if (COLOR.r < 0.5) {
+		hedge = vec3(0.045, 0.091, 0.142);
+	} else if (COLOR.r > 0.74 || leaves > 0.70) {
+		hedge += vec3(0.09, 0.133, 0.044);
+	}
+	hedge += vec3(0.08, 0.107, 0.049) * floor(tips * 3.0) * 0.5;
+	hedge = mix(hedge, vec3(0.035, 0.079, 0.144), floor(fringe * 4.0) * 0.24);
+	COLOR = vec4(hedge, COLOR.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hedge"]
+resource_name = "Листва изгороди"
+shader = SubResource("Shader_hedge")
+shader_parameter/noise_map = SubResource("NoiseTexture2D_land")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tbgi4"]
+texture = ExtResource("5_o6xl0")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+0:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+1:0/0/terrains_peering_bit/left_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0/terrains_peering_bit/left_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+0:1/0/terrains_peering_bit/top_side = 0
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+2:1/0/terrains_peering_bit/top_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:2/0/terrains_peering_bit/right_side = 0
+0:2/0/terrains_peering_bit/top_side = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0/terrains_peering_bit/right_side = 0
+1:2/0/terrains_peering_bit/left_side = 0
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/0/terrains_peering_bit/left_side = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+2:2/0/terrains_peering_bit/top_side = 0
+
+[sub_resource type="TileSet" id="TileSet_85g3d"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_tbgi4")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_light"]
+resource_name = "Свечение"
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_halo"]
+resource_name = "Затухание света и тени"
+offsets = PackedFloat32Array(0, 0.38, 0.73, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.62, 1, 1, 1, 0.16, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_halo"]
+resource_name = "Ореол света и тени"
+gradient = SubResource("Gradient_halo")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+resource_name = "Появление и затухание огоньков"
+offsets = PackedFloat32Array(0, 0.33, 0.57, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0.65, 1, 1, 1, 0)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_flowers"]
+resource_name = "Цветы в четырёх оттенках"
+texture = ExtResource("6_tefeu")
+texture_region_size = Vector2i(12, 18)
+0:0/next_alternative_id = 4
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9216, 1, 0.89)
+0:0/1 = 1
+0:0/1/modulate = Color(0.5412, 1, 1, 0.89)
+0:0/2 = 2
+0:0/2/modulate = Color(1, 0.902, 0.5098, 0.89)
+0:0/3 = 3
+0:0/3/modulate = Color(0.7686, 0.7373, 1, 0.89)
+
+[sub_resource type="TileSet" id="TileSet_flowers"]
+resource_name = "Цветы острова"
+tile_size = Vector2i(8, 8)
+sources/0 = SubResource("TileSetAtlasSource_flowers")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv21b"]
+bg_color = Color(0.20399635, 0.20399635, 0.20399635, 1)
+skew = Vector2(0.45, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 2
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tel4y"]
+bg_color = Color(0.11764706, 0.8862745, 0.99607843, 1)
+skew = Vector2(0.45, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cg2le"]
+bg_color = Color(0.20399635, 0.20399635, 0.20399635, 1)
+skew = Vector2(0.45, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 2
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7x7h"]
+bg_color = Color(0.11764706, 0.8862745, 0.99607843, 1)
+skew = Vector2(0.45, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a8y0u"]
+texture = ExtResource("9_trceg")
+expand_margin_left = 40.0
+expand_margin_top = 25.0
+expand_margin_right = 40.0
+expand_margin_bottom = 25.0
+region_rect = Rect2(0, 0, 1159, 358)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chjal"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.6509804, 0.23921569, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjqg0"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.6509804, 0.23921569, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5poiv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.8235294, 0.54901963, 1, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cjbq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.8235294, 0.54901963, 1, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[node name="Main" type="Node" unique_id=1313060871]
+script = ExtResource("1_sugp2")
+
+[node name="Map" type="Node2D" parent="." unique_id=1189205761]
+editor_description = "Остров. В Terrain находятся поверхность и дороги, в Hedges — препятствия, в Landmarks — семь локаций, в Flowers — цветы."
+
+[node name="Terrain" type="Node2D" parent="Map" unique_id=2129914038]
+editor_description = "Вода, берег, луг и мощение. При изменении контура острова согласуйте полигоны Cliff и Meadow с тайлами Hedges."
+z_index = -4
+
+[node name="Lake" type="ColorRect" parent="Map/Terrain" unique_id=1962635463 groups=["MapTerrain"]]
+editor_description = "Вода вокруг острова. Материал рисует движущуюся рябь."
+material = SubResource("ShaderMaterial_lake")
+offset_left = -4800.0
+offset_top = -4608.0
+offset_right = 4800.0
+offset_bottom = 4608.0
+mouse_filter = 2
+
+[node name="Cliff" type="Polygon2D" parent="Map/Terrain" unique_id=758475882 groups=["MapTerrain"]]
+editor_description = "Каменистый срез берега. Повторяет контур луга со смещением на 32 пикселя вниз."
+material = SubResource("ShaderMaterial_cliff")
+position = Vector2(0, 32)
+polygon = PackedVector2Array(-320, -1472, 288, -1472, 288, -1408, 480, -1408, 480, -1312, 608, -1312, 608, -1056, 544, -1056, 544, -928, 448, -928, 448, -864, 672, -864, 672, -800, 864, -800, 864, -896, 1120, -896, 1120, -832, 1312, -832, 1312, -704, 1440, -704, 1440, -512, 1536, -512, 1536, -320, 1632, -320, 1632, -64, 1568, -64, 1568, 96, 1536, 96, 1536, 224, 1472, 224, 1472, 384, 1536, 384, 1536, 608, 1376, 608, 1376, 768, 1120, 768, 1120, 896, 800, 896, 800, 832, 576, 832, 576, 960, 640, 960, 640, 1184, 480, 1184, 480, 1312, 288, 1312, 288, 1408, -256, 1408, -256, 1344, -448, 1344, -448, 1248, -608, 1248, -608, 1088, -704, 1088, -704, 960, -640, 960, -640, 864, -800, 864, -800, 960, -1024, 960, -1024, 832, -1248, 832, -1248, 640, -1376, 640, -1376, 416, -1312, 416, -1312, 288, -1472, 288, -1472, 192, -1568, 192, -1568, 0, -1632, 0, -1632, -288, -1536, -288, -1536, -480, -1408, -480, -1408, -672, -1216, -672, -1216, -800, -992, -800, -992, -928, -768, -928, -768, -864, -576, -864, -576, -896, -448, -896, -448, -992, -576, -992, -576, -1152, -512, -1152, -512, -1344, -320, -1344)
+
+[node name="Meadow" type="Polygon2D" parent="Map/Terrain" unique_id=828513623 groups=["MapTerrain"]]
+editor_description = "Травяное покрытие острова. Полигон задаёт границу видимой земли."
+material = SubResource("ShaderMaterial_meadow")
+polygon = PackedVector2Array(-320, -1472, 288, -1472, 288, -1408, 480, -1408, 480, -1312, 608, -1312, 608, -1056, 544, -1056, 544, -928, 448, -928, 448, -864, 672, -864, 672, -800, 864, -800, 864, -896, 1120, -896, 1120, -832, 1312, -832, 1312, -704, 1440, -704, 1440, -512, 1536, -512, 1536, -320, 1632, -320, 1632, -64, 1568, -64, 1568, 96, 1536, 96, 1536, 224, 1472, 224, 1472, 384, 1536, 384, 1536, 608, 1376, 608, 1376, 768, 1120, 768, 1120, 896, 800, 896, 800, 832, 576, 832, 576, 960, 640, 960, 640, 1184, 480, 1184, 480, 1312, 288, 1312, 288, 1408, -256, 1408, -256, 1344, -448, 1344, -448, 1248, -608, 1248, -608, 1088, -704, 1088, -704, 960, -640, 960, -640, 864, -800, 864, -800, 960, -1024, 960, -1024, 832, -1248, 832, -1248, 640, -1376, 640, -1376, 416, -1312, 416, -1312, 288, -1472, 288, -1472, 192, -1568, 192, -1568, 0, -1632, 0, -1632, -288, -1536, -288, -1536, -480, -1408, -480, -1408, -672, -1216, -672, -1216, -800, -992, -800, -992, -928, -768, -928, -768, -864, -576, -864, -576, -896, -448, -896, -448, -992, -576, -992, -576, -1152, -512, -1152, -512, -1344, -320, -1344)
+
+[node name="Trails" type="Node2D" parent="Map/Terrain" unique_id=393061939]
+editor_description = "Четыре дороги из центра и два обходных пути. Для изменения маршрута двигайте точки Line2D, для ширины меняйте Width."
+
+[node name="AltarRoad" type="Line2D" parent="Map/Terrain/Trails" unique_id=354131046 groups=["MapTrails"]]
+editor_description = "Ведёт на север от компаса к ритуальному кругу."
+material = SubResource("ShaderMaterial_trail")
+points = PackedVector2Array(0, 0, 0, -188, -48, -412, -28, -552, 28, -705, 0, -920, 0, -1048)
+width = 284.0
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="LanternPath" type="Line2D" parent="Map/Terrain/Trails" unique_id=972352178 groups=["MapTrails"]]
+editor_description = "Ведёт на запад от компаса к пугалу с фонарём."
+material = SubResource("ShaderMaterial_trail")
+points = PackedVector2Array(0, 0, -204, 0, -435, -55, -633, -40, -853, 34, -1050, 56, -1225, -38, -1252, -170)
+width = 290.0
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="FossilTrail" type="Line2D" parent="Map/Terrain/Trails" unique_id=1911837652 groups=["MapTrails"]]
+editor_description = "Ведёт на восток от компаса к скелету."
+material = SubResource("ShaderMaterial_trail")
+points = PackedVector2Array(0, 0, 228, 12, 436, 77, 688, 48, 805, -6, 901, -122, 1090, -192, 1200, -164)
+width = 295.0
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="MoonRoad" type="Line2D" parent="Map/Terrain/Trails" unique_id=263342205 groups=["MapTrails"]]
+editor_description = "Ведёт на юг от компаса к лунному святилищу."
+material = SubResource("ShaderMaterial_trail")
+points = PackedVector2Array(0, 0, -6, 158, 44, 344, 12, 550, -54, 756, -12, 937, -18, 1107)
+width = 285.0
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="HighPass" type="Line2D" parent="Map/Terrain/Trails" unique_id=854782138 groups=["MapTrails"]]
+editor_description = "Северный обход от пугала к скелету через алтарь."
+material = SubResource("ShaderMaterial_trail")
+points = PackedVector2Array(-1230, -98, -1170, -376, -1030, -530, -832, -578, -665, -615, -491, -618, -264, -720, 28, -705, 279, -644, 492, -596, 708, -588, 946, -565, 1151, -404, 1216, -141)
+width = 201.0
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="LowPass" type="Line2D" parent="Map/Terrain/Trails" unique_id=360914417 groups=["MapTrails"]]
+editor_description = "Южный обход от пугала к скелету через грибную рощу и руины."
+material = SubResource("ShaderMaterial_trail")
+points = PackedVector2Array(-1050, 48, -1015, 299, -892, 504, -699, 630, -470, 661, -290, 692, -70, 743, 162, 730, 405, 647, 656, 647, 848, 583, 1098, 496, 1260, 368, 1260, 72, 1180, -170)
+width = 224.0
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Compass" type="ColorRect" parent="Map/Terrain" unique_id=1639728734 groups=["MapTerrain"]]
+editor_description = "Каменный компас в центре перекрёстка. Отмечает место старта. Положение игрока задаётся отдельно."
+material = SubResource("ShaderMaterial_compass")
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="Hedges" type="TileMapLayer" parent="Map" unique_id=909646850 groups=["MapObstacles"]]
+editor_description = "Коллизии карты. Тайлы 32 × 32 образуют границу острова и шесть внутренних изгородей. Для изменения проходов редактируйте этот слой."
+z_index = -3
+texture_filter = 1
+material = SubResource("ShaderMaterial_hedge")
+tile_map_data = PackedByteArray("AAD2/9L/AAAAAAAAAAD3/9L/AAABAAAAAAD4/9L/AAABAAAAAAD5/9L/AAABAAAAAAD6/9L/AAABAAAAAAD7/9L/AAABAAAAAAD8/9L/AAABAAAAAAD9/9L/AAABAAAAAAD+/9L/AAABAAAAAAD//9L/AAABAAAAAAAAANL/AAABAAAAAAABANL/AAABAAAAAAACANL/AAABAAAAAAADANL/AAABAAAAAAAEANL/AAABAAAAAAAFANL/AAABAAAAAAAGANL/AAABAAAAAAAHANL/AAABAAAAAAAIANL/AAACAAAAAAD2/9P/AAAAAAEAAAD3/9P/AAABAAEAAAD4/9P/AAABAAEAAAD5/9P/AAABAAEAAAD6/9P/AAABAAEAAAD7/9P/AAABAAEAAAD8/9P/AAABAAEAAAD9/9P/AAABAAEAAAD+/9P/AAABAAEAAAD//9P/AAABAAEAAAAAANP/AAABAAEAAAABANP/AAABAAEAAAACANP/AAABAAEAAAADANP/AAABAAEAAAAEANP/AAABAAEAAAAFANP/AAABAAEAAAAGANP/AAABAAEAAAAHANP/AAABAAEAAAAIANP/AAACAAEAAAD2/9T/AAAAAAEAAAD3/9T/AAABAAEAAAD4/9T/AAABAAEAAAD5/9T/AAABAAIAAAD6/9T/AAABAAIAAAD7/9T/AAABAAIAAAD8/9T/AAABAAIAAAD9/9T/AAABAAIAAAD+/9T/AAABAAIAAAD//9T/AAABAAIAAAAAANT/AAABAAIAAAABANT/AAABAAIAAAACANT/AAABAAIAAAADANT/AAABAAIAAAAEANT/AAABAAIAAAAFANT/AAABAAIAAAAGANT/AAABAAIAAAAHANT/AAABAAIAAAAIANT/AAABAAEAAAAJANT/AAABAAAAAAAKANT/AAABAAAAAAALANT/AAABAAAAAAAMANT/AAABAAAAAAANANT/AAABAAAAAAAOANT/AAACAAAAAAD2/9X/AAAAAAEAAAD3/9X/AAABAAEAAAD4/9X/AAACAAIAAAAIANX/AAAAAAIAAAAJANX/AAABAAEAAAAKANX/AAABAAEAAAALANX/AAABAAEAAAAMANX/AAABAAEAAAANANX/AAABAAEAAAAOANX/AAACAAEAAADw/9b/AAAAAAAAAADx/9b/AAABAAAAAADy/9b/AAABAAAAAADz/9b/AAABAAAAAAD0/9b/AAABAAAAAAD1/9b/AAABAAAAAAD2/9b/AAABAAEAAAD3/9b/AAACAAIAAAAJANb/AAAAAAIAAAAKANb/AAABAAIAAAALANb/AAABAAIAAAAMANb/AAABAAIAAAANANb/AAABAAEAAAAOANb/AAACAAEAAADw/9f/AAAAAAEAAADx/9f/AAABAAEAAADy/9f/AAABAAEAAADz/9f/AAABAAEAAAD0/9f/AAABAAEAAAD1/9f/AAABAAEAAAD2/9f/AAACAAIAAAANANf/AAAAAAIAAAAOANf/AAABAAEAAAAPANf/AAABAAAAAAAQANf/AAABAAAAAAARANf/AAABAAAAAAASANf/AAACAAAAAADw/9j/AAAAAAEAAADx/9j/AAABAAEAAADy/9j/AAABAAEAAADz/9j/AAABAAIAAAD0/9j/AAABAAIAAAD1/9j/AAACAAIAAAAOANj/AAAAAAIAAAAPANj/AAABAAEAAAAQANj/AAABAAEAAAARANj/AAABAAEAAAASANj/AAACAAEAAADw/9n/AAAAAAEAAADx/9n/AAABAAEAAADy/9n/AAACAAEAAAAPANn/AAAAAAIAAAAQANn/AAABAAEAAAARANn/AAABAAEAAAASANn/AAACAAEAAADw/9r/AAAAAAEAAADx/9r/AAABAAEAAADy/9r/AAACAAEAAAAQANr/AAAAAAEAAAARANr/AAABAAEAAAASANr/AAACAAEAAADw/9v/AAAAAAEAAADx/9v/AAABAAEAAADy/9v/AAACAAIAAAAQANv/AAAAAAEAAAARANv/AAABAAEAAAASANv/AAACAAEAAADu/9z/AAAAAAAAAADv/9z/AAABAAAAAADw/9z/AAABAAEAAADx/9z/AAACAAIAAAAQANz/AAAAAAEAAAARANz/AAABAAEAAAASANz/AAACAAEAAADu/93/AAAAAAEAAADv/93/AAABAAEAAADw/93/AAACAAEAAAAQAN3/AAAAAAEAAAARAN3/AAABAAEAAAASAN3/AAACAAEAAADu/97/AAAAAAEAAADv/97/AAABAAEAAADw/97/AAABAAEAAADx/97/AAACAAAAAAAPAN7/AAAAAAAAAAAQAN7/AAABAAEAAAARAN7/AAABAAIAAAASAN7/AAACAAIAAADu/9//AAAAAAEAAADv/9//AAABAAEAAADw/9//AAABAAEAAADx/9//AAABAAEAAADy/9//AAACAAAAAAAOAN//AAAAAAAAAAAPAN//AAABAAEAAAAQAN//AAACAAEAAADu/+D/AAAAAAIAAADv/+D/AAABAAIAAADw/+D/AAABAAIAAADx/+D/AAABAAIAAADy/+D/AAABAAEAAADz/+D/AAACAAAAAAAOAOD/AAAAAAEAAAAPAOD/AAABAAEAAAAQAOD/AAACAAEAAADy/+H/AAAAAAEAAADz/+H/AAABAAEAAAD0/+H/AAACAAAAAAANAOH/AAAAAAAAAAAOAOH/AAABAAEAAAAPAOH/AAABAAEAAAAQAOH/AAACAAEAAADy/+L/AAAAAAEAAADz/+L/AAABAAEAAAD0/+L/AAACAAEAAAAMAOL/AAAAAAAAAAANAOL/AAABAAEAAAAOAOL/AAABAAIAAAAPAOL/AAABAAIAAAAQAOL/AAACAAIAAADh/+P/AAAAAAAAAADi/+P/AAABAAAAAADj/+P/AAABAAAAAADk/+P/AAABAAAAAADl/+P/AAABAAAAAADm/+P/AAABAAAAAADn/+P/AAACAAAAAADy/+P/AAAAAAEAAADz/+P/AAABAAEAAAD0/+P/AAACAAIAAAALAOP/AAAAAAAAAAAMAOP/AAABAAEAAAANAOP/AAACAAEAAADh/+T/AAAAAAEAAADi/+T/AAABAAEAAADj/+T/AAABAAEAAADk/+T/AAABAAEAAADl/+T/AAABAAEAAADm/+T/AAABAAEAAADn/+T/AAACAAEAAADu/+T/AAAAAAAAAADv/+T/AAABAAAAAADw/+T/AAABAAAAAADx/+T/AAABAAAAAADy/+T/AAABAAEAAADz/+T/AAACAAIAAAALAOT/AAAAAAIAAAAMAOT/AAABAAEAAAANAOT/AAACAAEAAAAbAOT/AAAAAAAAAAAcAOT/AAABAAAAAAAdAOT/AAABAAAAAAAeAOT/AAABAAAAAAAfAOT/AAABAAAAAAAgAOT/AAABAAAAAAAhAOT/AAABAAAAAAAiAOT/AAACAAAAAADh/+X/AAAAAAEAAADi/+X/AAABAAEAAADj/+X/AAABAAEAAADk/+X/AAABAAIAAADl/+X/AAABAAIAAADm/+X/AAABAAIAAADn/+X/AAABAAEAAADo/+X/AAABAAAAAADp/+X/AAABAAAAAADq/+X/AAABAAAAAADr/+X/AAABAAAAAADs/+X/AAABAAAAAADt/+X/AAABAAAAAADu/+X/AAABAAEAAADv/+X/AAABAAEAAADw/+X/AAABAAEAAADx/+X/AAABAAEAAADy/+X/AAACAAIAAAAMAOX/AAAAAAIAAAANAOX/AAABAAEAAAAOAOX/AAABAAAAAAAPAOX/AAABAAAAAAAQAOX/AAABAAAAAAARAOX/AAABAAAAAAASAOX/AAABAAAAAAATAOX/AAABAAAAAAAUAOX/AAACAAAAAAAbAOX/AAAAAAEAAAAcAOX/AAABAAEAAAAdAOX/AAABAAEAAAAeAOX/AAABAAEAAAAfAOX/AAABAAEAAAAgAOX/AAABAAEAAAAhAOX/AAABAAEAAAAiAOX/AAACAAEAAADh/+b/AAAAAAEAAADi/+b/AAABAAEAAADj/+b/AAACAAIAAADn/+b/AAAAAAIAAADo/+b/AAABAAEAAADp/+b/AAABAAEAAADq/+b/AAABAAEAAADr/+b/AAABAAEAAADs/+b/AAABAAEAAADt/+b/AAABAAEAAADu/+b/AAABAAIAAADv/+b/AAABAAIAAADw/+b/AAABAAIAAADx/+b/AAACAAIAAAANAOb/AAAAAAIAAAAOAOb/AAABAAEAAAAPAOb/AAABAAEAAAAQAOb/AAABAAEAAAARAOb/AAABAAEAAAASAOb/AAABAAEAAAATAOb/AAABAAEAAAAUAOb/AAACAAEAAAAbAOb/AAAAAAEAAAAcAOb/AAABAAEAAAAdAOb/AAABAAIAAAAeAOb/AAABAAIAAAAfAOb/AAABAAIAAAAgAOb/AAABAAIAAAAhAOb/AAABAAIAAAAiAOb/AAABAAEAAAAjAOb/AAABAAAAAAAkAOb/AAABAAAAAAAlAOb/AAABAAAAAAAmAOb/AAABAAAAAAAnAOb/AAABAAAAAAAoAOb/AAACAAAAAADa/+f/AAAAAAAAAADb/+f/AAABAAAAAADc/+f/AAABAAAAAADd/+f/AAABAAAAAADe/+f/AAABAAAAAADf/+f/AAABAAAAAADg/+f/AAABAAAAAADh/+f/AAABAAEAAADi/+f/AAACAAIAAADo/+f/AAAAAAIAAADp/+f/AAABAAIAAADq/+f/AAABAAIAAADr/+f/AAABAAIAAADs/+f/AAABAAIAAADt/+f/AAACAAIAAAAOAOf/AAAAAAIAAAAPAOf/AAABAAIAAAAQAOf/AAABAAIAAAARAOf/AAABAAIAAAASAOf/AAABAAIAAAATAOf/AAABAAIAAAAUAOf/AAABAAEAAAAVAOf/AAABAAAAAAAWAOf/AAABAAAAAAAXAOf/AAABAAAAAAAYAOf/AAABAAAAAAAZAOf/AAABAAAAAAAaAOf/AAABAAAAAAAbAOf/AAABAAEAAAAcAOf/AAACAAIAAAAiAOf/AAAAAAIAAAAjAOf/AAABAAEAAAAkAOf/AAABAAEAAAAlAOf/AAABAAEAAAAmAOf/AAABAAEAAAAnAOf/AAABAAEAAAAoAOf/AAACAAEAAADa/+j/AAAAAAEAAADb/+j/AAABAAEAAADc/+j/AAABAAEAAADd/+j/AAABAAEAAADe/+j/AAABAAEAAADf/+j/AAABAAEAAADg/+j/AAABAAEAAADh/+j/AAACAAIAAAAUAOj/AAAAAAIAAAAVAOj/AAABAAEAAAAWAOj/AAABAAEAAAAXAOj/AAABAAEAAAAYAOj/AAABAAEAAAAZAOj/AAABAAEAAAAaAOj/AAABAAEAAAAbAOj/AAACAAIAAAAjAOj/AAAAAAIAAAAkAOj/AAABAAIAAAAlAOj/AAABAAIAAAAmAOj/AAABAAEAAAAnAOj/AAABAAEAAAAoAOj/AAACAAEAAADa/+n/AAAAAAEAAADb/+n/AAABAAEAAADc/+n/AAABAAEAAADd/+n/AAABAAIAAADe/+n/AAABAAIAAADf/+n/AAABAAIAAADg/+n/AAACAAIAAAAVAOn/AAAAAAIAAAAWAOn/AAABAAIAAAAXAOn/AAABAAIAAAAYAOn/AAABAAIAAAAZAOn/AAABAAIAAAAaAOn/AAACAAIAAAAmAOn/AAAAAAIAAAAnAOn/AAABAAEAAAAoAOn/AAACAAEAAADa/+r/AAAAAAEAAADb/+r/AAABAAEAAADc/+r/AAACAAIAAAAnAOr/AAAAAAIAAAAoAOr/AAABAAEAAAApAOr/AAABAAAAAAAqAOr/AAABAAAAAAArAOr/AAABAAAAAAAsAOr/AAACAAAAAADU/+v/AAAAAAAAAADV/+v/AAABAAAAAADW/+v/AAABAAAAAADX/+v/AAABAAAAAADY/+v/AAABAAAAAADZ/+v/AAABAAAAAADa/+v/AAABAAEAAADb/+v/AAACAAIAAAAoAOv/AAAAAAIAAAApAOv/AAABAAEAAAAqAOv/AAABAAEAAAArAOv/AAABAAEAAAAsAOv/AAACAAEAAADU/+z/AAAAAAEAAADV/+z/AAABAAEAAADW/+z/AAABAAEAAADX/+z/AAABAAEAAADY/+z/AAABAAEAAADZ/+z/AAABAAEAAADa/+z/AAACAAIAAAApAOz/AAAAAAIAAAAqAOz/AAABAAEAAAArAOz/AAABAAEAAAAsAOz/AAACAAEAAADU/+3/AAAAAAEAAADV/+3/AAABAAEAAADW/+3/AAABAAEAAADX/+3/AAABAAIAAADY/+3/AAABAAIAAADZ/+3/AAACAAIAAAAqAO3/AAAAAAEAAAArAO3/AAABAAEAAAAsAO3/AAACAAEAAADU/+7/AAAAAAEAAADV/+7/AAABAAEAAADW/+7/AAACAAEAAAAqAO7/AAAAAAEAAAArAO7/AAABAAEAAAAsAO7/AAACAAEAAADU/+//AAAAAAEAAADV/+//AAABAAEAAADW/+//AAACAAEAAAAqAO//AAAAAAIAAAArAO//AAABAAEAAAAsAO//AAACAAEAAADU//D/AAAAAAEAAADV//D/AAABAAEAAADW//D/AAACAAIAAAArAPD/AAAAAAIAAAAsAPD/AAABAAEAAAAtAPD/AAABAAAAAAAuAPD/AAABAAAAAAAvAPD/AAACAAAAAADQ//H/AAAAAAAAAADR//H/AAABAAAAAADS//H/AAABAAAAAADT//H/AAABAAAAAADU//H/AAABAAEAAADV//H/AAACAAIAAADx//H/AAAAAAAAAADy//H/AAABAAAAAADz//H/AAABAAAAAAD0//H/AAABAAAAAAD1//H/AAABAAAAAAD2//H/AAACAAAAAAAsAPH/AAAAAAIAAAAtAPH/AAABAAEAAAAuAPH/AAABAAEAAAAvAPH/AAACAAEAAADQ//L/AAAAAAEAAADR//L/AAABAAEAAADS//L/AAABAAEAAADT//L/AAABAAEAAADU//L/AAACAAIAAADv//L/AAAAAAAAAADw//L/AAABAAAAAADx//L/AAABAAEAAADy//L/AAABAAEAAADz//L/AAABAAEAAAD0//L/AAABAAEAAAD1//L/AAABAAEAAAD2//L/AAACAAEAAAAQAPL/AAAAAAAAAAARAPL/AAABAAAAAAASAPL/AAABAAAAAAATAPL/AAABAAAAAAAUAPL/AAABAAAAAAAVAPL/AAACAAAAAAAtAPL/AAAAAAEAAAAuAPL/AAABAAEAAAAvAPL/AAACAAEAAADQ//P/AAAAAAEAAADR//P/AAABAAEAAADS//P/AAABAAEAAADT//P/AAACAAIAAADv//P/AAAAAAEAAADw//P/AAABAAEAAADx//P/AAABAAEAAADy//P/AAABAAEAAADz//P/AAABAAEAAAD0//P/AAABAAEAAAD1//P/AAABAAEAAAD2//P/AAACAAEAAAAQAPP/AAAAAAEAAAARAPP/AAABAAEAAAASAPP/AAABAAEAAAATAPP/AAABAAEAAAAUAPP/AAABAAEAAAAVAPP/AAACAAEAAAAtAPP/AAAAAAEAAAAuAPP/AAABAAEAAAAvAPP/AAACAAEAAADQ//T/AAAAAAEAAADR//T/AAABAAEAAADS//T/AAACAAEAAADv//T/AAAAAAEAAADw//T/AAABAAEAAADx//T/AAABAAEAAADy//T/AAABAAEAAADz//T/AAABAAEAAAD0//T/AAABAAEAAAD1//T/AAABAAEAAAD2//T/AAACAAEAAAANAPT/AAAAAAAAAAAOAPT/AAABAAAAAAAPAPT/AAABAAAAAAAQAPT/AAABAAEAAAARAPT/AAABAAEAAAASAPT/AAABAAEAAAATAPT/AAABAAEAAAAUAPT/AAABAAEAAAAVAPT/AAACAAEAAAAtAPT/AAAAAAEAAAAuAPT/AAABAAEAAAAvAPT/AAACAAEAAADQ//X/AAAAAAEAAADR//X/AAABAAEAAADS//X/AAACAAEAAADi//X/AAAAAAAAAADj//X/AAABAAAAAADk//X/AAABAAAAAADl//X/AAABAAAAAADm//X/AAACAAAAAADv//X/AAAAAAEAAADw//X/AAABAAEAAADx//X/AAABAAEAAADy//X/AAABAAEAAADz//X/AAABAAEAAAD0//X/AAABAAEAAAD1//X/AAABAAIAAAD2//X/AAACAAIAAAANAPX/AAAAAAEAAAAOAPX/AAABAAEAAAAPAPX/AAABAAEAAAAQAPX/AAABAAEAAAARAPX/AAABAAEAAAASAPX/AAABAAEAAAATAPX/AAABAAEAAAAUAPX/AAABAAEAAAAVAPX/AAACAAEAAAAtAPX/AAAAAAIAAAAuAPX/AAABAAEAAAAvAPX/AAACAAEAAADQ//b/AAAAAAEAAADR//b/AAABAAEAAADS//b/AAACAAIAAADi//b/AAAAAAEAAADj//b/AAABAAEAAADk//b/AAABAAEAAADl//b/AAABAAEAAADm//b/AAACAAEAAADv//b/AAAAAAIAAADw//b/AAABAAIAAADx//b/AAABAAIAAADy//b/AAABAAIAAADz//b/AAABAAIAAAD0//b/AAACAAIAAAANAPb/AAAAAAEAAAAOAPb/AAABAAEAAAAPAPb/AAABAAEAAAAQAPb/AAABAAEAAAARAPb/AAABAAEAAAASAPb/AAABAAEAAAATAPb/AAABAAEAAAAUAPb/AAABAAIAAAAVAPb/AAACAAIAAAAuAPb/AAAAAAIAAAAvAPb/AAABAAEAAAAwAPb/AAABAAAAAAAxAPb/AAABAAAAAAAyAPb/AAACAAAAAADN//f/AAAAAAAAAADO//f/AAABAAAAAADP//f/AAABAAAAAADQ//f/AAABAAEAAADR//f/AAACAAIAAADg//f/AAAAAAAAAADh//f/AAABAAAAAADi//f/AAABAAEAAADj//f/AAABAAEAAADk//f/AAABAAEAAADl//f/AAABAAEAAADm//f/AAACAAEAAAANAPf/AAAAAAEAAAAOAPf/AAABAAEAAAAPAPf/AAABAAEAAAAQAPf/AAABAAEAAAARAPf/AAABAAEAAAASAPf/AAABAAEAAAATAPf/AAACAAEAAAAvAPf/AAAAAAIAAAAwAPf/AAABAAEAAAAxAPf/AAABAAEAAAAyAPf/AAACAAEAAADN//j/AAAAAAEAAADO//j/AAABAAEAAADP//j/AAABAAEAAADQ//j/AAACAAIAAADg//j/AAAAAAEAAADh//j/AAABAAEAAADi//j/AAABAAEAAADj//j/AAABAAEAAADk//j/AAABAAIAAADl//j/AAABAAIAAADm//j/AAACAAIAAAANAPj/AAAAAAIAAAAOAPj/AAABAAIAAAAPAPj/AAABAAIAAAAQAPj/AAABAAIAAAARAPj/AAABAAIAAAASAPj/AAABAAIAAAATAPj/AAACAAIAAAAwAPj/AAAAAAEAAAAxAPj/AAABAAEAAAAyAPj/AAACAAEAAADN//n/AAAAAAEAAADO//n/AAABAAEAAADP//n/AAACAAEAAADg//n/AAAAAAEAAADh//n/AAABAAEAAADi//n/AAABAAEAAADj//n/AAACAAEAAAAwAPn/AAAAAAEAAAAxAPn/AAABAAEAAAAyAPn/AAACAAEAAADN//r/AAAAAAEAAADO//r/AAABAAEAAADP//r/AAACAAEAAADg//r/AAAAAAIAAADh//r/AAABAAIAAADi//r/AAABAAIAAADj//r/AAACAAIAAAAwAPr/AAAAAAEAAAAxAPr/AAABAAEAAAAyAPr/AAACAAEAAADN//v/AAAAAAEAAADO//v/AAABAAEAAADP//v/AAACAAEAAAAwAPv/AAAAAAEAAAAxAPv/AAABAAEAAAAyAPv/AAACAAEAAADN//z/AAAAAAEAAADO//z/AAABAAEAAADP//z/AAACAAEAAAAwAPz/AAAAAAEAAAAxAPz/AAABAAEAAAAyAPz/AAACAAEAAADN//3/AAAAAAEAAADO//3/AAABAAEAAADP//3/AAACAAEAAAAvAP3/AAAAAAAAAAAwAP3/AAABAAEAAAAxAP3/AAABAAIAAAAyAP3/AAACAAIAAADN//7/AAAAAAEAAADO//7/AAABAAEAAADP//7/AAACAAEAAAAuAP7/AAAAAAAAAAAvAP7/AAABAAEAAAAwAP7/AAACAAEAAADN////AAAAAAIAAADO////AAABAAIAAADP////AAABAAEAAADQ////AAACAAAAAAAuAP//AAAAAAEAAAAvAP//AAABAAEAAAAwAP//AAACAAEAAADP/wAAAAAAAAEAAADQ/wAAAAABAAEAAADR/wAAAAACAAAAAAAuAAAAAAAAAAEAAAAvAAAAAAABAAEAAAAwAAAAAAACAAEAAADP/wEAAAAAAAEAAADQ/wEAAAABAAEAAADR/wEAAAACAAEAAAAuAAEAAAAAAAEAAAAvAAEAAAABAAEAAAAwAAEAAAACAAEAAADP/wIAAAAAAAEAAADQ/wIAAAABAAEAAADR/wIAAAACAAEAAAAuAAIAAAAAAAEAAAAvAAIAAAABAAEAAAAwAAIAAAACAAIAAADP/wMAAAAAAAEAAADQ/wMAAAABAAEAAADR/wMAAAACAAEAAAAtAAMAAAAAAAAAAAAuAAMAAAABAAEAAAAvAAMAAAACAAEAAADP/wQAAAAAAAEAAADQ/wQAAAABAAEAAADR/wQAAAABAAEAAADS/wQAAAACAAAAAAAfAAQAAAAAAAAAAAAgAAQAAAABAAAAAAAhAAQAAAABAAAAAAAiAAQAAAACAAAAAAAtAAQAAAAAAAEAAAAuAAQAAAABAAEAAAAvAAQAAAACAAEAAADP/wUAAAAAAAIAAADQ/wUAAAABAAIAAADR/wUAAAABAAIAAADS/wUAAAABAAEAAADT/wUAAAACAAAAAAAfAAUAAAAAAAEAAAAgAAUAAAABAAEAAAAhAAUAAAABAAEAAAAiAAUAAAACAAEAAAAtAAUAAAAAAAEAAAAuAAUAAAABAAEAAAAvAAUAAAACAAEAAADS/wYAAAAAAAEAAADT/wYAAAABAAEAAADU/wYAAAABAAAAAADV/wYAAAABAAAAAADW/wYAAAACAAAAAAAcAAYAAAAAAAAAAAAdAAYAAAABAAAAAAAeAAYAAAABAAAAAAAfAAYAAAABAAEAAAAgAAYAAAABAAEAAAAhAAYAAAABAAEAAAAiAAYAAAACAAEAAAAsAAYAAAAAAAAAAAAtAAYAAAABAAEAAAAuAAYAAAABAAIAAAAvAAYAAAACAAIAAADS/wcAAAAAAAEAAADT/wcAAAABAAEAAADU/wcAAAABAAEAAADV/wcAAAABAAEAAADW/wcAAAABAAEAAADX/wcAAAACAAAAAADo/wcAAAAAAAAAAADp/wcAAAABAAAAAADq/wcAAAABAAAAAADr/wcAAAABAAAAAADs/wcAAAABAAAAAADt/wcAAAABAAAAAADu/wcAAAABAAAAAADv/wcAAAACAAAAAAAcAAcAAAAAAAEAAAAdAAcAAAABAAEAAAAeAAcAAAABAAEAAAAfAAcAAAABAAEAAAAgAAcAAAABAAEAAAAhAAcAAAABAAEAAAAiAAcAAAACAAEAAAArAAcAAAAAAAAAAAAsAAcAAAABAAEAAAAtAAcAAAACAAEAAADS/wgAAAAAAAIAAADT/wgAAAABAAIAAADU/wgAAAABAAIAAADV/wgAAAABAAIAAADW/wgAAAABAAIAAADX/wgAAAABAAEAAADY/wgAAAACAAAAAADo/wgAAAAAAAEAAADp/wgAAAABAAEAAADq/wgAAAABAAEAAADr/wgAAAABAAEAAADs/wgAAAABAAEAAADt/wgAAAABAAEAAADu/wgAAAABAAEAAADv/wgAAAACAAEAAAAcAAgAAAAAAAEAAAAdAAgAAAABAAEAAAAeAAgAAAABAAEAAAAfAAgAAAABAAEAAAAgAAgAAAABAAEAAAAhAAgAAAABAAIAAAAiAAgAAAACAAIAAAArAAgAAAAAAAEAAAAsAAgAAAABAAEAAAAtAAgAAAACAAEAAADX/wkAAAAAAAEAAADY/wkAAAABAAEAAADZ/wkAAAACAAAAAADo/wkAAAAAAAEAAADp/wkAAAABAAEAAADq/wkAAAABAAEAAADr/wkAAAABAAEAAADs/wkAAAABAAEAAADt/wkAAAABAAEAAADu/wkAAAABAAEAAADv/wkAAAACAAEAAAAcAAkAAAAAAAIAAAAdAAkAAAABAAIAAAAeAAkAAAABAAIAAAAfAAkAAAABAAIAAAAgAAkAAAACAAIAAAArAAkAAAAAAAEAAAAsAAkAAAABAAEAAAAtAAkAAAACAAEAAADX/woAAAAAAAEAAADY/woAAAABAAEAAADZ/woAAAACAAEAAADo/woAAAAAAAEAAADp/woAAAABAAEAAADq/woAAAABAAEAAADr/woAAAABAAEAAADs/woAAAABAAEAAADt/woAAAABAAEAAADu/woAAAABAAEAAADv/woAAAABAAEAAADw/woAAAABAAAAAADx/woAAAABAAAAAADy/woAAAACAAAAAAAKAAoAAAAAAAAAAAALAAoAAAABAAAAAAAMAAoAAAABAAAAAAANAAoAAAABAAAAAAAOAAoAAAABAAAAAAAPAAoAAAABAAAAAAAQAAoAAAACAAAAAAArAAoAAAAAAAEAAAAsAAoAAAABAAEAAAAtAAoAAAACAAEAAADX/wsAAAAAAAEAAADY/wsAAAABAAEAAADZ/wsAAAACAAEAAADo/wsAAAAAAAIAAADp/wsAAAABAAIAAADq/wsAAAABAAIAAADr/wsAAAABAAEAAADs/wsAAAABAAEAAADt/wsAAAABAAEAAADu/wsAAAABAAEAAADv/wsAAAABAAEAAADw/wsAAAABAAEAAADx/wsAAAABAAEAAADy/wsAAAACAAEAAAAKAAsAAAAAAAEAAAALAAsAAAABAAEAAAAMAAsAAAABAAEAAAANAAsAAAABAAEAAAAOAAsAAAABAAEAAAAPAAsAAAABAAEAAAAQAAsAAAACAAEAAAArAAsAAAAAAAIAAAAsAAsAAAABAAEAAAAtAAsAAAACAAEAAADX/wwAAAAAAAEAAADY/wwAAAABAAEAAADZ/wwAAAACAAIAAADr/wwAAAAAAAEAAADs/wwAAAABAAEAAADt/wwAAAABAAEAAADu/wwAAAABAAEAAADv/wwAAAABAAEAAADw/wwAAAABAAEAAADx/wwAAAABAAEAAADy/wwAAAACAAEAAAAKAAwAAAAAAAEAAAALAAwAAAABAAEAAAAMAAwAAAABAAEAAAANAAwAAAABAAEAAAAOAAwAAAABAAEAAAAPAAwAAAABAAEAAAAQAAwAAAABAAEAAAARAAwAAAABAAAAAAASAAwAAAACAAAAAAAsAAwAAAAAAAIAAAAtAAwAAAABAAEAAAAuAAwAAAABAAAAAAAvAAwAAAACAAAAAADV/w0AAAAAAAAAAADW/w0AAAABAAAAAADX/w0AAAABAAEAAADY/w0AAAACAAIAAADr/w0AAAAAAAEAAADs/w0AAAABAAEAAADt/w0AAAABAAEAAADu/w0AAAABAAEAAADv/w0AAAABAAEAAADw/w0AAAABAAEAAADx/w0AAAABAAEAAADy/w0AAAACAAEAAAAKAA0AAAAAAAEAAAALAA0AAAABAAEAAAAMAA0AAAABAAEAAAANAA0AAAABAAEAAAAOAA0AAAABAAEAAAAPAA0AAAABAAEAAAAQAA0AAAABAAEAAAARAA0AAAABAAEAAAASAA0AAAACAAEAAAAtAA0AAAAAAAEAAAAuAA0AAAABAAEAAAAvAA0AAAACAAEAAADV/w4AAAAAAAEAAADW/w4AAAABAAEAAADX/w4AAAACAAEAAADr/w4AAAAAAAIAAADs/w4AAAABAAIAAADt/w4AAAABAAIAAADu/w4AAAABAAIAAADv/w4AAAABAAIAAADw/w4AAAABAAIAAADx/w4AAAABAAIAAADy/w4AAAACAAIAAAAKAA4AAAAAAAIAAAALAA4AAAABAAIAAAAMAA4AAAABAAIAAAANAA4AAAABAAIAAAAOAA4AAAABAAEAAAAPAA4AAAABAAEAAAAQAA4AAAABAAEAAAARAA4AAAABAAEAAAASAA4AAAACAAEAAAAtAA4AAAAAAAEAAAAuAA4AAAABAAEAAAAvAA4AAAACAAEAAADV/w8AAAAAAAEAAADW/w8AAAABAAEAAADX/w8AAAACAAEAAAAOAA8AAAAAAAIAAAAPAA8AAAABAAIAAAAQAA8AAAABAAIAAAARAA8AAAABAAIAAAASAA8AAAACAAIAAAAtAA8AAAAAAAEAAAAuAA8AAAABAAEAAAAvAA8AAAACAAEAAADV/xAAAAAAAAEAAADW/xAAAAABAAEAAADX/xAAAAACAAEAAAArABAAAAAAAAAAAAAsABAAAAABAAAAAAAtABAAAAABAAEAAAAuABAAAAABAAEAAAAvABAAAAACAAEAAADV/xEAAAAAAAEAAADW/xEAAAABAAEAAADX/xEAAAABAAEAAADY/xEAAAACAAAAAAAqABEAAAAAAAAAAAArABEAAAABAAEAAAAsABEAAAABAAEAAAAtABEAAAABAAEAAAAuABEAAAABAAEAAAAvABEAAAACAAEAAADV/xIAAAAAAAEAAADW/xIAAAABAAEAAADX/xIAAAABAAEAAADY/xIAAAABAAEAAADZ/xIAAAACAAAAAAApABIAAAAAAAAAAAAqABIAAAABAAEAAAArABIAAAABAAIAAAAsABIAAAABAAIAAAAtABIAAAABAAIAAAAuABIAAAABAAIAAAAvABIAAAACAAIAAADV/xMAAAAAAAIAAADW/xMAAAABAAIAAADX/xMAAAABAAIAAADY/xMAAAABAAIAAADZ/xMAAAABAAEAAADa/xMAAAACAAAAAAAoABMAAAAAAAAAAAApABMAAAABAAEAAAAqABMAAAACAAEAAADZ/xQAAAAAAAEAAADa/xQAAAABAAEAAADb/xQAAAACAAAAAAAoABQAAAAAAAEAAAApABQAAAABAAEAAAAqABQAAAACAAEAAADZ/xUAAAAAAAEAAADa/xUAAAABAAEAAADb/xUAAAACAAEAAAAjABUAAAAAAAAAAAAkABUAAAABAAAAAAAlABUAAAABAAAAAAAmABUAAAABAAAAAAAnABUAAAABAAAAAAAoABUAAAABAAEAAAApABUAAAABAAEAAAAqABUAAAACAAEAAADZ/xYAAAAAAAEAAADa/xYAAAABAAEAAADb/xYAAAACAAEAAAAiABYAAAAAAAAAAAAjABYAAAABAAEAAAAkABYAAAABAAEAAAAlABYAAAABAAEAAAAmABYAAAABAAEAAAAnABYAAAABAAEAAAAoABYAAAABAAEAAAApABYAAAABAAEAAAAqABYAAAACAAEAAADZ/xcAAAAAAAEAAADa/xcAAAABAAEAAADb/xcAAAABAAEAAADc/xcAAAABAAAAAADd/xcAAAABAAAAAADe/xcAAAABAAAAAADf/xcAAAACAAAAAAASABcAAAAAAAAAAAATABcAAAABAAAAAAAUABcAAAABAAAAAAAVABcAAAABAAAAAAAWABcAAAABAAAAAAAXABcAAAABAAAAAAAYABcAAAACAAAAAAAhABcAAAAAAAAAAAAiABcAAAABAAEAAAAjABcAAAABAAIAAAAkABcAAAABAAIAAAAlABcAAAABAAIAAAAmABcAAAABAAIAAAAnABcAAAABAAIAAAAoABcAAAABAAIAAAApABcAAAABAAIAAAAqABcAAAACAAIAAADZ/xgAAAAAAAEAAADa/xgAAAABAAEAAADb/xgAAAABAAEAAADc/xgAAAABAAEAAADd/xgAAAABAAEAAADe/xgAAAABAAEAAADf/xgAAAABAAEAAADg/xgAAAACAAAAAADn/xgAAAAAAAAAAADo/xgAAAABAAAAAADp/xgAAAABAAAAAADq/xgAAAABAAAAAADr/xgAAAACAAAAAAARABgAAAAAAAAAAAASABgAAAABAAEAAAATABgAAAABAAEAAAAUABgAAAABAAEAAAAVABgAAAABAAEAAAAWABgAAAABAAEAAAAXABgAAAABAAEAAAAYABgAAAABAAEAAAAZABgAAAACAAAAAAAgABgAAAAAAAAAAAAhABgAAAABAAEAAAAiABgAAAACAAEAAADZ/xkAAAAAAAIAAADa/xkAAAABAAIAAADb/xkAAAABAAIAAADc/xkAAAABAAIAAADd/xkAAAABAAIAAADe/xkAAAABAAIAAADf/xkAAAABAAIAAADg/xkAAAABAAEAAADh/xkAAAACAAAAAADm/xkAAAAAAAAAAADn/xkAAAABAAEAAADo/xkAAAABAAEAAADp/xkAAAABAAEAAADq/xkAAAABAAEAAADr/xkAAAABAAEAAADs/xkAAAACAAAAAAAQABkAAAAAAAAAAAARABkAAAABAAEAAAASABkAAAABAAIAAAATABkAAAABAAIAAAAUABkAAAABAAIAAAAVABkAAAABAAIAAAAWABkAAAABAAIAAAAXABkAAAABAAIAAAAYABkAAAABAAIAAAAZABkAAAABAAEAAAAaABkAAAABAAAAAAAbABkAAAABAAAAAAAcABkAAAABAAAAAAAdABkAAAABAAAAAAAeABkAAAABAAAAAAAfABkAAAABAAAAAAAgABkAAAABAAEAAAAhABkAAAABAAEAAAAiABkAAAACAAEAAADg/xoAAAAAAAEAAADh/xoAAAABAAEAAADi/xoAAAACAAAAAADl/xoAAAAAAAAAAADm/xoAAAABAAEAAADn/xoAAAABAAIAAADo/xoAAAABAAIAAADp/xoAAAABAAIAAADq/xoAAAABAAIAAADr/xoAAAABAAIAAADs/xoAAAABAAEAAADt/xoAAAACAAAAAAAPABoAAAAAAAAAAAAQABoAAAABAAEAAAARABoAAAACAAEAAAAZABoAAAAAAAEAAAAaABoAAAABAAEAAAAbABoAAAABAAEAAAAcABoAAAABAAEAAAAdABoAAAABAAEAAAAeABoAAAABAAEAAAAfABoAAAABAAEAAAAgABoAAAABAAEAAAAhABoAAAABAAEAAAAiABoAAAACAAEAAADg/xsAAAAAAAEAAADh/xsAAAABAAEAAADi/xsAAAABAAEAAADj/xsAAAABAAAAAADk/xsAAAABAAAAAADl/xsAAAABAAEAAADm/xsAAAACAAEAAADs/xsAAAAAAAEAAADt/xsAAAABAAEAAADu/xsAAAACAAAAAAAPABsAAAAAAAEAAAAQABsAAAABAAEAAAARABsAAAACAAEAAAAZABsAAAAAAAIAAAAaABsAAAABAAIAAAAbABsAAAABAAIAAAAcABsAAAABAAIAAAAdABsAAAABAAIAAAAeABsAAAABAAIAAAAfABsAAAABAAIAAAAgABsAAAABAAIAAAAhABsAAAABAAIAAAAiABsAAAACAAIAAADg/xwAAAAAAAEAAADh/xwAAAABAAEAAADi/xwAAAABAAEAAADj/xwAAAABAAEAAADk/xwAAAABAAEAAADl/xwAAAABAAEAAADm/xwAAAACAAEAAADs/xwAAAAAAAEAAADt/xwAAAABAAEAAADu/xwAAAACAAEAAAAPABwAAAAAAAEAAAAQABwAAAABAAEAAAARABwAAAACAAEAAADg/x0AAAAAAAIAAADh/x0AAAABAAIAAADi/x0AAAABAAIAAADj/x0AAAABAAIAAADk/x0AAAABAAIAAADl/x0AAAABAAIAAADm/x0AAAACAAIAAADs/x0AAAAAAAEAAADt/x0AAAABAAEAAADu/x0AAAACAAIAAAAPAB0AAAAAAAIAAAAQAB0AAAABAAEAAAARAB0AAAACAAEAAADq/x4AAAAAAAAAAADr/x4AAAABAAAAAADs/x4AAAABAAEAAADt/x4AAAACAAIAAAAQAB4AAAAAAAIAAAARAB4AAAABAAEAAAASAB4AAAABAAAAAAATAB4AAAACAAAAAADq/x8AAAAAAAEAAADr/x8AAAABAAEAAADs/x8AAAACAAEAAAARAB8AAAAAAAEAAAASAB8AAAABAAEAAAATAB8AAAACAAEAAADq/yAAAAAAAAEAAADr/yAAAAABAAEAAADs/yAAAAABAAEAAADt/yAAAAACAAAAAAARACAAAAAAAAEAAAASACAAAAABAAEAAAATACAAAAACAAEAAADq/yEAAAAAAAIAAADr/yEAAAABAAIAAADs/yEAAAABAAIAAADt/yEAAAABAAEAAADu/yEAAAACAAAAAAARACEAAAAAAAEAAAASACEAAAABAAEAAAATACEAAAACAAEAAADt/yIAAAAAAAEAAADu/yIAAAABAAEAAADv/yIAAAACAAAAAAAPACIAAAAAAAAAAAAQACIAAAABAAAAAAARACIAAAABAAEAAAASACIAAAABAAEAAAATACIAAAACAAEAAADt/yMAAAAAAAEAAADu/yMAAAABAAEAAADv/yMAAAACAAEAAAAOACMAAAAAAAAAAAAPACMAAAABAAEAAAAQACMAAAABAAEAAAARACMAAAABAAEAAAASACMAAAABAAEAAAATACMAAAACAAEAAADt/yQAAAAAAAEAAADu/yQAAAABAAEAAADv/yQAAAABAAEAAADw/yQAAAABAAAAAADx/yQAAAACAAAAAAANACQAAAAAAAAAAAAOACQAAAABAAEAAAAPACQAAAABAAIAAAAQACQAAAABAAIAAAARACQAAAABAAIAAAASACQAAAABAAIAAAATACQAAAACAAIAAADt/yUAAAAAAAEAAADu/yUAAAABAAEAAADv/yUAAAABAAEAAADw/yUAAAABAAEAAADx/yUAAAABAAEAAADy/yUAAAACAAAAAAAMACUAAAAAAAAAAAANACUAAAABAAEAAAAOACUAAAACAAEAAADt/yYAAAAAAAIAAADu/yYAAAABAAIAAADv/yYAAAABAAIAAADw/yYAAAABAAIAAADx/yYAAAABAAIAAADy/yYAAAABAAEAAADz/yYAAAACAAAAAAAJACYAAAAAAAAAAAAKACYAAAABAAAAAAALACYAAAABAAAAAAAMACYAAAABAAEAAAANACYAAAABAAEAAAAOACYAAAACAAEAAADy/ycAAAAAAAEAAADz/ycAAAABAAEAAAD0/ycAAAABAAAAAAD1/ycAAAABAAAAAAD2/ycAAAABAAAAAAD3/ycAAAACAAAAAAAIACcAAAAAAAAAAAAJACcAAAABAAEAAAAKACcAAAABAAEAAAALACcAAAABAAEAAAAMACcAAAABAAEAAAANACcAAAABAAEAAAAOACcAAAACAAEAAADy/ygAAAAAAAEAAADz/ygAAAABAAEAAAD0/ygAAAABAAEAAAD1/ygAAAABAAEAAAD2/ygAAAABAAEAAAD3/ygAAAABAAEAAAD4/ygAAAACAAAAAAAHACgAAAAAAAAAAAAIACgAAAABAAEAAAAJACgAAAABAAIAAAAKACgAAAABAAIAAAALACgAAAABAAIAAAAMACgAAAABAAIAAAANACgAAAABAAIAAAAOACgAAAACAAIAAADy/ykAAAAAAAIAAADz/ykAAAABAAIAAAD0/ykAAAABAAIAAAD1/ykAAAABAAIAAAD2/ykAAAABAAIAAAD3/ykAAAABAAIAAAD4/ykAAAABAAEAAAD5/ykAAAABAAAAAAD6/ykAAAABAAAAAAD7/ykAAAABAAAAAAD8/ykAAAABAAAAAAD9/ykAAAABAAAAAAD+/ykAAAABAAAAAAD//ykAAAABAAAAAAAAACkAAAABAAAAAAABACkAAAABAAAAAAACACkAAAABAAAAAAADACkAAAABAAAAAAAEACkAAAABAAAAAAAFACkAAAABAAAAAAAGACkAAAABAAAAAAAHACkAAAABAAEAAAAIACkAAAACAAEAAAD4/yoAAAAAAAEAAAD5/yoAAAABAAEAAAD6/yoAAAABAAEAAAD7/yoAAAABAAEAAAD8/yoAAAABAAEAAAD9/yoAAAABAAEAAAD+/yoAAAABAAEAAAD//yoAAAABAAEAAAAAACoAAAABAAEAAAABACoAAAABAAEAAAACACoAAAABAAEAAAADACoAAAABAAEAAAAEACoAAAABAAEAAAAFACoAAAABAAEAAAAGACoAAAABAAEAAAAHACoAAAABAAEAAAAIACoAAAACAAEAAAD4/ysAAAAAAAIAAAD5/ysAAAABAAIAAAD6/ysAAAABAAIAAAD7/ysAAAABAAIAAAD8/ysAAAABAAIAAAD9/ysAAAABAAIAAAD+/ysAAAABAAIAAAD//ysAAAABAAIAAAAAACsAAAABAAIAAAABACsAAAABAAIAAAACACsAAAABAAIAAAADACsAAAABAAIAAAAEACsAAAABAAIAAAAFACsAAAABAAIAAAAGACsAAAABAAIAAAAHACsAAAABAAIAAAAIACsAAAACAAIAAAA=")
+tile_set = SubResource("TileSet_85g3d")
+
+[node name="Landmarks" type="Node2D" parent="Map" unique_id=430172055]
+editor_description = "Семь локаций с декорациями, тенями, подсветкой и частицами. Перемещайте родительский узел локации, чтобы сохранить расположение её деталей."
+z_index = -2
+texture_filter = 1
+
+[node name="Crossroads" type="Node2D" parent="Map/Landmarks" unique_id=1168903978 groups=["MapLandmarks"]]
+editor_description = "Центр острова. Два светильника и остатки арки на пути к алтарю. Каменный компас находится в Terrain."
+
+[node name="Moonlight" type="Sprite2D" parent="Map/Landmarks/Crossroads" unique_id=1051987116 groups=["MapLights"]]
+editor_description = "Мягкая подсветка стартовой площадки."
+modulate = Color(0.2745, 0.5569, 0.8627, 0.105)
+material = SubResource("CanvasItemMaterial_light")
+scale = Vector2(5.8125, 5.5469)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="WestTorch" type="Node2D" parent="Map/Landmarks/Crossroads" unique_id=709208178 groups=["MapProps"]]
+editor_description = "Светильник слева от старта."
+position = Vector2(-628, -219)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/Crossroads/WestTorch" unique_id=345914559 groups=["MapShadows"]]
+editor_description = "Тень у основания."
+modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+position = Vector2(0, 78)
+scale = Vector2(1.4375, 0.6406)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Light" type="Sprite2D" parent="Map/Landmarks/Crossroads/WestTorch" unique_id=1512043838 groups=["MapLights"]]
+editor_description = "Рассеянный голубой свет вокруг объекта."
+modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -32)
+scale = Vector2(2.2188, 2.0625)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sprite" type="Sprite2D" parent="Map/Landmarks/Crossroads/WestTorch" unique_id=94377856 groups=["MapSprites"]]
+editor_description = "Основной спрайт светящегося гриба."
+scale = Vector2(2, 2)
+texture = ExtResource("37_vchkt")
+
+[node name="Aura" type="Sprite2D" parent="Map/Landmarks/Crossroads/WestTorch" unique_id=1313943272 groups=["MapLights"]]
+editor_description = "Яркий ореол вокруг верхушки."
+modulate = Color(0.2353, 0.7412, 1, 0.32)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -54)
+scale = Vector2(1.1719, 1.1094)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="EastTorch" type="Node2D" parent="Map/Landmarks/Crossroads" unique_id=1804774442 groups=["MapProps"]]
+editor_description = "Светильник справа от старта."
+position = Vector2(256, -276)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/Crossroads/EastTorch" unique_id=179610392 groups=["MapShadows"]]
+editor_description = "Тень у основания."
+modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+position = Vector2(0, 78)
+scale = Vector2(1.4375, 0.6406)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Light" type="Sprite2D" parent="Map/Landmarks/Crossroads/EastTorch" unique_id=351265200 groups=["MapLights"]]
+editor_description = "Рассеянный голубой свет вокруг объекта."
+modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -32)
+scale = Vector2(2.2188, 2.0625)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sprite" type="Sprite2D" parent="Map/Landmarks/Crossroads/EastTorch" unique_id=1486375837 groups=["MapSprites"]]
+editor_description = "Основной спрайт светящегося гриба."
+scale = Vector2(2, 2)
+texture = ExtResource("37_vchkt")
+flip_h = true
+
+[node name="Aura" type="Sprite2D" parent="Map/Landmarks/Crossroads/EastTorch" unique_id=1051190497 groups=["MapLights"]]
+editor_description = "Яркий ореол вокруг верхушки."
+modulate = Color(0.2353, 0.7412, 1, 0.32)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -54)
+scale = Vector2(1.1719, 1.1094)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="BrokenArch" type="Node2D" parent="Map/Landmarks/Crossroads" unique_id=898287652 groups=["MapProps"]]
+editor_description = "Обломки арки по сторонам северной дороги."
+position = Vector2(0, -570)
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/Crossroads/BrokenArch" unique_id=1444713891 groups=["MapShadows"]]
+editor_description = "Общая тень под аркой."
+modulate = Color(0.0275, 0.0863, 0.2157, 0.45)
+position = Vector2(0, 15)
+scale = Vector2(6.3906, 1.6094)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="WestPillar" type="Sprite2D" parent="Map/Landmarks/Crossroads/BrokenArch" unique_id=1104384077 groups=["MapSprites"]]
+editor_description = "Западная опора с паутиной."
+position = Vector2(-234, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("32_5he1u")
+
+[node name="EastPillar" type="Sprite2D" parent="Map/Landmarks/Crossroads/BrokenArch" unique_id=709366008 groups=["MapSprites"]]
+editor_description = "Восточная опора с паутиной."
+position = Vector2(234, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("32_5he1u")
+flip_h = true
+
+[node name="WestEmbers" type="Sprite2D" parent="Map/Landmarks/Crossroads/BrokenArch" unique_id=1510828852 groups=["MapLights"]]
+editor_description = "Красный отблеск на западной опоре."
+modulate = Color(0.9216, 0.2863, 0.2, 0.31)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(-246, -14)
+scale = Vector2(1.1484, 1.1953)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="EastEmbers" type="Sprite2D" parent="Map/Landmarks/Crossroads/BrokenArch" unique_id=1932110124 groups=["MapLights"]]
+editor_description = "Красный отблеск на восточной опоре."
+modulate = Color(0.9216, 0.2863, 0.2, 0.31)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(246, -14)
+scale = Vector2(1.1484, 1.1953)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Fireflies" type="CPUParticles2D" parent="Map/Landmarks/Crossroads" unique_id=1289970868 groups=["MapParticles"]]
+editor_description = "Бирюзовые огоньки над перекрёстком."
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -22)
+amount = 23
+lifetime = 5.5
+preprocess = 5.5
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(408, 247)
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.3843, 0.8549, 0.8745, 1)
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="HornedAltar" type="Node2D" parent="Map/Landmarks" unique_id=447286425 groups=["MapLandmarks"]]
+editor_description = "Северный алтарь. Ритуальный круг, рогатый идол и два стража."
+position = Vector2(0, -948)
+
+[node name="Firelight" type="Sprite2D" parent="Map/Landmarks/HornedAltar" unique_id=569573190 groups=["MapLights"]]
+editor_description = "Красная подсветка площадки алтаря."
+modulate = Color(0.8235, 0.1647, 0.1255, 0.32)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -39)
+scale = Vector2(8.5, 7.0938)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="RitualCircle" type="Node2D" parent="Map/Landmarks/HornedAltar" unique_id=436262061 groups=["MapProps"]]
+editor_description = "Ритуальный круг перед идолом."
+position = Vector2(0, 96)
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/HornedAltar/RitualCircle" unique_id=1518236441 groups=["MapShadows"]]
+editor_description = "Затемнение земли под кругом."
+modulate = Color(0.1137, 0.0314, 0.0863, 0.84)
+position = Vector2(0, 2)
+scale = Vector2(4.5312, 3.0469)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Circle" type="Sprite2D" parent="Map/Landmarks/HornedAltar/RitualCircle" unique_id=877489499 groups=["MapSprites"]]
+editor_description = "Знак с пятью черепами."
+scale = Vector2(5, 5)
+texture = ExtResource("30_pibwh")
+
+[node name="Runes" type="Sprite2D" parent="Map/Landmarks/HornedAltar/RitualCircle" unique_id=1450893407 groups=["MapLights"]]
+editor_description = "Красное свечение внутри знака."
+modulate = Color(0.8902, 0.2235, 0.0745, 0.33)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 4)
+scale = Vector2(3.5156, 2.9297)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Idol" type="Node2D" parent="Map/Landmarks/HornedAltar" unique_id=1427562257 groups=["MapProps"]]
+editor_description = "Центральный тотем с подсвеченными глазом и руной."
+position = Vector2(14, -226)
+metadata/_edit_group_ = true
+
+[node name="Statue" type="Sprite2D" parent="Map/Landmarks/HornedAltar/Idol" unique_id=900858184 groups=["MapSprites"]]
+editor_description = "Рогатый идол."
+scale = Vector2(4, 4)
+texture = ExtResource("36_cjqg0")
+
+[node name="ThirdEye" type="Sprite2D" parent="Map/Landmarks/HornedAltar/Idol" unique_id=401508551 groups=["MapLights"]]
+editor_description = "Свет в центре черепа."
+modulate = Color(1, 0.2431, 0.0627, 0.5)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -96)
+scale = Vector2(1.0391, 1)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sigil" type="Sprite2D" parent="Map/Landmarks/HornedAltar/Idol" unique_id=1528013237 groups=["MapLights"]]
+editor_description = "Подсветка руны на камне."
+modulate = Color(1, 0.2549, 0.0784, 0.46)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 61)
+scale = Vector2(1.0625, 1.2734)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="WestWarden" type="Node2D" parent="Map/Landmarks/HornedAltar" unique_id=1536999 groups=["MapProps"]]
+editor_description = "Западный страж алтаря."
+position = Vector2(-288, -99)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/HornedAltar/WestWarden" unique_id=519462323 groups=["MapShadows"]]
+editor_description = "Тень под тотемом."
+modulate = Color(0.0745, 0.0235, 0.1255, 0.8)
+position = Vector2(0, 97)
+scale = Vector2(2.0078, 1.3359)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Statue" type="Sprite2D" parent="Map/Landmarks/HornedAltar/WestWarden" unique_id=1995795557 groups=["MapSprites"]]
+editor_description = "Тотем с черепами."
+scale = Vector2(3, 3)
+texture = ExtResource("38_txyw0")
+
+[node name="Eye" type="Sprite2D" parent="Map/Landmarks/HornedAltar/WestWarden" unique_id=1816192155 groups=["MapLights"]]
+editor_description = "Красный отблеск на глазу стража."
+modulate = Color(1, 0.2863, 0.1451, 0.49)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 6)
+scale = Vector2(0.9922, 1.0625)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="EastWarden" type="Node2D" parent="Map/Landmarks/HornedAltar" unique_id=289124974 groups=["MapProps"]]
+editor_description = "Восточный страж алтаря."
+position = Vector2(302, -93)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/HornedAltar/EastWarden" unique_id=1530946824 groups=["MapShadows"]]
+editor_description = "Тень под тотемом."
+modulate = Color(0.0745, 0.0235, 0.1255, 0.8)
+position = Vector2(0, 97)
+scale = Vector2(2.0078, 1.3359)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Statue" type="Sprite2D" parent="Map/Landmarks/HornedAltar/EastWarden" unique_id=388787610 groups=["MapSprites"]]
+editor_description = "Тотем с черепами."
+scale = Vector2(3, 3)
+texture = ExtResource("38_txyw0")
+flip_h = true
+
+[node name="Eye" type="Sprite2D" parent="Map/Landmarks/HornedAltar/EastWarden" unique_id=378334315 groups=["MapLights"]]
+editor_description = "Красный отблеск на глазу стража."
+modulate = Color(1, 0.2863, 0.1451, 0.49)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 6)
+scale = Vector2(0.9922, 1.0625)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Fireflies" type="CPUParticles2D" parent="Map/Landmarks/HornedAltar" unique_id=1853780970 groups=["MapParticles"]]
+editor_description = "Красные искры над ритуальным кругом."
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 81)
+amount = 25
+lifetime = 5.5
+preprocess = 5.5
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(298, 159)
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.4706, 0.1333, 1)
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="HarvestGrove" type="Node2D" parent="Map/Landmarks" unique_id=178450297 groups=["MapLandmarks"]]
+editor_description = "Западная поляна. Пугало с тыквой и тёплый свет фонаря."
+position = Vector2(-1220, -148)
+
+[node name="Dusk" type="Sprite2D" parent="Map/Landmarks/HarvestGrove" unique_id=705621068 groups=["MapLights"]]
+editor_description = "Янтарная подсветка поляны."
+modulate = Color(0.902, 0.4235, 0.0706, 0.28)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(29, 11)
+scale = Vector2(7.2031, 7.3281)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Scarecrow" type="Node2D" parent="Map/Landmarks/HarvestGrove" unique_id=791477324 groups=["MapProps"]]
+editor_description = "Пугало с фонарём у западного края острова."
+position = Vector2(-216, -21)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/HarvestGrove/Scarecrow" unique_id=125444672 groups=["MapShadows"]]
+editor_description = "Тень под пугалом."
+modulate = Color(0.2039, 0.1294, 0.1373, 0.78)
+position = Vector2(0, 116)
+scale = Vector2(2.0547, 0.8047)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sprite" type="Sprite2D" parent="Map/Landmarks/HarvestGrove/Scarecrow" unique_id=1078110955 groups=["MapSprites"]]
+editor_description = "Пугало с головой из тыквы."
+scale = Vector2(5, 5)
+texture = ExtResource("8_tipki")
+
+[node name="Lantern" type="Sprite2D" parent="Map/Landmarks/HarvestGrove/Scarecrow" unique_id=340953511 groups=["MapLights"]]
+editor_description = "Свечение тыквы."
+modulate = Color(1, 0.4745, 0.0902, 0.25)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(-6, -59)
+scale = Vector2(2.3906, 2.3047)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Fireflies" type="CPUParticles2D" parent="Map/Landmarks/HarvestGrove" unique_id=1923716399 groups=["MapParticles"]]
+editor_description = "Золотистые светлячки вокруг пугала."
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(85, -58)
+amount = 26
+lifetime = 5.5
+preprocess = 5.5
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(245, 230)
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.7255, 0.2157, 1)
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="BoneField" type="Node2D" parent="Map/Landmarks" unique_id=1483479436 groups=["MapLandmarks"]]
+editor_description = "Восточная поляна с останками большого зверя."
+position = Vector2(1088, -202)
+
+[node name="PaleDust" type="Sprite2D" parent="Map/Landmarks/BoneField" unique_id=1841161983 groups=["MapLights"]]
+editor_description = "Светлое пятно на земле под костями."
+modulate = Color(0.7294, 0.698, 0.5216, 0.185)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(-38, 7)
+scale = Vector2(8.1562, 6.3594)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Skeleton" type="Node2D" parent="Map/Landmarks/BoneField" unique_id=345518744 groups=["MapProps"]]
+editor_description = "Скелет собран из трёх спрайтов. Перемещайте этот узел, чтобы сохранить стыки костей."
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/BoneField/Skeleton" unique_id=1061901169 groups=["MapShadows"]]
+editor_description = "Общая тень под костями."
+modulate = Color(0.1216, 0.0824, 0.1412, 0.7)
+position = Vector2(-24, 39)
+scale = Vector2(5.0469, 2.2734)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Ribs" type="Sprite2D" parent="Map/Landmarks/BoneField/Skeleton" unique_id=1275280787 groups=["MapSprites"]]
+editor_description = "Грудная клетка и передние лапы."
+modulate = Color(0.9059, 0.8392, 0.8392, 1)
+position = Vector2(-68, 8)
+scale = Vector2(4, 4)
+texture = ExtResource("33_5poiv")
+
+[node name="Tail" type="Sprite2D" parent="Map/Landmarks/BoneField/Skeleton" unique_id=1478865543 groups=["MapSprites"]]
+editor_description = "Задние лапы и хвост."
+modulate = Color(0.9059, 0.8392, 0.8392, 1)
+position = Vector2(136, 56)
+scale = Vector2(4, 4)
+texture = ExtResource("34_2cjbq")
+
+[node name="Skull" type="Sprite2D" parent="Map/Landmarks/BoneField/Skeleton" unique_id=1020558055 groups=["MapSprites"]]
+editor_description = "Рогатый череп."
+modulate = Color(0.9529, 0.8863, 0.8471, 1)
+position = Vector2(-253, -53)
+scale = Vector2(3, 3)
+texture = ExtResource("35_chjal")
+
+[node name="BlueHollow" type="Node2D" parent="Map/Landmarks" unique_id=858751384 groups=["MapLandmarks"]]
+editor_description = "Юго-западная роща. Три светящихся гриба разной высоты."
+position = Vector2(-805, 418)
+
+[node name="BlueMist" type="Sprite2D" parent="Map/Landmarks/BlueHollow" unique_id=538487131 groups=["MapLights"]]
+editor_description = "Голубая подсветка рощи."
+modulate = Color(0.1373, 0.4078, 0.7059, 0.29)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(-16, 8)
+scale = Vector2(7.7812, 6.0078)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="LargeMushroom" type="Node2D" parent="Map/Landmarks/BlueHollow" unique_id=887087311 groups=["MapProps"]]
+editor_description = "Большой гриб в центре рощи."
+position = Vector2(-37, -174)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/BlueHollow/LargeMushroom" unique_id=1806406620 groups=["MapShadows"]]
+editor_description = "Тень у основания."
+modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+position = Vector2(0, 117)
+scale = Vector2(2.1562, 0.9609)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Light" type="Sprite2D" parent="Map/Landmarks/BlueHollow/LargeMushroom" unique_id=1327309604 groups=["MapLights"]]
+editor_description = "Рассеянный голубой свет вокруг объекта."
+modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -48)
+scale = Vector2(3.3281, 3.0938)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sprite" type="Sprite2D" parent="Map/Landmarks/BlueHollow/LargeMushroom" unique_id=1089335193 groups=["MapSprites"]]
+editor_description = "Основной спрайт светящегося гриба."
+scale = Vector2(3, 3)
+texture = ExtResource("37_vchkt")
+
+[node name="Aura" type="Sprite2D" parent="Map/Landmarks/BlueHollow/LargeMushroom" unique_id=1702959681 groups=["MapLights"]]
+editor_description = "Яркий ореол вокруг верхушки."
+modulate = Color(0.2353, 0.7412, 1, 0.32)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -81)
+scale = Vector2(1.7578, 1.6641)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="MediumMushroom" type="Node2D" parent="Map/Landmarks/BlueHollow" unique_id=356146115 groups=["MapProps"]]
+editor_description = "Средний гриб справа."
+position = Vector2(-144, 234)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/BlueHollow/MediumMushroom" unique_id=1542931416 groups=["MapShadows"]]
+editor_description = "Тень у основания."
+modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+position = Vector2(0, 78)
+scale = Vector2(1.4375, 0.6406)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Light" type="Sprite2D" parent="Map/Landmarks/BlueHollow/MediumMushroom" unique_id=407920616 groups=["MapLights"]]
+editor_description = "Рассеянный голубой свет вокруг объекта."
+modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -32)
+scale = Vector2(2.2188, 2.0625)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sprite" type="Sprite2D" parent="Map/Landmarks/BlueHollow/MediumMushroom" unique_id=826196710 groups=["MapSprites"]]
+editor_description = "Основной спрайт светящегося гриба."
+scale = Vector2(2, 2)
+texture = ExtResource("37_vchkt")
+flip_h = true
+
+[node name="Aura" type="Sprite2D" parent="Map/Landmarks/BlueHollow/MediumMushroom" unique_id=1044345384 groups=["MapLights"]]
+editor_description = "Яркий ореол вокруг верхушки."
+modulate = Color(0.2353, 0.7412, 1, 0.32)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -54)
+scale = Vector2(1.1719, 1.1094)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="SmallMushroom" type="Node2D" parent="Map/Landmarks/BlueHollow" unique_id=19221466 groups=["MapProps"]]
+editor_description = "Маленький гриб слева."
+position = Vector2(-226, 48)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/BlueHollow/SmallMushroom" unique_id=1826005199 groups=["MapShadows"]]
+editor_description = "Тень у основания."
+modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+position = Vector2(0, 39)
+scale = Vector2(0.7188, 0.3203)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Light" type="Sprite2D" parent="Map/Landmarks/BlueHollow/SmallMushroom" unique_id=1294495951 groups=["MapLights"]]
+editor_description = "Рассеянный голубой свет вокруг объекта."
+modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -16)
+scale = Vector2(1.1094, 1.0312)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sprite" type="Sprite2D" parent="Map/Landmarks/BlueHollow/SmallMushroom" unique_id=985593492 groups=["MapSprites"]]
+editor_description = "Основной спрайт светящегося гриба."
+texture = ExtResource("37_vchkt")
+flip_h = true
+
+[node name="Aura" type="Sprite2D" parent="Map/Landmarks/BlueHollow/SmallMushroom" unique_id=757410351 groups=["MapLights"]]
+editor_description = "Яркий ореол вокруг верхушки."
+modulate = Color(0.2353, 0.7412, 1, 0.32)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -27)
+scale = Vector2(0.5859, 0.5547)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Fireflies" type="CPUParticles2D" parent="Map/Landmarks/BlueHollow" unique_id=1649294921 groups=["MapParticles"]]
+editor_description = "Голубые огоньки над грибами."
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(-53, -17)
+amount = 24
+lifetime = 5.5
+preprocess = 5.5
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(263, 158)
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.2941, 0.6824, 0.9804, 1)
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="MoonSanctum" type="Node2D" parent="Map/Landmarks" unique_id=757086954 groups=["MapLandmarks"]]
+editor_description = "Южное святилище с лунной печатью и двумя светильниками."
+position = Vector2(0, 972)
+
+[node name="Pool" type="Sprite2D" parent="Map/Landmarks/MoonSanctum" unique_id=1267482503 groups=["MapLights"]]
+editor_description = "Фиолетовая подсветка земли вокруг печати."
+modulate = Color(0.349, 0.1804, 0.9882, 0.29)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 21)
+scale = Vector2(8.125, 5.7422)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="MoonSeal" type="Node2D" parent="Map/Landmarks/MoonSanctum" unique_id=324710840 groups=["MapProps"]]
+editor_description = "Лунная печать в конце южной дороги."
+position = Vector2(-2, 160)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/MoonSeal" unique_id=1511004652 groups=["MapShadows"]]
+editor_description = "Тень вокруг камня."
+modulate = Color(0.098, 0.051, 0.2039, 0.92)
+position = Vector2(0, 76)
+scale = Vector2(4.4141, 2.9219)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Seal" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/MoonSeal" unique_id=269543934 groups=["MapSprites"]]
+editor_description = "Каменная печать с черепом и рогами."
+scale = Vector2(5, 5)
+texture = ExtResource("31_c6pm6")
+
+[node name="Magic" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/MoonSeal" unique_id=64504013 groups=["MapLights"]]
+editor_description = "Сиреневый отблеск на печати."
+modulate = Color(0.6314, 0.4078, 0.9882, 0.25)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 1)
+scale = Vector2(3.4531, 3.2812)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="WestTorch" type="Node2D" parent="Map/Landmarks/MoonSanctum" unique_id=203927090 groups=["MapProps"]]
+editor_description = "Западный светильник святилища."
+position = Vector2(-337, 37)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/WestTorch" unique_id=19971972 groups=["MapShadows"]]
+editor_description = "Тень у основания."
+modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+position = Vector2(0, 78)
+scale = Vector2(1.4375, 0.6406)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Light" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/WestTorch" unique_id=1624337921 groups=["MapLights"]]
+editor_description = "Рассеянный голубой свет вокруг объекта."
+modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -32)
+scale = Vector2(2.2188, 2.0625)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sprite" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/WestTorch" unique_id=60359762 groups=["MapSprites"]]
+editor_description = "Основной спрайт светящегося гриба."
+scale = Vector2(2, 2)
+texture = ExtResource("37_vchkt")
+
+[node name="Aura" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/WestTorch" unique_id=570898277 groups=["MapLights"]]
+editor_description = "Яркий ореол вокруг верхушки."
+modulate = Color(0.2353, 0.7412, 1, 0.32)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -54)
+scale = Vector2(1.1719, 1.1094)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="EastTorch" type="Node2D" parent="Map/Landmarks/MoonSanctum" unique_id=859751044 groups=["MapProps"]]
+editor_description = "Восточный светильник святилища."
+position = Vector2(353, 45)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/EastTorch" unique_id=919877026 groups=["MapShadows"]]
+editor_description = "Тень у основания."
+modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+position = Vector2(0, 78)
+scale = Vector2(1.4375, 0.6406)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Light" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/EastTorch" unique_id=690498985 groups=["MapLights"]]
+editor_description = "Рассеянный голубой свет вокруг объекта."
+modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -32)
+scale = Vector2(2.2188, 2.0625)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Sprite" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/EastTorch" unique_id=1408923358 groups=["MapSprites"]]
+editor_description = "Основной спрайт светящегося гриба."
+scale = Vector2(2, 2)
+texture = ExtResource("37_vchkt")
+flip_h = true
+
+[node name="Aura" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/EastTorch" unique_id=1830437081 groups=["MapLights"]]
+editor_description = "Яркий ореол вокруг верхушки."
+modulate = Color(0.2353, 0.7412, 1, 0.32)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -54)
+scale = Vector2(1.1719, 1.1094)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Fireflies" type="CPUParticles2D" parent="Map/Landmarks/MoonSanctum" unique_id=497012299 groups=["MapParticles"]]
+editor_description = "Сиреневые огоньки над святилищем."
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 78)
+amount = 24
+lifetime = 5.5
+preprocess = 5.5
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(365, 151)
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.8, 0.498, 0.9804, 1)
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="FallenShrine" type="Node2D" parent="Map/Landmarks" unique_id=623512109 groups=["MapLandmarks"]]
+editor_description = "Юго-восточные руины с уцелевшим рунным камнем."
+position = Vector2(995, 382)
+
+[node name="Sundown" type="Sprite2D" parent="Map/Landmarks/FallenShrine" unique_id=266731385 groups=["MapLights"]]
+editor_description = "Тёплая подсветка земли у руин."
+modulate = Color(0.9882, 0.4667, 0.1922, 0.2)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(-26, -7)
+scale = Vector2(5.2188, 4.5312)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Runestone" type="Node2D" parent="Map/Landmarks/FallenShrine" unique_id=1457099324 groups=["MapProps"]]
+editor_description = "Рунный камень и обломок у его подножия."
+position = Vector2(-28, -68)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Map/Landmarks/FallenShrine/Runestone" unique_id=798988742 groups=["MapShadows"]]
+editor_description = "Тень под руинами."
+modulate = Color(0.0706, 0.0667, 0.1412, 0.81)
+position = Vector2(-64, 121)
+scale = Vector2(2.6484, 1.3594)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Shard" type="Sprite2D" parent="Map/Landmarks/FallenShrine/Runestone" unique_id=1250165964 groups=["MapSprites"]]
+editor_description = "Обломок слева от камня."
+position = Vector2(-126, 79)
+scale = Vector2(2, 2)
+texture = ExtResource("32_5he1u")
+
+[node name="StandingStone" type="Sprite2D" parent="Map/Landmarks/FallenShrine/Runestone" unique_id=788438093 groups=["MapSprites"]]
+editor_description = "Уцелевший тотем."
+modulate = Color(1, 0.8941, 0.7373, 1)
+scale = Vector2(3, 3)
+texture = ExtResource("38_txyw0")
+flip_h = true
+
+[node name="Rune" type="Sprite2D" parent="Map/Landmarks/FallenShrine/Runestone" unique_id=1054961057 groups=["MapLights"]]
+editor_description = "Оранжевый свет руны."
+modulate = Color(1, 0.4392, 0.0941, 0.45)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, 41)
+scale = Vector2(1.2969, 1.5156)
+texture = SubResource("GradientTexture2D_halo")
+
+[node name="Fireflies" type="CPUParticles2D" parent="Map/Landmarks/FallenShrine" unique_id=398194328 groups=["MapParticles"]]
+editor_description = "Янтарные искры над руинами."
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(-7, 51)
+amount = 14
+lifetime = 5.5
+preprocess = 5.5
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(165, 137)
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.6, 0.2, 1)
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="Flowers" type="Node2D" parent="Map" unique_id=1524188613]
+editor_description = "Два декоративных слоя цветов без коллизий. Оба используют общий набор тайлов с четырьмя оттенками."
+z_index = -2
+texture_filter = 1
+
+[node name="Wildflowers" type="TileMapLayer" parent="Map/Flowers" unique_id=638726603 groups=["MapFlowers"]]
+editor_description = "Мелкие полевые цветы. Масштаб слоя 2×."
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AADv//z/AAAAAAAAARARAPz/AAAAAAAAAxDw/wwAAAAAAAAAABD0/wsAAAAAAAAAAAAPAA0AAAAAAAAAAxD0/+//AAAAAAAAAADz//D/AAAAAAAAABAMAO7/AAAAAAAAAQALAO7/AAAAAAAAARDk/+r/AAAAAAAAAxDo/+r/AAAAAAAAAwAgAOv/AAAAAAAAAhDl/xUAAAAAAAAAARAaABkAAAAAAAAAABAeABkAAAAAAAAAAADr/8j/AAAAAAAAAhDs/9j/AAAAAAAAAgDr/9n/AAAAAAAAAhDu/9n/AAAAAAAAAgDt/7X/AAAAAAAAABAUAMj/AAAAAAAAAhATANj/AAAAAAAAAgASANn/AAAAAAAAAhAUANn/AAAAAAAAAgAOALX/AAAAAAAAABCq//3/AAAAAAAAAhCu//3/AAAAAAAAAgC5////AAAAAAAAABC1////AAAAAAAAAAC7//L/AAAAAAAAAhC///L/AAAAAAAAAgDA//P/AAAAAAAAAhDE/+z/AAAAAAAAAgDC/+z/AAAAAAAAAhCv/+r/AAAAAAAAAhDI//r/AAAAAAAAABDP/+n/AAAAAAAAAxDT/+j/AAAAAAAAAwDU//n/AAAAAAAAARDf/9z/AAAAAAAAAgDg/9z/AAAAAAAAAhCw/wgAAAAAAAAAABCs/wcAAAAAAAAAAADI/9P/AAAAAAAAAhDM/9L/AAAAAAAAAgDN/9P/AAAAAAAAAhDA/9f/AAAAAAAAAADB/9j/AAAAAAAAABC//9j/AAAAAAAAAADX/9L/AAAAAAAAAgDV/9L/AAAAAAAAAhDY/9L/AAAAAAAAAgC5/+n/AAAAAAAAAgC6/+n/AAAAAAAAAhAxAPr/AAAAAAAAAgAwAPr/AAAAAAAAAhAlAO3/AAAAAAAAAAAkAO7/AAAAAAAAABA7AOb/AAAAAAAAABBHAAYAAAAAAAAAAhBOAOj/AAAAAAAAAhBZAO7/AAAAAAAAAxBVAO7/AAAAAAAAAwAuANb/AAAAAAAAAgAvANf/AAAAAAAAAhAsANf/AAAAAAAAAgAeAOL/AAAAAAAAAxA/AA8AAAAAAAAAAxA0AAsAAAAAAAAAAgAzAAwAAAAAAAAAAhDB/yAAAAAAAAAAARDF/yAAAAAAAAAAAQDR/yQAAAAAAAAAARDW/yMAAAAAAAAAAQDV/xUAAAAAAAAAAxDZ/xUAAAAAAAAAAwC0/xQAAAAAAAAAAxDS/wcAAAAAAAAAAADT/wcAAAAAAAAAABDo/yMAAAAAAAAAARDt/yMAAAAAAAAAAQDH/zAAAAAAAAAAARDL/y8AAAAAAAAAAQC8/yUAAAAAAAAAAwC9/yYAAAAAAAAAAxDs/0IAAAAAAAAAAxAPAEIAAAAAAAAAAxD4/0sAAAAAAAAAABAFAEkAAAAAAAAAAwAEAEoAAAAAAAAAAxAGAEoAAAAAAAAAAwAQADQAAAAAAAAAABAUADMAAAAAAAAAAADq/zMAAAAAAAAAABDy/xcAAAAAAAAAAhALACAAAAAAAAAAARAfAB8AAAAAAAAAARAjAB8AAAAAAAAAAQA0ACcAAAAAAAAAABA4ACcAAAAAAAAAAABHACAAAAAAAAAAAhAtABMAAAAAAAAAABBAAB0AAAAAAAAAAhBEAB0AAAAAAAAAAgA7ACsAAAAAAAAAAgA6ACwAAAAAAAAAAhA9ACsAAAAAAAAAAgBSAA0AAAAAAAAAAhBOAA0AAAAAAAAAAgArABwAAAAAAAAAAAAqABwAAAAAAAAAABA=")
+tile_set = SubResource("TileSet_flowers")
+collision_enabled = false
+
+[node name="TallFlowers" type="TileMapLayer" parent="Map/Flowers" unique_id=1834845395 groups=["MapFlowers"]]
+editor_description = "Высокие цветы. Масштаб слоя 3×."
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AADz//3/AAAAAAAAAQAMAPz/AAAAAAAAAwD2/wcAAAAAAAAAAAAJAAgAAAAAAAAAAwDv//D/AAAAAAAAAwAWAPH/AAAAAAAAAgDv/w0AAAAAAAAAAQASABAAAAAAAAAAAADw/9r/AAAAAAAAAgD1/83/AAAAAAAAAAAPANr/AAAAAAAAAgALAM3/AAAAAAAAAADI//3/AAAAAAAAAgDP////AAAAAAAAAADT//b/AAAAAAAAAgDJ//D/AAAAAAAAAgDc//v/AAAAAAAAAADg//D/AAAAAAAAAwDj//v/AAAAAAAAAQDJ/wQAAAAAAAAAAADb/+H/AAAAAAAAAgAoAO7/AAAAAAAAAAAwAAMAAAAAAAAAAgA1AO//AAAAAAAAAgA6APP/AAAAAAAAAwATAOz/AAAAAAAAAwArAAkAAAAAAAAAAwDX/xUAAAAAAAAAAQDi/xcAAAAAAAAAAQDk/w0AAAAAAAAAAwDP/wwAAAAAAAAAAwDx/xYAAAAAAAAAAQDb/x8AAAAAAAAAAQD0/ysAAAAAAAAAAwALACsAAAAAAAAAAwD8/zEAAAAAAAAAAAAMACIAAAAAAAAAAADy/yIAAAAAAAAAAAD4/w8AAAAAAAAAAgAIABUAAAAAAAAAAQAWABQAAAAAAAAAAQAkABoAAAAAAAAAAAAwABUAAAAAAAAAAgAdAAwAAAAAAAAAAAAsABMAAAAAAAAAAgA1AAgAAAAAAAAAAgA=")
+tile_set = SubResource("TileSet_flowers")
+collision_enabled = false
+
+[node name="Player" parent="." unique_id=526779074 node_paths=PackedStringArray("slider", "value", "radiusSlider", "radiusValue") instance=ExtResource("1_o5qli")]
+speed = 350
+bullet = ExtResource("3_85g3d")
+slider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/Slider")
+value = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/Value")
+radiusSlider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/Slider")
+radiusValue = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/Value")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=409386160]
+
+[node name="MobSpawner" type="Timer" parent="." unique_id=1844877736 node_paths=PackedStringArray("Factory", "Target", "SettingsSlider", "SettingsText", "WaveSlider", "WaveSliderText", "score")]
+autostart = true
+script = ExtResource("5_tbgi4")
+Factory = NodePath("../EnemyFactory")
+Drop = ExtResource("6_jkv2x")
+Target = NodePath("../Player")
+MaxMobs = 2
+SettingsSlider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/Slider")
+SettingsText = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/Value")
+WaveSlider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/Slider")
+WaveSliderText = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/Value")
+score = NodePath("../GUI/Score")
+metadata/_custom_type_script = "uid://d3t11vkfyb7f"
+
+[node name="WaveUI" type="CanvasLayer" parent="MobSpawner" unique_id=1732211701]
+
+[node name="WaveUIContainer" type="HBoxContainer" parent="MobSpawner/WaveUI" unique_id=699936912]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -242.785
+offset_top = 80.0
+offset_right = -33.78479
+offset_bottom = 119.99998
+grow_horizontal = 0
+theme_override_constants/separation = 15
+
+[node name="WaveInfo" type="Label" parent="MobSpawner/WaveUI/WaveUIContainer" unique_id=69092730]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 22
+text = "Волна: 1"
+
+[node name="WaveBar" type="ProgressBar" parent="MobSpawner/WaveUI/WaveUIContainer" unique_id=20472828]
+custom_minimum_size = Vector2(200, 22)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_fv21b")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tel4y")
+step = 1.0
+value = 37.0
+show_percentage = false
+
+[node name="EventManager" type="Timer" parent="." unique_id=743432461 node_paths=PackedStringArray("target")]
+wait_time = 15.0
+one_shot = true
+script = ExtResource("19_vchkt")
+base_spawn_time = 5
+spawn_time_range = 2
+target = NodePath("../Player")
+
+[node name="EnemyFactory" type="Node" parent="." unique_id=1471484235]
+script = ExtResource("6_y6deb")
+EnemyTypes = Dictionary[String, ExtResource("7_2wyq8")]({
+"default": ExtResource("8_vxglm"),
+"magma": ExtResource("10_vxglm"),
+"twoside_dummy": ExtResource("12_2f3dj"),
+"twoside_dummy_big": ExtResource("14_fv21b"),
+"twoside_dummy_small": ExtResource("13_yq6so"),
+"undead": ExtResource("9_2wyq8")
+})
+metadata/_custom_type_script = "uid://deswitbe711s5"
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=188550903]
+
+[node name="ExpContainer" type="HBoxContainer" parent="GUI" unique_id=1786024511]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 35.0
+offset_top = 25.0
+offset_right = -35.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Lvl" type="Label" parent="GUI/ExpContainer" unique_id=36605999]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 37
+text = "Lvl. 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExpBar" type="ProgressBar" parent="GUI/ExpContainer" unique_id=1265380851]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_cg2le")
+theme_override_styles/fill = SubResource("StyleBoxFlat_l7x7h")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="MenuButton" type="TextureButton" parent="GUI" unique_id=2053870426]
+process_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -90.0
+offset_top = 125.0
+offset_right = -40.0
+offset_bottom = 175.00012
+grow_horizontal = 0
+texture_normal = ExtResource("7_choun")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Score" type="Label" parent="GUI" unique_id=1096769608]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -76.5
+offset_top = 23.0
+offset_right = 76.5
+offset_bottom = 93.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 45
+text = "СЧЁТ: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PipaloLiteSafeArea" type="MarginContainer" parent="GUI" unique_id=546574154]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 45
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 45
+script = ExtResource("9_a8y0u")
+minimum_margin = 45
+metadata/_custom_type_script = "uid://beyc3awhvqix6"
+
+[node name="Control" type="Control" parent="GUI/PipaloLiteSafeArea" unique_id=2068256996]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PipaloLiteJoystick" type="Control" parent="GUI/PipaloLiteSafeArea/Control" unique_id=1664887682]
+custom_minimum_size = Vector2(216.00002, 216.00002)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -216.00002
+offset_top = -216.00002
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("10_jkv2x")
+radius = 140.0
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+action_down = &"move_down"
+show_when = 1
+metadata/_custom_type_script = "uid://ccxn4bvguq56q"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI" unique_id=1967403945]
+offset_left = 30.0
+offset_top = 80.0
+offset_right = 138.00006
+offset_bottom = 150.00027
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Drops" type="Label" parent="GUI/HBoxContainer" unique_id=1691384694]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 45
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="GUI/HBoxContainer" unique_id=629774803]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("12_jbj1t")
+expand_mode = 2
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1195926408]
+process_mode = 3
+visible = false
+
+[node name="Fade" type="ColorRect" parent="PauseMenu" unique_id=394979589]
+z_index = 20
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.39607844)
+
+[node name="Unpause" type="Button" parent="PauseMenu" unique_id=213856069]
+process_mode = 3
+z_index = 20
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.5
+offset_top = -113.21503
+offset_right = 130.5
+offset_bottom = -53.215027
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a8y0u")
+text = "ПРОДОЛЖИТЬ"
+
+[node name="SettingsScroll" type="ScrollContainer" parent="PauseMenu" unique_id=440455065]
+anchors_preset = -1
+anchor_left = 0.14
+anchor_top = 0.2
+anchor_right = 0.86
+anchor_bottom = 0.77
+offset_left = -0.08000946
+offset_bottom = -0.12005615
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="SettingsContainer" type="VBoxContainer" parent="PauseMenu/SettingsScroll" unique_id=109947466]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BulletsSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=242036779 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings" index="1" unique_id=1212300136]
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_chjal")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_cjqg0")
+min_value = 0.0
+max_value = 50.0
+step = 1.0
+value = 0.0
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings" index="2" unique_id=94944663]
+text = "ДОП. СНАРЯДЫ"
+
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(0.47058824, 0.96862745, 0.38431373, 1)
+text = "+ 0"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings" index="6" unique_id=1973032071]
+texture = ExtResource("22_chjal")
+
+[node name="RadiusSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=1201679408 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings" index="1" unique_id=1212300136]
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_chjal")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_cjqg0")
+min_value = 100.0
+max_value = 1500.0
+step = 10.0
+value = 300.0
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings" index="2" unique_id=94944663]
+text = "РАДИУС стрельбы"
+
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(1, 0.6509804, 0.23921569, 1)
+text = "300"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings" index="6" unique_id=1973032071]
+texture = ExtResource("23_cjqg0")
+
+[node name="EnemiesSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=1333259972 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings" index="1" unique_id=1212300136]
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5poiv")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_2cjbq")
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 0.0
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings" index="2" unique_id=94944663]
+text = "Доп. враги"
+
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(1, 0.41960785, 0.39607844, 1)
+text = "+0 врагов"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings" index="6" unique_id=1973032071]
+texture = ExtResource("22_5poiv")
+
+[node name="WaveSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=115892975 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="1" unique_id=1212300136]
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5poiv")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_2cjbq")
+min_value = 0.1
+max_value = 30.0
+step = 0.1
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="2" unique_id=94944663]
+text = "Сила волны"
+
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(0.8235294, 0.54901963, 1, 1)
+text = "1 х"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="6" unique_id=1973032071]
+texture = ExtResource("24_chjal")
+
+[node name="ZoomSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=1270303197 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings" index="1" unique_id=1212300136]
+min_value = 0.4
+max_value = 1.6
+
+[node name="PauseText" type="Label" parent="PauseMenu" unique_id=1302184584]
+z_index = 20
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 50.0
+offset_right = 80.0
+offset_bottom = 103.00001
+grow_horizontal = 2
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 70
+text = "ПАУЗА"
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu" unique_id=38374393]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 133.0
+offset_top = 36.0
+offset_right = 183.0
+offset_bottom = 124.0
+grow_horizontal = 2
+texture = ExtResource("24_2cjbq")
+
+[node name="TextureRect2" type="TextureRect" parent="PauseMenu" unique_id=1054614410]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -185.0
+offset_top = 36.0
+offset_right = -135.0
+offset_bottom = 124.0
+grow_horizontal = 2
+texture = ExtResource("24_2cjbq")
+flip_h = true
+
+[node name="LoseMenu" type="CanvasLayer" parent="." unique_id=958787103]
+process_mode = 3
+visible = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LoseMenu" unique_id=149094490]
+z_index = 14
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -209.665
+offset_right = 54.0
+offset_bottom = -139.66505
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Drops" type="Label" parent="LoseMenu/HBoxContainer" unique_id=1478645033]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 45
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LoseMenu/HBoxContainer" unique_id=870875306]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("12_jbj1t")
+expand_mode = 2
+
+[node name="FinalScore" type="Label" parent="LoseMenu" unique_id=1880279592]
+z_index = 20
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -211.5
+offset_top = 47.565
+offset_right = 211.5
+offset_bottom = 90.565
+grow_horizontal = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 42
+text = "ИТОГОВЫЙ СЧЁТ: 666"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="LoseMenu" unique_id=1689697708]
+z_index = 13
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.39607844)
+
+[node name="Restart" type="Button" parent="LoseMenu" unique_id=505915793]
+process_mode = 3
+z_index = 27
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -185.5
+offset_top = -118.29498
+offset_right = 185.5
+offset_bottom = -50.294983
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a8y0u")
+text = "ПОПРОБОВАТЬ СНОВА"
+
+[node name="StoreGrid" type="HBoxContainer" parent="LoseMenu" unique_id=158375785]
+z_index = 13
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 52
+script = ExtResource("14_yc10j")
+
+[node name="DefaultSkin" parent="LoseMenu/StoreGrid" unique_id=1130057518 instance=ExtResource("14_dp3eg")]
+layout_mode = 2
+data = ExtResource("16_pm3ni")
+
+[node name="PinkSkin" parent="LoseMenu/StoreGrid" unique_id=1620972114 instance=ExtResource("14_dp3eg")]
+layout_mode = 2
+data = ExtResource("15_0ld40")
+
+[node name="SocksSkin" parent="LoseMenu/StoreGrid" unique_id=1424665274 instance=ExtResource("14_dp3eg")]
+layout_mode = 2
+data = ExtResource("19_jscy8")
+
+[node name="GlowingSkin" parent="LoseMenu/StoreGrid" unique_id=933307155 instance=ExtResource("14_dp3eg")]
+layout_mode = 2
+data = ExtResource("17_yc10j")
+
+[node name="LvlUpMenu" type="CanvasLayer" parent="." unique_id=691335570]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="LvlUpMenu" unique_id=253096121]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -123.675
+offset_bottom = 77.85486
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.54901963)
+
+[node name="SkillsContainer" type="HBoxContainer" parent="LvlUpMenu" unique_id=1976498329]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="Skill1" parent="LvlUpMenu/SkillsContainer" unique_id=383114461 instance=ExtResource("20_pm3ni")]
+layout_mode = 2
+
+[node name="Skill2" parent="LvlUpMenu/SkillsContainer" unique_id=324435917 instance=ExtResource("20_pm3ni")]
+layout_mode = 2
+
+[node name="Skill3" parent="LvlUpMenu/SkillsContainer" unique_id=1759860985 instance=ExtResource("20_pm3ni")]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="LvlUpMenu" unique_id=1896611518]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.5
+offset_top = -109.34
+offset_right = 144.5
+offset_bottom = -79.3396
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 29
+text = "НОВЫЙ УРОВЕНЬ!"
+horizontal_alignment = 1
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=318510475]
+wait_time = 3.0
+autostart = true
+
+[connection signal="game_started" from="." to="MobSpawner" method="_on_game_started"]
+[connection signal="new_level" from="Player" to="." method="_on_player_new_level"]
+[connection signal="player_died" from="Player" to="." method="_on_player_player_died"]
+[connection signal="drop_picked" from="MobSpawner" to="." method="_on_mob_drop_picked"]
+[connection signal="timeout" from="MobSpawner" to="MobSpawner" method="_on_timeout"]
+[connection signal="timeout" from="EventManager" to="EventManager" method="_on_timeout"]
+[connection signal="enemy_died" from="EnemyFactory" to="." method="_on_enemy_died"]
+[connection signal="enemy_died" from="EnemyFactory" to="MobSpawner" method="instance_died"]
+[connection signal="pressed" from="GUI/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="PauseMenu/Unpause" to="." method="_on_unpause_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/Slider" to="Player" method="_on_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/PlusButton" to="Player" method="_on_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings/MinusButton" to="Player" method="_on_minus_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/Slider" to="Player" method="_on_radius_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/PlusButton" to="Player" method="_on_plus_radius_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings/MinusButton" to="Player" method="_on_minus_radius_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/Slider" to="MobSpawner" method="_on_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/PlusButton" to="MobSpawner" method="_on_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings/MinusButton" to="MobSpawner" method="_on_minus_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/Slider" to="MobSpawner" method="_on_wave_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/PlusButton" to="MobSpawner" method="_on_wave_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings/MinusButton" to="MobSpawner" method="_on_wave_minus_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Slider" to="." method="_on_zoom_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/PlusButton" to="." method="_on_zoom_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/MinusButton" to="." method="_on_zoom_minus_button_pressed"]
+[connection signal="pressed" from="LoseMenu/Restart" to="." method="_on_restart_pressed"]
+[connection signal="skinBought" from="LoseMenu/StoreGrid/DefaultSkin" to="." method="_on_skin_bought"]
+[connection signal="skinEquiped" from="LoseMenu/StoreGrid/DefaultSkin" to="." method="_on_skin_equiped"]
+[connection signal="skinBought" from="LoseMenu/StoreGrid/PinkSkin" to="." method="_on_skin_bought"]
+[connection signal="skinEquiped" from="LoseMenu/StoreGrid/PinkSkin" to="." method="_on_skin_equiped"]
+[connection signal="skinBought" from="LoseMenu/StoreGrid/SocksSkin" to="." method="_on_skin_bought"]
+[connection signal="skinEquiped" from="LoseMenu/StoreGrid/SocksSkin" to="." method="_on_skin_equiped"]
+[connection signal="skinBought" from="LoseMenu/StoreGrid/GlowingSkin" to="." method="_on_skin_bought"]
+[connection signal="skinEquiped" from="LoseMenu/StoreGrid/GlowingSkin" to="." method="_on_skin_equiped"]
+[connection signal="skill_applied" from="LvlUpMenu/SkillsContainer/Skill1" to="." method="_on_skill_applied"]
+[connection signal="skill_applied" from="LvlUpMenu/SkillsContainer/Skill2" to="." method="_on_skill_applied"]
+[connection signal="skill_applied" from="LvlUpMenu/SkillsContainer/Skill3" to="." method="_on_skill_applied"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/BulletsSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/RadiusSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings"]
