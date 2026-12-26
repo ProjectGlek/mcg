@@ -90,10 +90,6 @@ region = Rect2(640, 0, 64, 80)
 atlas = ExtResource("3_wfndj")
 region = Rect2(704, 0, 64, 80)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4h1ee"]
-atlas = ExtResource("4_r80lr")
-region = Rect2(0, 0, 48, 32)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_k0ttj"]
 animations = [{
 "frames": [{
@@ -168,14 +164,6 @@ animations = [{
 "loop": 1,
 "name": &"flight",
 "speed": 20.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4h1ee")
-}],
-"loop": 0,
-"name": &"impact",
-"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0ttj"]
@@ -192,12 +180,18 @@ flight_speed = 600
 z_index = 80
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_k0ttj")
-animation = &"impact"
+animation = &"explode"
 autoplay = "flight"
 
-[node name="Shadow" type="Sprite2D" parent="." unique_id=2076450956]
-z_index = 30
+[node name="Impact" type="Sprite2D" parent="." unique_id=1395728051]
+visible = false
 top_level = true
+texture_filter = 1
+texture = ExtResource("4_r80lr")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=2076450956]
+top_level = true
+z_index = 30
 texture = ExtResource("5_lhxke")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=439633173]

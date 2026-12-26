@@ -657,8 +657,8 @@ editor_description = "Центр острова. Два светильника �
 
 [node name="Moonlight" type="Sprite2D" parent="Map/Landmarks/Crossroads" unique_id=1051987116 groups=["MapLights"]]
 editor_description = "Мягкая подсветка стартовой площадки."
-z_index = -3
 modulate = Color(0.2745, 0.5569, 0.8627, 0.105)
+z_index = -3
 material = SubResource("CanvasItemMaterial_light")
 scale = Vector2(5.8125, 5.5469)
 texture = SubResource("GradientTexture2D_halo")
@@ -670,16 +670,16 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/Crossroads/WestTorch" unique_id=345914559 groups=["MapShadows"]]
 editor_description = "Тень у основания."
-z_index = -2
 modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+z_index = -2
 position = Vector2(0, 78)
 scale = Vector2(1.4375, 0.6406)
 texture = SubResource("GradientTexture2D_halo")
 
 [node name="Light" type="Sprite2D" parent="Map/Landmarks/Crossroads/WestTorch" unique_id=1512043838 groups=["MapLights"]]
 editor_description = "Рассеянный голубой свет вокруг объекта."
-z_index = -1
 modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+z_index = -1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -32)
 scale = Vector2(2.2188, 2.0625)
@@ -692,8 +692,8 @@ texture = ExtResource("37_vchkt")
 
 [node name="Aura" type="Sprite2D" parent="Map/Landmarks/Crossroads/WestTorch" unique_id=1313943272 groups=["MapLights"]]
 editor_description = "Яркий ореол вокруг верхушки."
-z_index = 1
 modulate = Color(0.2353, 0.7412, 1, 0.32)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -54)
 scale = Vector2(1.1719, 1.1094)
@@ -706,16 +706,16 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/Crossroads/EastTorch" unique_id=179610392 groups=["MapShadows"]]
 editor_description = "Тень у основания."
-z_index = -2
 modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+z_index = -2
 position = Vector2(0, 78)
 scale = Vector2(1.4375, 0.6406)
 texture = SubResource("GradientTexture2D_halo")
 
 [node name="Light" type="Sprite2D" parent="Map/Landmarks/Crossroads/EastTorch" unique_id=351265200 groups=["MapLights"]]
 editor_description = "Рассеянный голубой свет вокруг объекта."
-z_index = -1
 modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+z_index = -1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -32)
 scale = Vector2(2.2188, 2.0625)
@@ -729,8 +729,8 @@ flip_h = true
 
 [node name="Aura" type="Sprite2D" parent="Map/Landmarks/Crossroads/EastTorch" unique_id=1051190497 groups=["MapLights"]]
 editor_description = "Яркий ореол вокруг верхушки."
-z_index = 1
 modulate = Color(0.2353, 0.7412, 1, 0.32)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -54)
 scale = Vector2(1.1719, 1.1094)
@@ -742,8 +742,8 @@ position = Vector2(0, -570)
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/Crossroads/BrokenArch" unique_id=1444713891 groups=["MapShadows"]]
 editor_description = "Общая тень под аркой."
-z_index = -2
 modulate = Color(0.0275, 0.0863, 0.2157, 0.45)
+z_index = -2
 position = Vector2(0, 15)
 scale = Vector2(6.3906, 1.6094)
 texture = SubResource("GradientTexture2D_halo")
@@ -763,8 +763,8 @@ flip_h = true
 
 [node name="WestEmbers" type="Sprite2D" parent="Map/Landmarks/Crossroads/BrokenArch" unique_id=1510828852 groups=["MapLights"]]
 editor_description = "Красный отблеск на западной опоре."
-z_index = 1
 modulate = Color(0.9216, 0.2863, 0.2, 0.31)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(-246, -14)
 scale = Vector2(1.1484, 1.1953)
@@ -772,8 +772,8 @@ texture = SubResource("GradientTexture2D_halo")
 
 [node name="EastEmbers" type="Sprite2D" parent="Map/Landmarks/Crossroads/BrokenArch" unique_id=1932110124 groups=["MapLights"]]
 editor_description = "Красный отблеск на восточной опоре."
-z_index = 1
 modulate = Color(0.9216, 0.2863, 0.2, 0.31)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(246, -14)
 scale = Vector2(1.1484, 1.1953)
@@ -806,8 +806,8 @@ position = Vector2(0, -948)
 
 [node name="Firelight" type="Sprite2D" parent="Map/Landmarks/HornedAltar" unique_id=569573190 groups=["MapLights"]]
 editor_description = "Красная подсветка площадки алтаря."
-z_index = -3
 modulate = Color(0.8235, 0.1647, 0.1255, 0.32)
+z_index = -3
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -39)
 scale = Vector2(8.5, 7.0938)
@@ -819,8 +819,8 @@ position = Vector2(0, 96)
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/HornedAltar/RitualCircle" unique_id=1518236441 groups=["MapShadows"]]
 editor_description = "Затемнение земли под кругом."
-z_index = -2
 modulate = Color(0.1137, 0.0314, 0.0863, 0.84)
+z_index = -2
 position = Vector2(0, 2)
 scale = Vector2(4.5312, 3.0469)
 texture = SubResource("GradientTexture2D_halo")
@@ -832,8 +832,8 @@ texture = ExtResource("30_pibwh")
 
 [node name="Runes" type="Sprite2D" parent="Map/Landmarks/HornedAltar/RitualCircle" unique_id=1450893407 groups=["MapLights"]]
 editor_description = "Красное свечение внутри знака."
-z_index = 1
 modulate = Color(0.8902, 0.2235, 0.0745, 0.33)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, 4)
 scale = Vector2(3.5156, 2.9297)
@@ -851,8 +851,8 @@ texture = ExtResource("36_cjqg0")
 
 [node name="ThirdEye" type="Sprite2D" parent="Map/Landmarks/HornedAltar/Idol" unique_id=401508551 groups=["MapLights"]]
 editor_description = "Свет в центре черепа."
-z_index = 1
 modulate = Color(1, 0.2431, 0.0627, 0.5)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -96)
 scale = Vector2(1.0391, 1)
@@ -860,8 +860,8 @@ texture = SubResource("GradientTexture2D_halo")
 
 [node name="Sigil" type="Sprite2D" parent="Map/Landmarks/HornedAltar/Idol" unique_id=1528013237 groups=["MapLights"]]
 editor_description = "Подсветка руны на камне."
-z_index = 1
 modulate = Color(1, 0.2549, 0.0784, 0.46)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, 61)
 scale = Vector2(1.0625, 1.2734)
@@ -874,8 +874,8 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/HornedAltar/WestWarden" unique_id=519462323 groups=["MapShadows"]]
 editor_description = "Тень под тотемом."
-z_index = -2
 modulate = Color(0.0745, 0.0235, 0.1255, 0.8)
+z_index = -2
 position = Vector2(0, 97)
 scale = Vector2(2.0078, 1.3359)
 texture = SubResource("GradientTexture2D_halo")
@@ -887,8 +887,8 @@ texture = ExtResource("38_txyw0")
 
 [node name="Eye" type="Sprite2D" parent="Map/Landmarks/HornedAltar/WestWarden" unique_id=1816192155 groups=["MapLights"]]
 editor_description = "Красный отблеск на глазу стража."
-z_index = 1
 modulate = Color(1, 0.2863, 0.1451, 0.49)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, 6)
 scale = Vector2(0.9922, 1.0625)
@@ -901,8 +901,8 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/HornedAltar/EastWarden" unique_id=1530946824 groups=["MapShadows"]]
 editor_description = "Тень под тотемом."
-z_index = -2
 modulate = Color(0.0745, 0.0235, 0.1255, 0.8)
+z_index = -2
 position = Vector2(0, 97)
 scale = Vector2(2.0078, 1.3359)
 texture = SubResource("GradientTexture2D_halo")
@@ -915,8 +915,8 @@ flip_h = true
 
 [node name="Eye" type="Sprite2D" parent="Map/Landmarks/HornedAltar/EastWarden" unique_id=378334315 groups=["MapLights"]]
 editor_description = "Красный отблеск на глазу стража."
-z_index = 1
 modulate = Color(1, 0.2863, 0.1451, 0.49)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, 6)
 scale = Vector2(0.9922, 1.0625)
@@ -949,8 +949,8 @@ position = Vector2(-1220, -148)
 
 [node name="Dusk" type="Sprite2D" parent="Map/Landmarks/HarvestGrove" unique_id=705621068 groups=["MapLights"]]
 editor_description = "Янтарная подсветка поляны."
-z_index = -3
 modulate = Color(0.902, 0.4235, 0.0706, 0.28)
+z_index = -3
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(29, 11)
 scale = Vector2(7.2031, 7.3281)
@@ -963,8 +963,8 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/HarvestGrove/Scarecrow" unique_id=125444672 groups=["MapShadows"]]
 editor_description = "Тень под пугалом."
-z_index = -2
 modulate = Color(0.2039, 0.1294, 0.1373, 0.78)
+z_index = -2
 position = Vector2(0, 116)
 scale = Vector2(2.0547, 0.8047)
 texture = SubResource("GradientTexture2D_halo")
@@ -976,8 +976,8 @@ texture = ExtResource("8_tipki")
 
 [node name="Lantern" type="Sprite2D" parent="Map/Landmarks/HarvestGrove/Scarecrow" unique_id=340953511 groups=["MapLights"]]
 editor_description = "Свечение тыквы."
-z_index = 1
 modulate = Color(1, 0.4745, 0.0902, 0.25)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(-6, -59)
 scale = Vector2(2.3906, 2.3047)
@@ -1010,8 +1010,8 @@ position = Vector2(1088, -202)
 
 [node name="PaleDust" type="Sprite2D" parent="Map/Landmarks/BoneField" unique_id=1841161983 groups=["MapLights"]]
 editor_description = "Светлое пятно на земле под костями."
-z_index = -3
 modulate = Color(0.7294, 0.698, 0.5216, 0.185)
+z_index = -3
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(-38, 7)
 scale = Vector2(8.1562, 6.3594)
@@ -1022,8 +1022,8 @@ editor_description = "Скелет собран из трёх спрайтов. 
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/BoneField/Skeleton" unique_id=1061901169 groups=["MapShadows"]]
 editor_description = "Общая тень под костями."
-z_index = -2
 modulate = Color(0.1216, 0.0824, 0.1412, 0.7)
+z_index = -2
 position = Vector2(-24, 39)
 scale = Vector2(5.0469, 2.2734)
 texture = SubResource("GradientTexture2D_halo")
@@ -1055,8 +1055,8 @@ position = Vector2(-805, 418)
 
 [node name="BlueMist" type="Sprite2D" parent="Map/Landmarks/BlueHollow" unique_id=538487131 groups=["MapLights"]]
 editor_description = "Голубая подсветка рощи."
-z_index = -3
 modulate = Color(0.1373, 0.4078, 0.7059, 0.29)
+z_index = -3
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(-16, 8)
 scale = Vector2(7.7812, 6.0078)
@@ -1069,16 +1069,16 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/BlueHollow/LargeMushroom" unique_id=1806406620 groups=["MapShadows"]]
 editor_description = "Тень у основания."
-z_index = -2
 modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+z_index = -2
 position = Vector2(0, 117)
 scale = Vector2(2.1562, 0.9609)
 texture = SubResource("GradientTexture2D_halo")
 
 [node name="Light" type="Sprite2D" parent="Map/Landmarks/BlueHollow/LargeMushroom" unique_id=1327309604 groups=["MapLights"]]
 editor_description = "Рассеянный голубой свет вокруг объекта."
-z_index = -1
 modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+z_index = -1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -48)
 scale = Vector2(3.3281, 3.0938)
@@ -1091,8 +1091,8 @@ texture = ExtResource("37_vchkt")
 
 [node name="Aura" type="Sprite2D" parent="Map/Landmarks/BlueHollow/LargeMushroom" unique_id=1702959681 groups=["MapLights"]]
 editor_description = "Яркий ореол вокруг верхушки."
-z_index = 1
 modulate = Color(0.2353, 0.7412, 1, 0.32)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -81)
 scale = Vector2(1.7578, 1.6641)
@@ -1105,16 +1105,16 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/BlueHollow/MediumMushroom" unique_id=1542931416 groups=["MapShadows"]]
 editor_description = "Тень у основания."
-z_index = -2
 modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+z_index = -2
 position = Vector2(0, 78)
 scale = Vector2(1.4375, 0.6406)
 texture = SubResource("GradientTexture2D_halo")
 
 [node name="Light" type="Sprite2D" parent="Map/Landmarks/BlueHollow/MediumMushroom" unique_id=407920616 groups=["MapLights"]]
 editor_description = "Рассеянный голубой свет вокруг объекта."
-z_index = -1
 modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+z_index = -1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -32)
 scale = Vector2(2.2188, 2.0625)
@@ -1128,8 +1128,8 @@ flip_h = true
 
 [node name="Aura" type="Sprite2D" parent="Map/Landmarks/BlueHollow/MediumMushroom" unique_id=1044345384 groups=["MapLights"]]
 editor_description = "Яркий ореол вокруг верхушки."
-z_index = 1
 modulate = Color(0.2353, 0.7412, 1, 0.32)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -54)
 scale = Vector2(1.1719, 1.1094)
@@ -1142,16 +1142,16 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/BlueHollow/SmallMushroom" unique_id=1826005199 groups=["MapShadows"]]
 editor_description = "Тень у основания."
-z_index = -2
 modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+z_index = -2
 position = Vector2(0, 39)
 scale = Vector2(0.7188, 0.3203)
 texture = SubResource("GradientTexture2D_halo")
 
 [node name="Light" type="Sprite2D" parent="Map/Landmarks/BlueHollow/SmallMushroom" unique_id=1294495951 groups=["MapLights"]]
 editor_description = "Рассеянный голубой свет вокруг объекта."
-z_index = -1
 modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+z_index = -1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -16)
 scale = Vector2(1.1094, 1.0312)
@@ -1164,8 +1164,8 @@ flip_h = true
 
 [node name="Aura" type="Sprite2D" parent="Map/Landmarks/BlueHollow/SmallMushroom" unique_id=757410351 groups=["MapLights"]]
 editor_description = "Яркий ореол вокруг верхушки."
-z_index = 1
 modulate = Color(0.2353, 0.7412, 1, 0.32)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -27)
 scale = Vector2(0.5859, 0.5547)
@@ -1198,8 +1198,8 @@ position = Vector2(0, 972)
 
 [node name="Pool" type="Sprite2D" parent="Map/Landmarks/MoonSanctum" unique_id=1267482503 groups=["MapLights"]]
 editor_description = "Фиолетовая подсветка земли вокруг печати."
-z_index = -3
 modulate = Color(0.349, 0.1804, 0.9882, 0.29)
+z_index = -3
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, 21)
 scale = Vector2(8.125, 5.7422)
@@ -1212,8 +1212,8 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/MoonSeal" unique_id=1511004652 groups=["MapShadows"]]
 editor_description = "Тень вокруг камня."
-z_index = -2
 modulate = Color(0.098, 0.051, 0.2039, 0.92)
+z_index = -2
 position = Vector2(0, 76)
 scale = Vector2(4.4141, 2.9219)
 texture = SubResource("GradientTexture2D_halo")
@@ -1225,8 +1225,8 @@ texture = ExtResource("31_c6pm6")
 
 [node name="Magic" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/MoonSeal" unique_id=64504013 groups=["MapLights"]]
 editor_description = "Сиреневый отблеск на печати."
-z_index = 1
 modulate = Color(0.6314, 0.4078, 0.9882, 0.25)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, 1)
 scale = Vector2(3.4531, 3.2812)
@@ -1239,16 +1239,16 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/WestTorch" unique_id=19971972 groups=["MapShadows"]]
 editor_description = "Тень у основания."
-z_index = -2
 modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+z_index = -2
 position = Vector2(0, 78)
 scale = Vector2(1.4375, 0.6406)
 texture = SubResource("GradientTexture2D_halo")
 
 [node name="Light" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/WestTorch" unique_id=1624337921 groups=["MapLights"]]
 editor_description = "Рассеянный голубой свет вокруг объекта."
-z_index = -1
 modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+z_index = -1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -32)
 scale = Vector2(2.2188, 2.0625)
@@ -1261,8 +1261,8 @@ texture = ExtResource("37_vchkt")
 
 [node name="Aura" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/WestTorch" unique_id=570898277 groups=["MapLights"]]
 editor_description = "Яркий ореол вокруг верхушки."
-z_index = 1
 modulate = Color(0.2353, 0.7412, 1, 0.32)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -54)
 scale = Vector2(1.1719, 1.1094)
@@ -1275,16 +1275,16 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/EastTorch" unique_id=919877026 groups=["MapShadows"]]
 editor_description = "Тень у основания."
-z_index = -2
 modulate = Color(0.0353, 0.0627, 0.1373, 0.83)
+z_index = -2
 position = Vector2(0, 78)
 scale = Vector2(1.4375, 0.6406)
 texture = SubResource("GradientTexture2D_halo")
 
 [node name="Light" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/EastTorch" unique_id=690498985 groups=["MapLights"]]
 editor_description = "Рассеянный голубой свет вокруг объекта."
-z_index = -1
 modulate = Color(0.1765, 0.6118, 0.9961, 0.42)
+z_index = -1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -32)
 scale = Vector2(2.2188, 2.0625)
@@ -1298,8 +1298,8 @@ flip_h = true
 
 [node name="Aura" type="Sprite2D" parent="Map/Landmarks/MoonSanctum/EastTorch" unique_id=1830437081 groups=["MapLights"]]
 editor_description = "Яркий ореол вокруг верхушки."
-z_index = 1
 modulate = Color(0.2353, 0.7412, 1, 0.32)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, -54)
 scale = Vector2(1.1719, 1.1094)
@@ -1332,8 +1332,8 @@ position = Vector2(995, 382)
 
 [node name="Sundown" type="Sprite2D" parent="Map/Landmarks/FallenShrine" unique_id=266731385 groups=["MapLights"]]
 editor_description = "Тёплая подсветка земли у руин."
-z_index = -3
 modulate = Color(0.9882, 0.4667, 0.1922, 0.2)
+z_index = -3
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(-26, -7)
 scale = Vector2(5.2188, 4.5312)
@@ -1346,8 +1346,8 @@ metadata/_edit_group_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Map/Landmarks/FallenShrine/Runestone" unique_id=798988742 groups=["MapShadows"]]
 editor_description = "Тень под руинами."
-z_index = -2
 modulate = Color(0.0706, 0.0667, 0.1412, 0.81)
+z_index = -2
 position = Vector2(-64, 121)
 scale = Vector2(2.6484, 1.3594)
 texture = SubResource("GradientTexture2D_halo")
@@ -1367,8 +1367,8 @@ flip_h = true
 
 [node name="Rune" type="Sprite2D" parent="Map/Landmarks/FallenShrine/Runestone" unique_id=1054961057 groups=["MapLights"]]
 editor_description = "Оранжевый свет руны."
-z_index = 1
 modulate = Color(1, 0.4392, 0.0941, 0.45)
+z_index = 1
 material = SubResource("CanvasItemMaterial_light")
 position = Vector2(0, 41)
 scale = Vector2(1.2969, 1.5156)

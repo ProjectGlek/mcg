@@ -6,6 +6,7 @@ extends Node2D
 @export var warning_time: float = 2
 
 @onready var sprite: AnimatedSprite2D = $Sprite
+@onready var impact: Sprite2D = $Impact
 @onready var shadow: Sprite2D = $Shadow
 @onready var collision: CollisionShape2D = $Collision
 
@@ -16,6 +17,8 @@ func _ready() -> void:
 	sprite.hide()
 	sprite.rotation = Vector2.DOWN.angle_to(destination - global_position)
 	shadow.global_position = destination
+	impact.global_position = destination
+	impact.global_scale = global_scale
 	_update_shadow(0.0)
 	destination.y -= 20 * scale.x
 
@@ -39,15 +42,15 @@ func _process(delta: float) -> void:
 			sprite.offset = Vector2(0, 20)
 			sprite.rotation = 0
 			state = "explode"
-			sprite.animation = "explode"
-			sprite.play()
+			sprite.play(&"explode")
+			impact.show()
 			collision.set_deferred("disabled", false)
 			await sprite.animation_finished
 			collision.set_deferred("disabled", true)
 			state = "impact"
-			sprite.animation = "impact"
-			sprite.z_index = 0
-			create_tween().tween_property(sprite, "modulate:a", 0, visible_impact)
+			sprite.stop()
+			sprite.hide()
+			create_tween().tween_property(impact, "modulate:a", 0.0, visible_impact)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemies"):
