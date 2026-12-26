@@ -189,13 +189,14 @@ script = ExtResource("1_8tfog")
 flight_speed = 600
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2125587153]
-z_index = 4
+z_index = 80
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_k0ttj")
 animation = &"impact"
 autoplay = "flight"
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=2076450956]
+z_index = 30
 top_level = true
 texture = ExtResource("5_lhxke")
 

@@ -6,7 +6,7 @@
 [ext_resource type="Shape2D" uid="uid://c17p6l1xrlhfe" path="res://scripts/enemies_system/twoside_enemy/medium/dummy_hitbox_capsule.tres" id="4_5uy6h"]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1159355459 groups=["Enemies"]]
-z_index = 3
+z_index = 50
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_md0e3")

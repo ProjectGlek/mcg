@@ -30,7 +30,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [node name="Player" type="CharacterBody2D" unique_id=613957326]
-z_index = 2
+z_index = 60
 script = ExtResource("1_g2els")
 skins = Dictionary[String, SpriteFrames]({
 "default": ExtResource("2_qhqgy"),
@@ -59,6 +59,7 @@ script = ExtResource("13_camera")
 
 [node name="HPBar" type="ProgressBar" parent="." unique_id=431072754]
 visible = false
+z_index = 30
 offset_left = -31.0
 offset_top = -62.0
 offset_right = 31.0

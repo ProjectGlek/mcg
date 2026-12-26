@@ -7,6 +7,7 @@
 size = Vector2(53, 56)
 
 [node name="Drop" type="Area2D" unique_id=1196404563 groups=["Drops"]]
+z_index = 40
 script = ExtResource("1_8aaos")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=614105691]

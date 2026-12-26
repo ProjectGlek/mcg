@@ -94,7 +94,6 @@ _source = "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'>
 </svg>"
 
 [node name="CheckboxSettingsItem" type="CheckBox" unique_id=1724113068]
-z_index = 20
 custom_minimum_size = Vector2(168, 120)
 offset_right = 168.0
 offset_bottom = 120.0
