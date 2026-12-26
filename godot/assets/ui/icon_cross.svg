@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 1 64 64">
+  <defs>
+    <path id="cross" d="M9 11 55 53M55 11 9 53" fill="none" stroke-linecap="round"/>
+  </defs>
+  <use xlink:href="#cross" y="3" stroke="#001939" opacity=".55" stroke-width="13"/>
+  <use xlink:href="#cross" stroke="#000819" stroke-width="13"/>
+  <use xlink:href="#cross" stroke="#e4414e" stroke-width="9"/>
+</svg>

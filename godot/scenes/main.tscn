@@ -45,6 +45,10 @@
 [ext_resource type="Texture2D" uid="uid://d4fwy0i1sq0s2" path="res://assets/sprites/Dark_totem_dark_shadow2.png" id="36_cjqg0"]
 [ext_resource type="Texture2D" uid="uid://sjcdd7l8utrl" path="res://assets/sprites/mushroom3_dark_shadow1.png" id="37_vchkt"]
 [ext_resource type="Texture2D" uid="uid://db2k4rumvlxk8" path="res://assets/sprites/Dark_totem_dark_shadow3.png" id="38_txyw0"]
+[ext_resource type="PackedScene" uid="uid://21gws66o33l0" path="res://scenes/checkbox_settings_item.tscn" id="38_vc5cj"]
+[ext_resource type="Texture2D" uid="uid://b8aqwfhqbulcm" path="res://assets/ui/icon_enemy_spawn.svg" id="39_nvyfr"]
+[ext_resource type="Texture2D" uid="uid://civsitthjw3kt" path="res://assets/ui/icon_shooting.svg" id="40_ty1g6"]
+[ext_resource type="Texture2D" uid="uid://dt0k1uwj887ah" path="res://assets/ui/icon_leveling.svg" id="41_ty1g6"]
 
 [sub_resource type="Shader" id="Shader_lake"]
 resource_name = "Рябь на воде"
@@ -1617,7 +1621,7 @@ size_flags_horizontal = 4
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_chjal")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_cjqg0")
 min_value = 0.0
-max_value = 50.0
+max_value = 40.0
 step = 1.0
 value = 0.0
 
@@ -1661,7 +1665,7 @@ size_flags_horizontal = 4
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5poiv")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_2cjbq")
 min_value = 0.0
-max_value = 100.0
+max_value = 50.0
 step = 1.0
 value = 0.0
 
@@ -1683,7 +1687,7 @@ size_flags_horizontal = 4
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5poiv")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_2cjbq")
 min_value = 0.1
-max_value = 30.0
+max_value = 20.0
 step = 0.1
 
 [node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings" index="2" unique_id=94944663]
@@ -1703,6 +1707,36 @@ size_flags_horizontal = 4
 [node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings" index="1" unique_id=1212300136]
 min_value = 0.4
 max_value = 1.6
+
+[node name="CheckBoxesContainer" type="HBoxContainer" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=392273572]
+layout_mode = 2
+
+[node name="EnemySpawnCheckbox" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer" unique_id=1724113068 instance=ExtResource("38_vc5cj")]
+layout_mode = 2
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/EnemySpawnCheckbox" index="0" unique_id=1714062918]
+texture = ExtResource("39_nvyfr")
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/EnemySpawnCheckbox" index="1" unique_id=701314985]
+text = "БЕЗ ВРАГОВ"
+
+[node name="ShootingCheckbox" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer" unique_id=163376878 instance=ExtResource("38_vc5cj")]
+layout_mode = 2
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/ShootingCheckbox" index="0" unique_id=1714062918]
+texture = ExtResource("40_ty1g6")
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/ShootingCheckbox" index="1" unique_id=701314985]
+text = "БЕЗ стрельбы"
+
+[node name="LevelingCheckbox" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer" unique_id=1852012700 instance=ExtResource("38_vc5cj")]
+layout_mode = 2
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/LevelingCheckbox" index="0" unique_id=1714062918]
+texture = ExtResource("41_ty1g6")
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/LevelingCheckbox" index="1" unique_id=701314985]
+text = "Без прокачки"
 
 [node name="PauseText" type="Label" parent="PauseMenu" unique_id=1302184584]
 z_index = 20
@@ -1942,6 +1976,8 @@ autostart = true
 [connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Slider" to="." method="_on_zoom_slider_value_changed"]
 [connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/PlusButton" to="." method="_on_zoom_plus_button_pressed"]
 [connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/MinusButton" to="." method="_on_zoom_minus_button_pressed"]
+[connection signal="toggled" from="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/EnemySpawnCheckbox" to="MobSpawner" method="_on_enemy_spawn_checkbox_toggled"]
+[connection signal="toggled" from="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/ShootingCheckbox" to="Player" method="_on_shooting_checkbox_toggled"]
 [connection signal="pressed" from="LoseMenu/Restart" to="." method="_on_restart_pressed"]
 [connection signal="skinBought" from="LoseMenu/StoreGrid/DefaultSkin" to="." method="_on_skin_bought"]
 [connection signal="skinEquiped" from="LoseMenu/StoreGrid/DefaultSkin" to="." method="_on_skin_equiped"]
@@ -1961,3 +1997,6 @@ autostart = true
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings"]
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings"]
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/EnemySpawnCheckbox"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/ShootingCheckbox"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/LevelingCheckbox"]

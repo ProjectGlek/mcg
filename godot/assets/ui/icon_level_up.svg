@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 1 40 40">
+  <defs>
+    <path id="level_up" d="M7 16l13-10 13 10 M7 32l13-10 13 10"/>
+  </defs>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 16l13-10 13 10 M7 32l13-10 13 10" stroke="#000000" stroke-width="10"/>
-    <path d="M7 16l13-10 13 10 M7 32l13-10 13 10" stroke="#ffe11a" stroke-width="6"/>
+    <use xlink:href="#level_up" y="2" stroke="#001939" opacity=".55" stroke-width="10"/>
+    <use xlink:href="#level_up" stroke="#000000" stroke-width="10"/>
+    <use xlink:href="#level_up" stroke="#ffe11a" stroke-width="6"/>
   </g>
 </svg>

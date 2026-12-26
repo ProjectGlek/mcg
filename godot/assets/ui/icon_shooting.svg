@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 1 64 64">
+  <defs>
+    <linearGradient id="shot" x1=".25" y1="0" x2=".8" y2="1">
+      <stop stop-color="#cfff76"/>
+      <stop offset=".5" stop-color="#78f762"/>
+      <stop offset="1" stop-color="#1ac957"/>
+    </linearGradient>
+    <path id="projectile" d="M7 43 26.5 18a18.5 18.5 0 1 1 17 29L9 49q-7 .3-2-6Z" stroke-width="3.8" stroke-linejoin="round"/>
+    <path id="trail" d="m6 26 13-15M22 57l16-1" fill="none" stroke-linecap="round"/>
+  </defs>
+  <g transform="translate(0 3)" fill="#001939" stroke="#001939" opacity=".55">
+    <use xlink:href="#projectile"/>
+    <use xlink:href="#trail" stroke-width="9"/>
+  </g>
+  <use xlink:href="#projectile" fill="url(#shot)" stroke="#000819"/>
+  <use xlink:href="#trail" stroke="#000819" stroke-width="9"/>
+  <use xlink:href="#trail" stroke="#76fa69" stroke-width="4"/>
+  <path d="M29 21q2.5-5 8-5.5" fill="none" stroke="#f7ffe0" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M44 18 47 27 56 30 47 33 44 43 41 33 31 30 41 27Z" fill="#fff"/>
+</svg>

@@ -152,3 +152,6 @@ func _on_wave_minus_button_pressed() -> void:
 	WaveSliderText.text = str(WaveSlider.value) + " x"
 	wave_capacity = ( 60 + wave_number * 25 ) * wave_multiplyer
 	update_wave_UI()
+
+func _on_enemy_spawn_checkbox_toggled(toggled_on: bool) -> void:
+	paused = toggled_on

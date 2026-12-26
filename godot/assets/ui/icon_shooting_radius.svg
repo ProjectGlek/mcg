@@ -1,14 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
-  <g fill="none" stroke-linecap="round">
-    <g stroke="#000000" stroke-width="8">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 1 40 40">
+  <defs>
+    <g id="sight" fill="none" stroke-linecap="round">
       <circle cx="20" cy="20" r="12"/>
       <path d="M20 5v5 M20 30v5 M5 20h5 M30 20h5"/>
     </g>
-    <g stroke="#ffa63d" stroke-width="4">
-      <circle cx="20" cy="20" r="12"/>
-      <path d="M20 5v5 M20 30v5 M5 20h5 M30 20h5"/>
-    </g>
-    <path d="M9.6 14a12 12 0 0 1 4.4-4.4" stroke="#ffe2b3" stroke-width="1.6"/>
+    <circle id="dot" cx="20" cy="20" r="3.5" stroke-width="2"/>
+  </defs>
+  <g transform="translate(0 2)" fill="#001939" stroke="#001939" opacity=".55">
+    <use xlink:href="#sight" stroke-width="8"/>
+    <use xlink:href="#dot"/>
   </g>
-  <circle cx="20" cy="20" r="3.5" fill="#ffa63d" stroke="#000000" stroke-width="2"/>
+  <use xlink:href="#sight" stroke="#000000" stroke-width="8"/>
+  <use xlink:href="#sight" stroke="#ffa63d" stroke-width="4"/>
+  <path d="M9.6 14a12 12 0 0 1 4.4-4.4" fill="none" stroke="#ffe2b3" stroke-width="1.6" stroke-linecap="round"/>
+  <use xlink:href="#dot" fill="#ffa63d" stroke="#000000"/>
 </svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 1 64 64">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff887"/>
+      <stop offset=".5" stop-color="#ffe21a"/>
+      <stop offset="1" stop-color="#ffa919"/>
+    </linearGradient>
+    <path id="star" d="M29 5.5q3-5 6 0l6 9.5 12.5 1.8q5.7 1 1.4 5.3L45.5 30l2 11q.9 5.3-4.4 2.7L32 38l-11.1 5.7Q15.6 46.3 16.5 41l2-11-8.2-7.9Q6 17.8 11.7 16.8L23.5 15Z" stroke-width="3.8" stroke-linejoin="round"/>
+    <path id="chevron" d="M12 56 32 46 52 56" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </defs>
+  <g transform="translate(0 3)" fill="#001939" stroke="#001939" opacity=".55">
+    <use xlink:href="#star"/>
+    <use xlink:href="#chevron" stroke-width="12"/>
+  </g>
+  <use xlink:href="#star" fill="url(#gold)" stroke="#000819"/>
+  <use xlink:href="#chevron" stroke="#000819" stroke-width="12"/>
+  <use xlink:href="#chevron" stroke="url(#gold)" stroke-width="6"/>
+  <path d="M19 21 26.5 19.5 31 11" fill="none" stroke="#fffde2" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -6,6 +6,7 @@ signal game_over
 var score : int = 0
 @export var drops : int = 0
 var skins : Array[ShopItem]
+var leveling_active := true
 
 @onready var score_lable : Label = $GUI/Score
 @onready var exp_bar : ProgressBar = $GUI/ExpContainer/ExpBar
@@ -68,8 +69,9 @@ func _on_enemy_died(instance) -> void:
 	
 
 func add_exp(amout : int) -> void:
-	player.gain_exp(amout)
-	exp_bar.value = player.get_level_progress()
+	if leveling_active :
+		player.gain_exp(amout)
+		exp_bar.value = player.get_level_progress()
 
 func _on_player_player_died() -> void:
 	$Player.hide()
@@ -78,6 +80,7 @@ func _on_player_player_died() -> void:
 	$GUI.hide()
 	#get_tree().paused = true
 	$MobSpawner.stop()
+	$EventManager.stop()
 	$Player.alive = false
 	$GUI/PipaloLiteSafeArea/Control/PipaloLiteJoystick.release_all()
 	$LoseMenu/FinalScore.text = "ИТОГОВЫЙ СЧЁТ: " + str(score)
@@ -101,6 +104,7 @@ func _on_restart_pressed() -> void:
 	#reset_joystick_actions()
 	game_started.emit()
 	$MobSpawner.start()
+	$EventManager.start()
 
 func _on_mob_drop_picked() -> void:
 	change_drop(1)
@@ -147,13 +151,13 @@ func _on_zoom_slider_value_changed(value: float) -> void:
 	camera.zoom = Vector2(value, value)
 	$PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Value.text = str(value) + " x"
 
-
 func _on_zoom_plus_button_pressed() -> void:
 	zoomSlider.value += zoomSlider.step
 	$PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Value.text = str(zoomSlider.value) + " x"
 	
-
-
 func _on_zoom_minus_button_pressed() -> void:
 	zoomSlider.value -= zoomSlider.step
 	$PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Value.text = str(zoomSlider.value) + " x"
+
+func _on_leveling_checkbox_toggled(toggled_on: bool) -> void:
+	leveling_active = !toggled_on

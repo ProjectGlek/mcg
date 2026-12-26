@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 1.35 64 64">
+  <defs>
+    <linearGradient id="slime" x2="0" y2="1">
+      <stop stop-color="#ff9c86"/>
+      <stop offset=".65" stop-color="#ff6058"/>
+      <stop offset="1" stop-color="#ea323b"/>
+    </linearGradient>
+    <ellipse id="portal" cx="32" cy="50" rx="28.5" ry="10.5" stroke-width="3.6"/>
+    <g id="enemy" stroke-width="3.6" stroke-linejoin="round">
+      <path d="M11 35C11 24 20 14 32 14S53 24 53 35Q53 46 32 46T11 35Z"/>
+      <circle cx="35" cy="8" r="4.8"/>
+    </g>
+    <path id="sparks" d="M7 28v-6M56 21v-8" fill="none" stroke-linecap="round"/>
+  </defs>
+  <g transform="translate(0 3)" fill="#001939" stroke="#001939" opacity=".55">
+    <use xlink:href="#portal"/>
+    <use xlink:href="#enemy"/>
+    <use xlink:href="#sparks" stroke-width="7.5"/>
+  </g>
+  <g stroke="#000819" stroke-linejoin="round">
+    <use xlink:href="#portal" fill="#ff655d"/>
+    <ellipse cx="32" cy="49.5" rx="20.5" ry="5" fill="#571636" stroke-width="2.5"/>
+    <use xlink:href="#enemy" fill="url(#slime)"/>
+    <path d="M19 29l10 5c-2 6-12 5-10-5Z M45 29l-10 5c2 6 12 5 10-5Z" fill="#fff" stroke-width="2.6"/>
+  </g>
+  <use xlink:href="#sparks" stroke="#000819" stroke-width="7.5"/>
+  <use xlink:href="#sparks" stroke="#ff8880" stroke-width="3"/>
+  <path d="M21 22.5q2-2 5-2.7M33.7 7l.7-.5M9 49q1-1.5 4-2.5" fill="none" stroke="#ffebe2" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

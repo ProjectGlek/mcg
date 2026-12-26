@@ -22,6 +22,7 @@ var shot_kd : float = 0.9
 @export var shooting_radius : int = 300
 @export var shots_count : int = 1
 var bullet_scale : float = 1
+var shooting_active = true
 #Exp module
 signal new_level(level : int)
 const MAX_LEVEL := 10
@@ -73,7 +74,8 @@ func _ready() -> void:
 	hp_bar = $HPBar
 
 func _process(delta: float) -> void:
-	shoot()
+	if shooting_active:
+		shoot()
 	if hp_bar.value < hp_bar.max_value:
 		regen_kd -= delta
 	if regen_kd < 0:
@@ -194,3 +196,6 @@ func _on_minus_radius_button_pressed() -> void:
 	radiusSlider.value -= radiusSlider.step
 	shooting_radius = int(radiusSlider.value)
 	radiusValue.text = str(shooting_radius)
+
+func _on_shooting_checkbox_toggled(toggled_on: bool) -> void:
+	shooting_active = ! toggled_on
