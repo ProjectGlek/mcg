@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Коты вдвоём · Magic Kitty Survivor</title>
+<link rel="icon" href="index.icon.png">
+<link rel="stylesheet" href="coop.css">
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<main id="lobby">
+  <section class="sheet">
+    <div class="duo"><i></i><b>♥</b><i></i></div>
+    <div class="kicker">MAGIC KITTY SURVIVOR　 /　 P2P</div>
+    <h1 id="title">Коты вдвоём</h1>
+    <p id="hint">Веди пальцем по нижней части экрана.<br>Кот стреляет сам. У каждого свои жизни и навыки.</p>
+    <div id="loading"><progress></progress><p>Готовим поляну…</p></div>
+    <div id="home" hidden>
+      <button id="create" class="primary">Создать игру</button>
+      <button id="join">Присоединиться</button>
+      <label class="toggle"><input type="checkbox" id="stun">Разные сети · помочь через STUN</label>
+      <button class="flat" id="solo">Играть одному</button>
+    </div>
+    <div id="pair" hidden>
+      <div id="out" hidden>
+        <button id="qr" aria-label="Увеличить QR-код"></button>
+        <div class="row">
+          <button id="share" class="primary">Отправить</button>
+          <button id="copy">Копировать</button>
+        </div>
+        <textarea id="manualCopy" readonly hidden aria-label="Код для копирования"></textarea>
+      </div>
+      <div id="incoming">
+        <div class="row">
+          <button id="scan">Сканировать QR</button>
+          <button class="primary" id="paste">Вставить</button>
+        </div>
+        <textarea id="code" rows="1" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Введи код или вставь ссылку" aria-label="Ссылка или код"></textarea>
+        <button class="primary" id="connect" hidden>Подключиться</button>
+      </div>
+      <button id="back" class="flat">Назад</button>
+    </div>
+    <div role="status" id="notice"></div>
+    <button class="primary" id="again" hidden>В меню</button>
+  </section>
+</main>
+<div class="cover" id="scanner" hidden>
+  <video playsinline autoplay muted></video>
+  <p>Наведи камеру на QR-код напарника</p>
+  <button id="stopScan">Отмена</button>
+</div>
+<div id="play" hidden>
+  <div id="lives"><strong id="mine"></strong><span id="other"></span></div>
+  <button id="pause" aria-label="Пауза">Ⅱ</button>
+  <div id="toast" role="status"></div>
+  <div id="overlay" class="cover" hidden>
+    <section class="sheet">
+      <h2 id="message"></h2>
+      <p id="detail"></p>
+      <div id="upgrades" hidden>
+        <button data-skill="0">Бегун <span>+100 к скорости</span></button>
+        <button data-skill="1">Пулемёт <span>Стрелять чаще</span></button>
+        <button data-skill="2">Танк <span>+5 к запасу жизни</span></button>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="qr.js"></script>
+<script src="index.js"></script>
+<script src="coop.js"></script>
+</body>
+</html>
