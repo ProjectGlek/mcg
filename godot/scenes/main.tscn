@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://bfwyovm15i5sy" path="res://assets/ui/icon_shooting_radius.svg" id="23_cjqg0"]
 [ext_resource type="Texture2D" uid="uid://bbmbelfderouc" path="res://assets/ui/pause_rays_right.svg" id="24_2cjbq"]
 [ext_resource type="Texture2D" uid="uid://cv31l1favx3be" path="res://assets/ui/icon_wave_strength.svg" id="24_chjal"]
+[ext_resource type="Texture2D" uid="uid://brxv4neqwx8w4" path="res://assets/ui/icon_meteor_shower.svg" id="25_meteor"]
 [ext_resource type="Texture2D" uid="uid://cdqinp3vokfr0" path="res://assets/sprites/magic_circle_dark_shadow.png" id="30_pibwh"]
 [ext_resource type="Texture2D" uid="uid://tpgl6tipfl60" path="res://assets/sprites/magic_circle2_dark_shadow.png" id="31_c6pm6"]
 [ext_resource type="Texture2D" uid="uid://c73woc7pc60mi" path="res://assets/sprites/Dark_totem_dark_shadow4.png" id="32_5he1u"]
@@ -524,6 +525,36 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 bg_color = Color(0.8235294, 0.54901963, 1, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_meteor_fill"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.4392157, 0.7607843, 1)
+border_width_left = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_meteor_highlight"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.6431373, 0.8509804, 1)
 border_width_left = 2
 border_color = Color(0.8, 0.8, 0.8, 0)
 corner_radius_top_left = 8
@@ -1469,13 +1500,13 @@ step = 1.0
 value = 37.0
 show_percentage = false
 
-[node name="EventManager" type="Timer" parent="." unique_id=743432461 node_paths=PackedStringArray("target")]
+[node name="EventManager" type="Timer" parent="." unique_id=743432461 node_paths=PackedStringArray("target", "meteor_slider", "meteor_value")]
 wait_time = 15.0
 one_shot = true
 script = ExtResource("19_vchkt")
-base_spawn_time = 8
-spawn_time_range = 2
 target = NodePath("../Player")
+meteor_slider = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings/Slider")
+meteor_value = NodePath("../PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings/Value")
 
 [node name="EnemyFactory" type="Node" parent="." unique_id=1471484235]
 script = ExtResource("6_y6deb")
@@ -1768,8 +1799,32 @@ size_flags_horizontal = 4
 min_value = 0.4
 max_value = 1.6
 
+[node name="MeteorSettings" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=1201679412 instance=ExtResource("21_c6pm6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Slider" parent="PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings" index="1" unique_id=1212300136]
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_meteor_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_meteor_highlight")
+min_value = 0.0
+max_value = 7.0
+step = 1.0
+
+[node name="Text" parent="PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings" index="2" unique_id=94944663]
+theme_override_font_sizes/font_size = 25
+text = "МЕТЕОРИТНЫЙ ДОЖДЬ"
+vertical_alignment = 1
+
+[node name="Value" parent="PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings" index="3" unique_id=1668054826]
+theme_override_colors/font_color = Color(1, 0.4392157, 0.7607843, 1)
+text = "х1"
+
+[node name="Icon" parent="PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings" index="6" unique_id=1973032071]
+texture = ExtResource("25_meteor")
+
 [node name="CheckBoxesContainer" type="HBoxContainer" parent="PauseMenu/SettingsScroll/SettingsContainer" unique_id=392273572]
 layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="EnemySpawnCheckbox" parent="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer" unique_id=1724113068 instance=ExtResource("38_vc5cj")]
 layout_mode = 2
@@ -2039,6 +2094,9 @@ autostart = true
 [connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/Slider" to="." method="_on_zoom_slider_value_changed"]
 [connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/PlusButton" to="." method="_on_zoom_plus_button_pressed"]
 [connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings/MinusButton" to="." method="_on_zoom_minus_button_pressed"]
+[connection signal="value_changed" from="PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings/Slider" to="EventManager" method="_on_meteor_slider_value_changed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings/PlusButton" to="EventManager" method="_on_meteor_plus_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings/MinusButton" to="EventManager" method="_on_meteor_minus_button_pressed"]
 [connection signal="toggled" from="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/EnemySpawnCheckbox" to="MobSpawner" method="_on_enemy_spawn_checkbox_toggled"]
 [connection signal="toggled" from="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/ShootingCheckbox" to="Player" method="_on_shooting_checkbox_toggled"]
 [connection signal="pressed" from="LoseMenu/Restart" to="." method="_on_restart_pressed"]
@@ -2060,6 +2118,7 @@ autostart = true
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/EnemiesSettings"]
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/WaveSettings"]
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/ZoomSettings"]
+[editable path="PauseMenu/SettingsScroll/SettingsContainer/MeteorSettings"]
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/EnemySpawnCheckbox"]
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/ShootingCheckbox"]
 [editable path="PauseMenu/SettingsScroll/SettingsContainer/CheckBoxesContainer/LevelingCheckbox"]

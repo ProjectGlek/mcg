@@ -116,7 +116,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	get_node("CollisionShape2D").set_deferred("disabled", true)
 
-func get_damage(source: Node2D) -> void:
+func get_damage(source: Node2D = null) -> void:
 	hp_bar.value -= 1
 	hp_bar.show()
 	regen_kd = 5
