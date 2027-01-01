@@ -151,6 +151,21 @@
   }
 }
 
+/* Give the generator room for its map and controls side by side. */
+.markdown-section:has(.map-generator) {
+  width: 90rem;
+  max-width: calc(100% - 5.5rem);
+}
+
+.map-generator {
+  display: block;
+  width: 100%;
+  height: 82vh;
+  min-height: 640px;
+  border: 0;
+  border-radius: 12px;
+}
+
 .ritual-demo {
   --ritual-ink: #392f51;
   margin: 1.5rem 0 2.25rem;
